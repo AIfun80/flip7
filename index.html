@@ -202,6 +202,27 @@
     </div>
   </div>
 
+  <!-- Incoming Live Nudge Alert Pop-up -->
+  <div id="nudgeAlertPopup" class="fixed inset-0 z-[65] flex items-center justify-center bg-black/65 backdrop-blur-sm hidden p-3 sm:p-4" onclick="if(event.target === this) dismissNudgeAlertPopup()">
+    <div class="bg-slate-900 border-2 border-amber-400 rounded-2xl max-w-sm w-full p-4 sm:p-5 space-y-3 shadow-2xl text-left max-h-[90vh] overflow-y-auto zoom-compact-pad">
+      <div class="flex items-start justify-between gap-2">
+        <div class="min-w-0">
+          <h3 id="nudgeAlertTitle" class="text-sm sm:text-base font-extrabold text-amber-300 break-words">🔔 Score Needed!</h3>
+          <p id="nudgeAlertMessage" class="text-xs text-slate-200 mt-1 leading-relaxed break-words"></p>
+        </div>
+        <button type="button" onclick="dismissNudgeAlertPopup()" class="text-slate-400 hover:text-white font-black text-2xl leading-none px-1.5 py-0.5 transition active:scale-95 shrink-0" title="Dismiss">&times;</button>
+      </div>
+      <div class="flex flex-wrap items-center gap-2 pt-1">
+        <button type="button" id="nudgeAlertBustBtn" onclick="logMyQuickBust()" class="flex-1 min-w-[120px] py-2 px-3 bg-red-950/90 hover:bg-red-900 border border-red-600 text-red-100 font-bold text-xs rounded-xl transition active:scale-95 shadow-sm whitespace-nowrap">
+          💥 I Busted (0)
+        </button>
+        <button type="button" onclick="jumpToScoreEntryFromNudge()" class="flex-1 min-w-[120px] py-2 px-3 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs rounded-xl transition active:scale-95 shadow-sm whitespace-nowrap">
+          Enter Score ↓
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- Player Identity Selection Modal -->
   <div id="playerIdentityModal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm hidden p-3 sm:p-4">
     <div class="bg-slate-800 border border-slate-700 rounded-2xl max-w-md w-full p-4 sm:p-6 space-y-4 shadow-2xl animate-fade-in text-left max-h-[92vh] overflow-y-auto zoom-compact-pad">
@@ -527,6 +548,11 @@
           <span class="font-bold text-slate-300 group-hover:text-amber-300 transition">Amaze Win ⚡🔊</span>
         </label>
 
+        <label class="flex items-center gap-1.5 bg-slate-900 border border-slate-700 hover:border-amber-400/60 px-2.5 py-1.5 rounded-lg cursor-pointer transition select-none group" title="Play a subtle chime and vibrate when you're behind on a round or nudged by the table">
+          <input type="checkbox" id="nudgeAlertsToggle" onchange="toggleNudgeAlertsSetting(this.checked)" checked class="accent-amber-400 w-3.5 h-3.5 rounded cursor-pointer shrink-0">
+          <span class="font-bold text-slate-300 group-hover:text-amber-300 transition">Score Nudges 🔔</span>
+        </label>
+
         <div class="flex items-center gap-1.5 bg-slate-900 border border-slate-700 px-2.5 py-1 rounded-lg">
           <span class="text-slate-400 font-semibold">Status:</span>
           <span id="connStatus" class="flex items-center gap-1.5 px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 font-medium">
@@ -549,6 +575,9 @@
           <span>Match Standings</span>
           <span id="targetBadge" class="text-xs font-normal text-slate-400">(First to 200 pts)</span>
           <span id="roundProgressBadge" class="px-2 py-0.5 rounded-full bg-slate-900 border border-slate-700 text-[11px] font-semibold text-amber-300">Round 1</span>
+          <button type="button" id="nudgeWaitingBtn" onclick="sendNudgeToWaiting()" class="hidden items-center gap-1 px-2 py-0.5 rounded-full bg-amber-500 hover:bg-amber-400 text-slate-950 text-[11px] font-bold transition active:scale-95 shadow-sm whitespace-nowrap" title="Send a live nudge to players who haven't logged this round">
+            🔔 Nudge
+          </button>
         </h2>
         <button onclick="promptAddPlayer()" id="addPlayerBtn" class="px-2.5 sm:px-3 py-1 bg-emerald-600 hover:bg-emerald-500 text-xs font-semibold rounded-lg flex items-center gap-1 transition active:scale-95">
           <svg class="w-3 h-3 fill-current shrink-0" viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
@@ -579,8 +608,24 @@
       </div>
     </div>
 
+    <!-- Targeted Missing-Score Banner (shown only on behind player's device) -->
+    <div id="myTurnScoreBanner" class="hidden bg-amber-950/75 border-2 border-amber-400/75 rounded-xl p-3 sm:p-4 shadow-lg flex-col md:flex-row md:items-center justify-between gap-2.5 zoom-compact-pad">
+      <div class="w-full md:w-auto md:flex-1 min-w-0 space-y-0.5">
+        <div id="myTurnBannerTitle" class="text-sm sm:text-base font-extrabold text-amber-300 break-words">⏳ Round 1 score needed!</div>
+        <p id="myTurnBannerSubtext" class="text-xs text-amber-100/90 break-words"></p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2 shrink-0 max-w-full">
+        <button type="button" id="myTurnQuickBustBtn" onclick="logMyQuickBust()" class="px-3 py-1.5 bg-red-950/90 hover:bg-red-900 border border-red-500/80 text-red-100 font-bold text-xs rounded-lg transition active:scale-95 shadow-sm whitespace-nowrap">
+          💥 I Busted (0)
+        </button>
+        <button type="button" onclick="scrollToRoundScoring()" class="px-3 py-1.5 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs rounded-lg transition active:scale-95 shadow-sm whitespace-nowrap">
+          Enter Score ↓
+        </button>
+      </div>
+    </div>
+
     <!-- Round Scoring Section -->
-    <div class="bg-slate-800 rounded-xl p-3 sm:p-4 md:p-5 border border-slate-700 shadow-lg space-y-4 zoom-compact-pad">
+    <div id="roundScoringSection" class="bg-slate-800 rounded-xl p-3 sm:p-4 md:p-5 border border-slate-700 shadow-lg space-y-4 zoom-compact-pad">
       <div class="flex flex-wrap justify-between items-center gap-2">
         <div class="flex flex-wrap items-center gap-2 sm:gap-3">
           <h2 class="text-base sm:text-lg font-bold text-amber-400">Round Scoring</h2>
@@ -948,6 +993,29 @@
         const rawWins = typeof p.wins === 'number' && Number.isFinite(p.wins) ? Math.trunc(p.wins) : 0;
         p.wins = (rawWins >= 0 && rawWins <= 10000) ? rawWins : 0;
       });
+
+      if (state.nudge && typeof state.nudge === 'object' && !Array.isArray(state.nudge)) {
+        const rawAt = typeof state.nudge.at === 'number' && Number.isFinite(state.nudge.at) ? Math.trunc(state.nudge.at) : 0;
+        const maxAgeMs = 10 * 60 * 1000;
+        if (rawAt > 0 && (Date.now() - rawAt) <= maxAgeMs) {
+          const rawRound = typeof state.nudge.round === 'number' && Number.isFinite(state.nudge.round) ? Math.trunc(state.nudge.round) : 1;
+          const cleanTargets = Array.isArray(state.nudge.targetIds)
+            ? state.nudge.targetIds
+                .filter(id => typeof id === 'string' && /^[a-zA-Z0-9_-]{3,40}$/.test(id))
+                .slice(0, MAX_PLAYERS)
+            : [];
+          state.nudge = {
+            at: rawAt,
+            from: sanitizePlayerName(state.nudge.from, 'Table'),
+            round: (rawRound >= 1 && rawRound <= MAX_ROUNDS_PER_PLAYER) ? rawRound : 1,
+            targetIds: cleanTargets
+          };
+        } else {
+          delete state.nudge;
+        }
+      } else {
+        delete state.nudge;
+      }
     }
 
     try {
@@ -982,6 +1050,18 @@
     let lastOtherPlayerCommit = null;
     let otherPlayerBannerTimeout = null;
     let otherPlayerDismissTimeout = null;
+    let lastNotifiedMissingRoundKey = null;
+    let lastSeenNudgeAt = 0;
+    let lastNudgeSentAt = 0;
+    let hasCompletedInitialRemoteSync = false;
+    let myTurnPulseTimeout = null;
+
+    try {
+      const savedSeenNudge = parseInt(sessionStorage.getItem(`flip7_last_nudge_${roomId}`), 10);
+      if (Number.isFinite(savedSeenNudge) && savedSeenNudge > 0) {
+        lastSeenNudgeAt = savedSeenNudge;
+      }
+    } catch(e) {}
 
     try {
       myPlayerId = localStorage.getItem(`flip7_player_id_${roomId}`);
@@ -1186,6 +1266,60 @@
         if (toggle && pref !== null) {
           toggle.checked = (pref === 'true');
         }
+      } catch (e) {}
+    }
+
+    function isNudgeAlertsEnabled() {
+      const toggle = document.getElementById('nudgeAlertsToggle');
+      return toggle ? toggle.checked : true;
+    }
+
+    function toggleNudgeAlertsSetting(enabled) {
+      try {
+        localStorage.setItem('flip7_nudge_alerts_pref', enabled ? 'true' : 'false');
+      } catch (e) {}
+    }
+
+    function initNudgeAlertsPreference() {
+      try {
+        const pref = localStorage.getItem('flip7_nudge_alerts_pref');
+        const toggle = document.getElementById('nudgeAlertsToggle');
+        if (toggle && pref !== null) {
+          toggle.checked = (pref === 'true');
+        }
+      } catch (e) {}
+    }
+
+    function playNudgeChime(urgent = false) {
+      try {
+        if (navigator.vibrate) {
+          navigator.vibrate(urgent ? [120, 60, 120] : [70, 40, 70]);
+        }
+      } catch (e) {}
+
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = globalAudioCtx || new AudioCtx();
+        globalAudioCtx = ctx;
+        if (ctx.state === 'suspended') {
+          ctx.resume().catch(() => {});
+        }
+        const notes = urgent
+          ? [{ f: 659.25, t: 0.00, d: 0.12 }, { f: 880.00, t: 0.12, d: 0.12 }, { f: 1046.50, t: 0.24, d: 0.22 }]
+          : [{ f: 587.33, t: 0.00, d: 0.12 }, { f: 783.99, t: 0.13, d: 0.20 }];
+        notes.forEach(({ f, t, d }) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(f, ctx.currentTime + t);
+          gain.gain.setValueAtTime(urgent ? 0.14 : 0.09, ctx.currentTime + t);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + t + d);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + t);
+          osc.stop(ctx.currentTime + t + d + 0.04);
+        });
       } catch (e) {}
     }
 
@@ -1523,6 +1657,16 @@
       if (quickBustBtn) {
         quickBustBtn.innerText = active ? '💥 Busted Bitch (0)' : '💥 Bust (0)';
       }
+
+      const myTurnQuickBustBtn = document.getElementById('myTurnQuickBustBtn');
+      if (myTurnQuickBustBtn) {
+        myTurnQuickBustBtn.innerText = active ? '💥 Busted Bitch (0)' : '💥 I Busted (0)';
+      }
+
+      const nudgeAlertBustBtn = document.getElementById('nudgeAlertBustBtn');
+      if (nudgeAlertBustBtn) {
+        nudgeAlertBustBtn.innerText = active ? '💥 Busted Bitch (0)' : '💥 I Busted (0)';
+      }
     }
 
     function setInputMode(mode) {
@@ -1623,6 +1767,7 @@
         clearTimeout(timeoutId);
 
         if (res.ok) {
+          const isInitialLoad = !hasCompletedInitialRemoteSync;
           const remote = await res.json();
           if (!isPushing && remote && remote.timestamp && remote.timestamp > gameState.timestamp) {
             gameState = remote;
@@ -1634,14 +1779,18 @@
             renderScoreboard();
             if (scoringInputMode === 'calc') calculateScore();
           }
+          hasCompletedInitialRemoteSync = true;
+          handleIncomingNudge(isInitialLoad);
           checkAndPromptIdentity();
           setConnectionStatus('synced');
           if (manual) showToast("Scoreboard synced with cloud!", "success");
         } else {
+          hasCompletedInitialRemoteSync = true;
           setConnectionStatus('sync_error');
         }
       } catch (e) {
         clearTimeout(timeoutId);
+        hasCompletedInitialRemoteSync = true;
         setConnectionStatus('network_error');
       } finally {
         isFetching = false;
@@ -1658,7 +1807,7 @@
       const timeoutId = setTimeout(() => controller.abort(), 4000);
 
       try {
-        const res = await fetchAuthorizedDb({
+        let res = await fetchAuthorizedDb({
           method: 'PUT',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(gameState),
@@ -1666,12 +1815,33 @@
         });
         if (res.ok) {
           setConnectionStatus('synced');
-        } else {
-          setConnectionStatus('sync_error');
+          return { ok: true, nudgeRejected: false };
         }
+
+        // Fallback if Firebase RTDB rules reject optional `nudge` property
+        if ((res.status === 401 || res.status === 403) && gameState.nudge) {
+          const fallbackPayload = { ...gameState };
+          delete fallbackPayload.nudge;
+          const fallbackRes = await fetchAuthorizedDb({
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(fallbackPayload),
+            signal: controller.signal
+          });
+          if (fallbackRes.ok) {
+            delete gameState.nudge;
+            saveLocal();
+            setConnectionStatus('synced');
+            return { ok: true, nudgeRejected: true };
+          }
+        }
+
+        setConnectionStatus('sync_error');
+        return { ok: false, nudgeRejected: false };
       } catch (e) {
         console.error("Sync error:", e);
         setConnectionStatus('network_error');
+        return { ok: false, nudgeRejected: false };
       } finally {
         clearTimeout(timeoutId);
         isPushing = false;
@@ -2196,28 +2366,256 @@
       }
     }
 
+    function findMyPlayerIndex() {
+      const players = gameState.players || [];
+      if (myPlayerId) {
+        const myIdx = players.findIndex(p => p.id === myPlayerId);
+        if (myIdx !== -1) return myIdx;
+      }
+      if (myPlayerName) {
+        const target = myPlayerName.trim().toLowerCase();
+        const myIdx = players.findIndex(p => p.name.trim().toLowerCase() === target);
+        if (myIdx !== -1) return myIdx;
+      }
+      return -1;
+    }
+
     function getSelectedPlayerIndex() {
       const players = gameState.players || [];
       if (players.length === 0) return null;
       if (activePlayerIdx !== null && activePlayerIdx >= 0 && activePlayerIdx < players.length) {
         return activePlayerIdx;
       }
-      if (myPlayerId) {
-        const myIdx = players.findIndex(p => p.id === myPlayerId);
-        if (myIdx !== -1) {
-          activePlayerIdx = myIdx;
-          return myIdx;
-        }
-      }
-      if (myPlayerName) {
-        const myIdx = players.findIndex(p => p.name.trim().toLowerCase() === myPlayerName.trim().toLowerCase());
-        if (myIdx !== -1) {
-          activePlayerIdx = myIdx;
-          return myIdx;
-        }
+      const myIdx = findMyPlayerIndex();
+      if (myIdx !== -1) {
+        activePlayerIdx = myIdx;
+        return myIdx;
       }
       activePlayerIdx = 0;
       return 0;
+    }
+
+    function scrollToRoundScoring() {
+      const myIdx = findMyPlayerIndex();
+      if (myIdx !== -1) {
+        activePlayerIdx = myIdx;
+        renderPlayerSelector();
+      }
+      const section = document.getElementById('roundScoringSection');
+      if (section) {
+        section.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+      if (scoringInputMode === 'manual') {
+        const input = document.getElementById('manualScoreInput');
+        if (input) {
+          setTimeout(() => input.focus(), 250);
+        }
+      }
+    }
+
+    function dismissNudgeAlertPopup() {
+      const popup = document.getElementById('nudgeAlertPopup');
+      if (popup) popup.classList.add('hidden');
+    }
+
+    function showNudgeAlertPopup(fromName, neededRound) {
+      const popup = document.getElementById('nudgeAlertPopup');
+      const title = document.getElementById('nudgeAlertTitle');
+      const msg = document.getElementById('nudgeAlertMessage');
+      if (!popup || !title || !msg) return;
+      title.innerText = `🔔 ${fromName} nudged you!`;
+      msg.innerText = `The table is waiting on your Round ${neededRound} score — did you bust?`;
+      popup.classList.remove('hidden');
+    }
+
+    function jumpToScoreEntryFromNudge() {
+      dismissNudgeAlertPopup();
+      scrollToRoundScoring();
+    }
+
+    async function logMyQuickBust() {
+      const myIdx = findMyPlayerIndex();
+      const targetIdx = myIdx !== -1 ? myIdx : getSelectedPlayerIndex();
+      dismissNudgeAlertPopup();
+      if (targetIdx === null || targetIdx === undefined || isNaN(targetIdx)) {
+        return showToast("Please select or add a player first.", "error");
+      }
+      await commitRoundScore(0, targetIdx);
+    }
+
+    function updateMyTurnBannerAndNudgeUI(roundCounts, maxRounds, minRounds, isMidRound) {
+      const banner = document.getElementById('myTurnScoreBanner');
+      const titleEl = document.getElementById('myTurnBannerTitle');
+      const subtextEl = document.getElementById('myTurnBannerSubtext');
+      const nudgeBtn = document.getElementById('nudgeWaitingBtn');
+      const players = gameState.players || [];
+      const myIdx = findMyPlayerIndex();
+      const myId = myIdx !== -1 && players[myIdx] ? players[myIdx].id : null;
+
+      if (nudgeBtn) {
+        const waitingOthers = isMidRound
+          ? players.filter((p, i) => roundCounts[i] < maxRounds && p.id !== myId)
+          : [];
+        if (waitingOthers.length > 0) {
+          nudgeBtn.innerText = waitingOthers.length > 1 ? `🔔 Nudge (${waitingOthers.length})` : '🔔 Nudge';
+          nudgeBtn.classList.remove('hidden');
+          nudgeBtn.classList.add('inline-flex');
+        } else {
+          nudgeBtn.classList.add('hidden');
+          nudgeBtn.classList.remove('inline-flex');
+        }
+      }
+
+      if (!banner || !titleEl || !subtextEl) return;
+
+      if (isMidRound && myIdx !== -1 && roundCounts[myIdx] < maxRounds) {
+        const myRounds = roundCounts[myIdx];
+        const neededRound = myRounds + 1;
+        const roundsBehind = maxRounds - myRounds;
+        const loggedCount = roundCounts.filter(c => c >= maxRounds).length;
+
+        titleEl.innerText = roundsBehind > 1
+          ? `⚠️ ${roundsBehind} rounds behind (Needs Round ${neededRound})`
+          : `⏳ Round ${neededRound} score needed!`;
+        subtextEl.innerText = `${loggedCount} of ${roundCounts.length} players logged Round ${maxRounds} — enter your score or tap Bust below.`;
+
+        banner.classList.remove('hidden');
+        banner.classList.add('flex');
+
+        if (hasCompletedInitialRemoteSync) {
+          const missingKey = `${roomId}:${players[myIdx].id}:${myRounds}:${maxRounds}`;
+          if (missingKey !== lastNotifiedMissingRoundKey) {
+            lastNotifiedMissingRoundKey = missingKey;
+            if (isNudgeAlertsEnabled()) {
+              playNudgeChime(false);
+            }
+          }
+        }
+      } else {
+        banner.classList.add('hidden');
+        banner.classList.remove('flex', 'guide-highlight');
+        lastNotifiedMissingRoundKey = null;
+        dismissNudgeAlertPopup();
+      }
+    }
+
+    async function sendNudgeToWaiting() {
+      await sendNudgeForTargets(null);
+    }
+
+    async function sendNudgeToPlayer(playerIdx) {
+      await sendNudgeForTargets(playerIdx);
+    }
+
+    async function sendNudgeForTargets(explicitIdx = null) {
+      if (Date.now() - lastNudgeSentAt < 5000) {
+        return showToast("Nudge already sent — wait a few seconds before nudging again.", "info");
+      }
+      if (!gameState.players || gameState.players.length === 0) return;
+
+      await pullLatestRemoteState();
+      const players = gameState.players || [];
+      if (players.length === 0) return;
+
+      const roundCounts = players.map(p => (p.rounds || []).length);
+      const maxRounds = Math.max(0, ...roundCounts);
+      const minRounds = Math.min(...roundCounts);
+      if (maxRounds === 0 || minRounds >= maxRounds) {
+        renderScoreboard();
+        return showToast("Everyone is already caught up!", "info");
+      }
+
+      const myIdx = findMyPlayerIndex();
+      const myId = myIdx !== -1 && players[myIdx] ? players[myIdx].id : null;
+      let targets = [];
+      if (typeof explicitIdx === 'number' && players[explicitIdx] && (players[explicitIdx].rounds || []).length < maxRounds) {
+        targets = [players[explicitIdx]];
+      } else {
+        targets = players.filter((p, i) => roundCounts[i] < maxRounds && p.id !== myId);
+        if (targets.length === 0) {
+          targets = players.filter((_, i) => roundCounts[i] < maxRounds);
+        }
+      }
+
+      if (targets.length === 0) {
+        renderScoreboard();
+        return showToast("No waiting players to nudge.", "info");
+      }
+
+      const senderName = (myIdx !== -1 && players[myIdx]) ? players[myIdx].name : (myPlayerName || 'Table');
+      const nudgeAt = Date.now();
+      gameState.nudge = {
+        at: nudgeAt,
+        from: sanitizePlayerName(senderName, 'Table'),
+        round: maxRounds,
+        targetIds: targets.map(p => p.id)
+      };
+
+      lastSeenNudgeAt = nudgeAt;
+      lastNudgeSentAt = nudgeAt;
+      try {
+        sessionStorage.setItem(`flip7_last_nudge_${roomId}`, String(nudgeAt));
+      } catch(e) {}
+
+      const result = await syncState();
+      renderScoreboard();
+      if (result && result.nudgeRejected) {
+        showToast("Live nudge blocked by Firebase DB rules (normal scoring still works).", "error");
+      } else if (result && !result.ok) {
+        showToast("Could not send nudge — check connection.", "error");
+      } else {
+        const names = targets.map(p => p.name);
+        showToast(`🔔 Nudged ${names.join(' & ')} for Round ${maxRounds}`, "info");
+      }
+    }
+
+    function handleIncomingNudge(isInitialLoad = false) {
+      const nudge = gameState.nudge;
+      if (!nudge || typeof nudge.at !== 'number') return;
+      if (nudge.at <= lastSeenNudgeAt) return;
+
+      const ageMs = Date.now() - nudge.at;
+      if (ageMs > 60000 || (isInitialLoad && ageMs > 15000)) {
+        lastSeenNudgeAt = nudge.at;
+        try {
+          sessionStorage.setItem(`flip7_last_nudge_${roomId}`, String(nudge.at));
+        } catch(e) {}
+        return;
+      }
+
+      const players = gameState.players || [];
+      const myIdx = findMyPlayerIndex();
+      if (myIdx === -1 || !players[myIdx]) return;
+
+      const roundCounts = players.map(p => (p.rounds || []).length);
+      const maxRounds = Math.max(0, ...roundCounts);
+      const myRoundCount = roundCounts[myIdx];
+      const myPlayer = players[myIdx];
+
+      if (myRoundCount >= maxRounds) return;
+      if (Array.isArray(nudge.targetIds) && nudge.targetIds.length > 0 && !nudge.targetIds.includes(myPlayer.id)) {
+        return;
+      }
+
+      lastSeenNudgeAt = nudge.at;
+      try {
+        sessionStorage.setItem(`flip7_last_nudge_${roomId}`, String(nudge.at));
+      } catch(e) {}
+
+      if (isNudgeAlertsEnabled()) {
+        playNudgeChime(true);
+      }
+      showNudgeAlertPopup(nudge.from || 'Table', myRoundCount + 1);
+
+      const banner = document.getElementById('myTurnScoreBanner');
+      if (banner && !banner.classList.contains('hidden')) {
+        banner.classList.add('guide-highlight');
+        if (myTurnPulseTimeout) clearTimeout(myTurnPulseTimeout);
+        myTurnPulseTimeout = setTimeout(() => {
+          banner.classList.remove('guide-highlight');
+          myTurnPulseTimeout = null;
+        }, 4000);
+      }
     }
 
     function escapeHtml(str) {
@@ -2244,6 +2642,7 @@
 
       if (!gameState.players || gameState.players.length === 0) {
         if (roundBadge) roundBadge.innerText = 'Round 1';
+        updateMyTurnBannerAndNudgeUI([], 0, 0, false);
         tbody.innerHTML = '<tr><td colspan="4" class="text-center py-6 text-slate-500">No players yet. Add up to 10 players to start!</td></tr>';
         renderPlayerSelector();
         return;
@@ -2270,6 +2669,8 @@
           roundBadge.className = "px-2 py-0.5 rounded-full bg-slate-900 border border-slate-700 text-[11px] font-semibold text-emerald-300";
         }
       }
+
+      updateMyTurnBannerAndNudgeUI(roundCounts, maxRounds, minRounds, isMidRound);
 
       let activeWinner = null;
       let highestWinningScore = -Infinity;
@@ -2370,7 +2771,7 @@
               ${wins > 0 ? `<span class="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full bg-amber-500/15 border border-amber-400/40 text-amber-300 text-[10px] font-bold shrink-0" title="${wins} game${wins === 1 ? '' : 's'} won in this room">🏆 ${wins}</span>` : ''}
               ${isDealer ? `<span class="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded bg-indigo-500/25 border border-indigo-400/50 text-indigo-200 text-[10px] font-bold tracking-wide shrink-0" title="Current Dealer for Round ${minRounds + 1}">🃏 Dealer</span>` : `<button onclick="setCurrentDealer(${idx})" class="text-[11px] opacity-35 hover:opacity-100 transition px-1 shrink-0" title="Set ${escapeHtml(p.name)} as current dealer">🃏</button>`}
               ${hasWon ? '<span class="text-amber-400 font-bold text-[10px] sm:text-xs bg-amber-500/20 border border-amber-400/40 px-1.5 py-0.5 rounded shrink-0">Winner!</span>' : ''}
-              ${needsScoreForCurrentRound ? `<span class="inline-flex items-center px-1.5 py-0.5 rounded bg-amber-500/20 border border-amber-400/50 text-amber-300 text-[10px] font-bold tracking-wide shrink-0" title="Waiting for Round ${pRoundCount + 1} score">⏳ Needs R${pRoundCount + 1}</span>` : ''}
+              ${needsScoreForCurrentRound ? (isMe ? `<span class="inline-flex items-center px-1.5 py-0.5 rounded bg-amber-500/20 border border-amber-400/50 text-amber-300 text-[10px] font-bold tracking-wide shrink-0" title="Waiting for Round ${pRoundCount + 1} score">⏳ Needs R${pRoundCount + 1}</span>` : `<button type="button" onclick="sendNudgeToPlayer(${idx})" class="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400/50 text-amber-300 text-[10px] font-bold tracking-wide shrink-0 transition active:scale-95" title="Send nudge to ${escapeHtml(p.name)} for Round ${pRoundCount + 1}">⏳ Needs R${pRoundCount + 1} 🔔</button>`) : ''}
             </div>
           </td>
           <td class="py-1.5 px-1.5 sm:px-3 text-center align-middle whitespace-nowrap">
@@ -3016,7 +3417,10 @@
       if (gameState.players.length > 0) {
         gameState.dealerOffset = ((gameState.dealerOffset || 0) + 1) % gameState.players.length;
       }
+      delete gameState.nudge;
       celebratedWinnerId = null;
+      lastNotifiedMissingRoundKey = null;
+      dismissNudgeAlertPopup();
       dismissAmazeBanner();
       renderScoreboard();
       await syncState();
@@ -3049,11 +3453,11 @@
       }
     }
 
-    async function commitRoundScore(overrideScore = null) {
+    async function commitRoundScore(overrideScore = null, overridePlayerIdx = null) {
       if (isCommittingScore) return;
       dismissActiveKeyboard();
       hideInlineScoreFeedback();
-      const pIdx = getSelectedPlayerIndex();
+      const pIdx = (typeof overridePlayerIdx === 'number') ? overridePlayerIdx : getSelectedPlayerIndex();
       if (pIdx === null || isNaN(pIdx)) {
         return showToast("Please select or add a player before adding a score.", "error");
       }
@@ -3094,6 +3498,23 @@
 
         if (!targetPlayer.rounds) targetPlayer.rounds = [];
         targetPlayer.rounds.push(score);
+
+        const updatedCounts = (gameState.players || []).map(p => (p.rounds || []).length);
+        const updatedMax = updatedCounts.length > 0 ? Math.max(...updatedCounts) : 0;
+        const updatedMin = updatedCounts.length > 0 ? Math.min(...updatedCounts) : 0;
+        if (gameState.nudge) {
+          if (updatedMin >= updatedMax) {
+            delete gameState.nudge;
+          } else if (Array.isArray(gameState.nudge.targetIds) && gameState.nudge.targetIds.length > 0) {
+            const remainingBehind = new Set(
+              gameState.players.filter(p => (p.rounds || []).length < updatedMax).map(p => p.id)
+            );
+            gameState.nudge.targetIds = gameState.nudge.targetIds.filter(id => remainingBehind.has(id));
+            if (gameState.nudge.targetIds.length === 0) {
+              delete gameState.nudge;
+            }
+          }
+        }
 
         const targetIdx = gameState.players.indexOf(targetPlayer);
         renderScoreboard();
@@ -3426,6 +3847,9 @@
         timestamp: Date.now()
       };
       celebratedWinnerId = null;
+      lastSeenNudgeAt = 0;
+      lastNotifiedMissingRoundKey = null;
+      dismissNudgeAlertPopup();
       dismissAmazeBanner();
       saveLocal();
       applyModeUI();
@@ -3538,6 +3962,7 @@
     updateWhistlerUI();
     initAgePreferences();
     initAmazePreference();
+    initNudgeAlertsPreference();
     updateIdentityUI();
     renderNumberButtons();
     renderScoreboard();
