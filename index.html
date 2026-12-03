@@ -629,10 +629,13 @@
       <div class="flex flex-wrap justify-between items-center gap-2">
         <div class="flex flex-wrap items-center gap-2 sm:gap-3">
           <h2 class="text-base sm:text-lg font-bold text-amber-400">Round Scoring</h2>
-          <div class="inline-flex flex-wrap bg-slate-900 p-0.5 rounded-lg border border-slate-700 text-xs font-semibold">
-            <button id="btnTabCalc" onclick="setInputMode('calc')" class="px-2.5 sm:px-3 py-1 rounded-md bg-amber-500 text-slate-950 font-bold transition-all">Card Calculator</button>
-            <button id="btnTabManual" onclick="setInputMode('manual')" class="px-2.5 sm:px-3 py-1 rounded-md text-slate-400 hover:text-white transition-all">Manual Score</button>
-          </div>
+          <button id="quickBustBtn" onclick="commitRoundScore(0)" class="px-2.5 sm:px-3 py-1 bg-red-950/80 hover:bg-red-900 border border-red-700 disabled:opacity-50 disabled:pointer-events-none text-red-200 font-bold text-xs rounded-lg transition whitespace-nowrap shadow-sm active:scale-95" title="Immediately log 0 points for this round">
+            💥 Bust (0)
+          </button>
+        </div>
+        <div class="inline-flex flex-wrap bg-slate-900 p-0.5 rounded-lg border border-slate-700 text-xs font-semibold">
+          <button id="btnTabCalc" onclick="setInputMode('calc')" class="px-2.5 sm:px-3 py-1 rounded-md bg-amber-500 text-slate-950 font-bold transition-all">Card Calculator</button>
+          <button id="btnTabManual" onclick="setInputMode('manual')" class="px-2.5 sm:px-3 py-1 rounded-md text-slate-400 hover:text-white transition-all">Manual Score</button>
         </div>
       </div>
 
@@ -712,11 +715,10 @@
           <label class="text-xs font-semibold text-slate-300">Enter Round Score Directly:</label>
           <div class="flex flex-wrap items-center gap-2">
             <input type="number" id="manualScoreInput" enterkeyhint="done" placeholder="0" oninput="updateManualScore()" onkeydown="if(event.key==='Enter'||event.keyCode===13){event.preventDefault();dismissActiveKeyboard();commitRoundScore();}" class="bg-slate-800 border border-slate-600 rounded-lg px-3 py-2 text-lg sm:text-xl font-mono font-bold text-amber-400 w-28 sm:w-36 max-w-full focus:outline-none focus:border-amber-400">
-            <button id="manualBustPresetBtn" onclick="setManualPreset(0)" class="px-3 py-2 bg-red-950/70 border border-red-800 hover:bg-red-900 text-red-300 rounded-lg text-xs font-bold transition active:scale-95">Bust (0)</button>
             <button onclick="setManualPreset(15)" class="px-3 py-2 bg-slate-800 border border-slate-600 hover:bg-slate-700 text-slate-300 rounded-lg text-xs font-bold transition active:scale-95">+15</button>
           </div>
         </div>
-        <p class="text-xs text-slate-400 max-w-sm">Type any score already tallied on the table or use the shortcut buttons. Press Enter or click "Add to Score" to commit.</p>
+        <p class="text-xs text-slate-400 max-w-sm">Type any score already tallied on the table or use the +15 shortcut. Press Enter or click "Add to Score" to commit.</p>
       </div>
 
       <!-- Calculation Breakdown & Player Selector -->
@@ -737,10 +739,6 @@
 
           <button id="commitScoreBtn" onclick="commitRoundScore()" class="px-3 sm:px-3.5 py-1.5 bg-amber-500 hover:bg-amber-600 disabled:opacity-50 disabled:pointer-events-none text-slate-900 font-bold text-xs rounded-lg transition whitespace-nowrap shadow-sm active:scale-95">
             Add to Score
-          </button>
-
-          <button id="quickBustBtn" onclick="commitRoundScore(0)" class="px-2.5 sm:px-3 py-1.5 bg-red-950/80 hover:bg-red-900 border border-red-700 disabled:opacity-50 disabled:pointer-events-none text-red-200 font-bold text-xs rounded-lg transition whitespace-nowrap shadow-sm active:scale-95" title="Immediately log 0 points for this round">
-            💥 Bust (0)
           </button>
 
           <!-- Undo option for scores added to other players -->
@@ -2984,14 +2982,17 @@
       },
       {
         title: "4. One-Tap Bust Button",
-        desc: "Busted your hand? Tap the red 💥 Bust (0) button next to Add to Score to immediately log 0 points for the round.",
+        desc: "Busted your hand? Tap the red 💥 Bust (0) button right next to Round Scoring to immediately log 0 points without scrolling down.",
         mockup: `
           <div class="space-y-3">
             <div class="guide-highlight bg-slate-900 border border-red-500/80 p-3 rounded-xl flex flex-wrap items-center justify-between gap-2">
-              <span class="text-xs font-bold text-amber-400">Round Total: 0 pts</span>
               <div class="flex flex-wrap items-center gap-2">
-                <span class="px-3 py-1.5 bg-amber-500 text-slate-900 font-bold text-xs rounded-lg opacity-60">Add to Score</span>
-                <span class="px-3 py-1.5 bg-red-950/80 border border-red-700 text-red-200 font-bold text-xs rounded-lg shadow-sm">💥 Bust (0)</span>
+                <span class="text-sm font-bold text-amber-400">Round Scoring</span>
+                <span class="px-2.5 py-1 bg-red-950/80 border border-red-700 text-red-200 font-bold text-xs rounded-lg shadow-sm">💥 Bust (0)</span>
+              </div>
+              <div class="inline-flex bg-slate-800 p-0.5 rounded-lg border border-slate-700 text-[11px] font-semibold">
+                <span class="px-2 py-0.5 rounded bg-amber-500 text-slate-950 font-bold">Card Calculator</span>
+                <span class="px-2 py-0.5 text-slate-400">Manual Score</span>
               </div>
             </div>
           </div>
@@ -3016,7 +3017,6 @@
               <span class="text-xs text-slate-300 font-semibold">Manual Score Tab:</span>
               <div class="flex flex-wrap items-center gap-1.5">
                 <span class="bg-slate-900 border border-slate-600 rounded-lg px-2.5 py-1 text-base font-mono font-bold text-amber-400">42</span>
-                <span class="px-2 py-1 bg-red-950/70 border border-red-800 text-red-300 rounded-lg text-xs font-bold">Bust (0)</span>
                 <span class="px-2 py-1 bg-slate-800 border border-slate-600 text-slate-300 rounded-lg text-xs font-bold">+15</span>
               </div>
             </div>
