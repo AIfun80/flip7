@@ -261,6 +261,15 @@
           </button>
         </div>
       </div>
+
+      <div class="pt-2 border-t border-slate-700/60 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <button id="identityJoinRoomBtn" type="button" onclick="promptJoinRoom()" class="text-sky-400 hover:text-sky-300 font-semibold underline underline-offset-2 transition">
+          Have a room code? Join Room
+        </button>
+        <button type="button" onclick="openAppOverviewModal()" class="text-amber-300 hover:text-amber-200 font-semibold transition ml-auto">
+          First time? Quick Guide →
+        </button>
+      </div>
     </div>
   </div>
 
@@ -279,7 +288,7 @@
 
       <div class="text-xs text-slate-300 flex flex-wrap items-center justify-between gap-2 bg-slate-900/60 p-2.5 rounded-lg border border-slate-700/60">
         <span>Current Total: <span id="historyTotalScore" class="font-mono font-bold text-amber-300 text-sm">0</span> pts</span>
-        <span class="text-slate-400 text-[11px]">Click ✕ to delete any mistaken round</span>
+        <span class="text-slate-400 text-[11px]">Tap ✎ Edit to fix a round in place, or ✕ to delete</span>
       </div>
 
       <!-- Scrollable Rounds List -->
@@ -341,7 +350,7 @@
   </div>
 
   <!-- In-App Interactive Modal -->
-  <div id="customModal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm hidden p-3 sm:p-4">
+  <div id="customModal" class="fixed inset-0 z-[60] flex items-center justify-center bg-black/60 backdrop-blur-sm hidden p-3 sm:p-4">
     <div class="bg-slate-800 border border-slate-700 rounded-2xl max-w-md w-full p-4 sm:p-5 space-y-4 shadow-2xl animate-fade-in max-h-[92vh] overflow-y-auto zoom-compact-pad">
       <h3 id="modalTitle" class="text-base font-bold text-white"></h3>
       <p id="modalMessage" class="text-xs text-slate-300 leading-relaxed"></p>
@@ -356,7 +365,7 @@
   </div>
 
   <!-- Visual Walkthrough Guide Modal -->
-  <div id="appOverviewModal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-md hidden p-2.5 sm:p-4 md:p-6">
+  <div id="appOverviewModal" class="fixed inset-0 z-[55] flex items-center justify-center bg-black/85 backdrop-blur-md hidden p-2.5 sm:p-4 md:p-6">
     <div class="bg-slate-800 border border-slate-700 rounded-2xl max-w-2xl w-full p-4 sm:p-5 md:p-6 shadow-2xl animate-fade-in text-left min-h-[340px] max-h-[92vh] flex flex-col justify-between zoom-compact-pad">
       <div class="flex items-center justify-between pb-2.5 border-b border-slate-700 shrink-0">
         <div class="flex flex-wrap items-center gap-1.5" id="guideStepDots"></div>
@@ -506,6 +515,10 @@
           <svg class="w-3.5 h-3.5 fill-current shrink-0" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 16h-2v-2h2v2zm1.07-7.75l-.9.92C12.45 11.9 12 12.5 12 14h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H7c0-2.76 2.24-5 5-5s5 2.24 5 5c0 1.04-.42 1.99-1.07 2.75z"/></svg>
           <span>Guide</span>
         </button>
+        <button onclick="promptJoinRoom()" title="Join Existing Room by Code or Link" class="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 bg-slate-700 hover:bg-slate-600 text-slate-200 font-bold rounded-lg text-xs transition active:scale-95">
+          <svg class="w-3.5 h-3.5 fill-current shrink-0" viewBox="0 0 24 24"><path d="M10 17l5-5-5-5v3H3v4h7v3zm9-14H11v2h8v14h-8v2h8c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z"/></svg>
+          <span>Join Room</span>
+        </button>
         <button onclick="createNewRoom()" title="Start New Room" class="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 bg-slate-700 hover:bg-slate-600 text-slate-200 font-bold rounded-lg text-xs transition active:scale-95">
           <svg class="w-3.5 h-3.5 fill-current shrink-0" viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
           <span>New Room</span>
@@ -568,6 +581,20 @@
       </div>
     </div>
 
+    <!-- One-Time First-Visit Guide Tip Banner -->
+    <div id="firstVisitTipBanner" class="hidden bg-indigo-950/75 border border-indigo-500/50 rounded-xl px-3.5 py-2.5 shadow-md flex-wrap items-center justify-between gap-2.5 zoom-compact-pad">
+      <div class="flex items-center gap-2 text-xs text-indigo-100 min-w-0">
+        <span class="shrink-0">👋</span>
+        <span class="break-words">New here? Take a 30-second tour of scoring, modifiers &amp; nudges.</span>
+      </div>
+      <div class="flex items-center gap-2 shrink-0 ml-auto">
+        <button type="button" onclick="openAppOverviewModal()" class="px-3 py-1 bg-indigo-500 hover:bg-indigo-400 text-white font-bold rounded-lg text-xs transition active:scale-95 whitespace-nowrap">
+          Open Guide
+        </button>
+        <button type="button" onclick="dismissFirstVisitTip()" class="text-indigo-300/80 hover:text-white text-base font-bold leading-none px-1.5 py-0.5 transition" title="Dismiss">&times;</button>
+      </div>
+    </div>
+
     <!-- Match Standings Table -->
     <div class="bg-slate-800 rounded-xl p-3 sm:p-4 md:p-5 border border-slate-700 shadow-lg zoom-compact-pad">
       <div class="flex flex-wrap justify-between items-center gap-2 mb-3">
@@ -583,6 +610,19 @@
           <svg class="w-3 h-3 fill-current shrink-0" viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
           <span>Add Player (Max 10)</span>
         </button>
+      </div>
+
+      <!-- Solo / 0-Player Host Helper Banner -->
+      <div id="soloHostHelperBanner" class="hidden mb-3 bg-slate-900/75 border border-slate-700/80 rounded-xl p-2.5 sm:p-3 flex-wrap items-center justify-between gap-2 text-xs">
+        <span class="text-slate-300 break-words min-w-0 flex-1 basis-[200px]">Playing with others? Share the room so friends can join on their phones, or add players to keep score on this device.</span>
+        <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+          <button type="button" onclick="openShareModal()" class="px-2.5 py-1 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold rounded-lg text-xs transition active:scale-95 whitespace-nowrap">
+            📱 Share QR
+          </button>
+          <button type="button" onclick="promptAddPlayer()" class="px-2.5 py-1 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-lg text-xs transition active:scale-95 whitespace-nowrap">
+            + Add Player
+          </button>
+        </div>
       </div>
 
       <div class="w-full overflow-x-auto">
@@ -695,9 +735,9 @@
           <div>
             <label class="text-xs font-semibold text-slate-300">3. Status &amp; Rules:</label>
             <div class="flex flex-wrap gap-2 mt-1">
-              <label id="flip7BonusContainer" class="flex items-center gap-1.5 bg-slate-700/60 border border-slate-600 px-2.5 py-1.5 rounded-lg text-xs text-slate-400 cursor-default select-none transition">
+              <label id="flip7BonusContainer" onclick="handleFlip7BadgeClick()" class="flex items-center gap-1.5 bg-slate-700/60 border border-slate-600 px-2.5 py-1.5 rounded-lg text-xs text-slate-400 cursor-pointer select-none transition">
                 <input type="checkbox" id="flip7Bonus" disabled class="accent-amber-400 pointer-events-none shrink-0">
-                <span>Flip 7 Bonus (+15 pts)</span>
+                <span>Flip 7 (+15 • Auto at 7)</span>
               </label>
 
               <label id="brutalModeContainer" class="hidden items-center gap-1.5 bg-purple-950/60 border border-purple-800 px-2.5 py-1.5 rounded-lg text-xs cursor-pointer">
@@ -736,6 +776,11 @@
           <div id="playerSelectorContainer" class="flex flex-wrap items-center gap-1.5 max-w-full">
             <!-- Rendered by renderPlayerSelector() -->
           </div>
+
+          <label id="autoAdvanceContainer" class="hidden items-center gap-1.5 bg-slate-800 border border-slate-700 hover:border-amber-400/50 px-2 py-1 rounded-lg text-[11px] text-slate-300 cursor-pointer select-none transition" title="Automatically select the next player after logging a score (great for single-device scorekeeping)">
+            <input type="checkbox" id="autoAdvanceToggle" onchange="toggleAutoAdvanceSetting(this.checked)" class="accent-amber-400 w-3.5 h-3.5 rounded cursor-pointer shrink-0">
+            <span class="font-semibold whitespace-nowrap">Auto-next player</span>
+          </label>
 
           <button id="commitScoreBtn" onclick="commitRoundScore()" class="px-3 sm:px-3.5 py-1.5 bg-amber-500 hover:bg-amber-600 disabled:opacity-50 disabled:pointer-events-none text-slate-900 font-bold text-xs rounded-lg transition whitespace-nowrap shadow-sm active:scale-95">
             Add to Score
@@ -1040,6 +1085,7 @@
     let activePlayerIdx = null;
     let activeHistoryPlayerIdx = null;
     let activeHistoryPlayerId = null;
+    let editingHistoryRoundIdx = null;
     let scoringInputMode = 'calc';
     let celebratedWinnerId = null;
     let myPlayerId = null;
@@ -1068,7 +1114,7 @@
 
     let modalResolve = null;
 
-    function showModal({ title, message, showInput = false, defaultValue = '', confirmText = 'Confirm', cancelText = 'Cancel' }) {
+    function showModal({ title, message, showInput = false, defaultValue = '', confirmText = 'Confirm', cancelText = 'Cancel', maxLength = 20 }) {
       return new Promise((resolve) => {
         modalResolve = resolve;
         document.getElementById('modalTitle').innerText = title;
@@ -1081,6 +1127,7 @@
 
         confirmBtn.innerText = confirmText;
         cancelBtn.innerText = cancelText;
+        inputField.maxLength = maxLength;
 
         if (showInput) {
           inputContainer.classList.remove('hidden');
@@ -1692,12 +1739,82 @@
       }
     }
 
+    function isScoringInputEmpty() {
+      if (scoringInputMode === 'manual') {
+        const input = document.getElementById('manualScoreInput');
+        return !input || input.value.trim() === '';
+      }
+      const isX2 = Boolean(document.getElementById('modX2')?.checked);
+      const isDiv2 = Boolean(document.getElementById('modDiv2')?.checked);
+      return (
+        currentSelectedNumbers.length === 0 &&
+        !hasSecond13 &&
+        selectedPositiveMods.length === 0 &&
+        selectedNegativeMods.length === 0 &&
+        !isX2 &&
+        !isDiv2
+      );
+    }
+
+    function updateCommitButtonState() {
+      const btn = document.getElementById('commitScoreBtn');
+      if (!btn) return;
+      const players = gameState.players || [];
+      const pIdx = getSelectedPlayerIndex();
+      const targetPlayer = (pIdx !== null && pIdx >= 0 && pIdx < players.length) ? players[pIdx] : null;
+
+      if (!targetPlayer) {
+        btn.innerText = 'Add to Score';
+        btn.disabled = true;
+        btn.classList.remove('opacity-80');
+        return;
+      }
+
+      btn.disabled = Boolean(isCommittingScore);
+      const rawName = targetPlayer.name || 'Player';
+      const shortName = rawName.length > 12 ? rawName.slice(0, 11) + '…' : rawName;
+      const isEmpty = isScoringInputEmpty();
+
+      if (isEmpty) {
+        btn.innerText = `Add to ${shortName}`;
+        btn.classList.add('opacity-80');
+      } else {
+        const score = parseInt(document.getElementById('calculatedTotal')?.innerText || '0', 10);
+        const safeScore = isNaN(score) ? 0 : score;
+        btn.innerText = `Add ${safeScore} pts → ${shortName}`;
+        btn.classList.remove('opacity-80');
+      }
+    }
+
+    function isAutoAdvanceEnabled() {
+      const toggle = document.getElementById('autoAdvanceToggle');
+      return toggle ? toggle.checked : false;
+    }
+
+    function toggleAutoAdvanceSetting(enabled) {
+      try {
+        localStorage.setItem('flip7_auto_advance_pref', enabled ? 'true' : 'false');
+      } catch (e) {}
+    }
+
+    function initAutoAdvancePreference() {
+      try {
+        const pref = localStorage.getItem('flip7_auto_advance_pref');
+        const toggle = document.getElementById('autoAdvanceToggle');
+        if (toggle && pref !== null) {
+          toggle.checked = (pref === 'true');
+        }
+      } catch (e) {}
+    }
+
     function updateManualScore() {
       if (scoringInputMode !== 'manual') return;
-      const val = parseInt(document.getElementById('manualScoreInput').value, 10);
-      const total = isNaN(val) ? 0 : val;
+      const rawVal = (document.getElementById('manualScoreInput')?.value || '').trim();
+      const val = parseInt(rawVal, 10);
+      const total = (rawVal === '' || isNaN(val)) ? 0 : val;
       document.getElementById('calculatedTotal').innerText = total;
-      document.getElementById('formulaPreview').innerText = `Manual Entry = ${total}`;
+      document.getElementById('formulaPreview').innerText = rawVal === '' ? 'Type a round score above' : `Manual Entry = ${total}`;
+      updateCommitButtonState();
     }
 
     function setManualPreset(val) {
@@ -1875,14 +1992,34 @@
       });
     }
 
+    function isModalVisible(id) {
+      const el = document.getElementById(id);
+      return Boolean(el && !el.classList.contains('hidden'));
+    }
+
     window.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        dismissWhistlerGif();
-        closeRoundHistoryModal();
-        closeIdentityModal();
-        closeAppOverviewModal();
-        closeShareModal();
+      if (e.key !== 'Escape') return;
+      if (isModalVisible('customModal')) {
         closeModal(false);
+      } else if (isModalVisible('whistlerGifOverlay')) {
+        dismissWhistlerGif();
+      } else if (isModalVisible('nudgeAlertPopup')) {
+        dismissNudgeAlertPopup();
+      } else if (isModalVisible('appOverviewModal')) {
+        closeAppOverviewModal();
+      } else if (isModalVisible('shareRoomModal')) {
+        closeShareModal();
+      } else if (isModalVisible('roundHistoryModal')) {
+        if (typeof editingHistoryRoundIdx === 'number') {
+          cancelEditRound();
+        } else {
+          closeRoundHistoryModal();
+        }
+      } else if (isModalVisible('playerIdentityModal')) {
+        const closeBtn = document.getElementById('identityModalCloseBtn');
+        if (closeBtn && !closeBtn.classList.contains('hidden')) {
+          closeIdentityModal();
+        }
       }
     });
 
@@ -2202,8 +2339,15 @@
       if (flip7Checkbox) flip7Checkbox.checked = isFlip7;
       if (flip7Container) {
         flip7Container.className = isFlip7
-          ? "flex items-center gap-1.5 bg-amber-500/20 border border-amber-400 px-2.5 py-1.5 rounded-lg text-xs text-amber-300 font-bold cursor-default select-none transition shadow-sm"
-          : "flex items-center gap-1.5 bg-slate-700/60 border border-slate-600 px-2.5 py-1.5 rounded-lg text-xs text-slate-400 cursor-default select-none transition";
+          ? "flex items-center gap-1.5 bg-amber-500/20 border border-amber-400 px-2.5 py-1.5 rounded-lg text-xs text-amber-300 font-bold cursor-pointer select-none transition shadow-sm"
+          : "flex items-center gap-1.5 bg-slate-700/60 border border-slate-600 px-2.5 py-1.5 rounded-lg text-xs text-slate-400 cursor-pointer select-none transition";
+      }
+    }
+
+    function handleFlip7BadgeClick() {
+      const count = currentSelectedNumbers.length + (hasSecond13 ? 1 : 0);
+      if (count < 7) {
+        showToast("Flip 7 (+15) activates automatically when you select 7 number cards!", "info");
       }
     }
 
@@ -2228,6 +2372,17 @@
       }
 
       const isVengeance = (gameState.mode === 'vengeance');
+      if (!isVengeance) {
+        syncModX2UI(Boolean(document.getElementById('modX2')?.checked));
+      }
+
+      if (isScoringInputEmpty()) {
+        document.getElementById('calculatedTotal').innerText = "0";
+        document.getElementById('formulaPreview').innerText = "Tap number cards above (or 💥 Bust)";
+        updateCommitButtonState();
+        return;
+      }
+
       const hasZero = currentSelectedNumbers.includes(0);
       const count = currentSelectedNumbers.length + (hasSecond13 ? 1 : 0);
       const isFlip7 = (count === 7);
@@ -2235,6 +2390,7 @@
       if (isVengeance && hasZero && !isFlip7) {
         document.getElementById('calculatedTotal').innerText = "0";
         document.getElementById('formulaPreview').innerText = "Zero Card in line without Flip 7 = 0 Points";
+        updateCommitButtonState();
         return;
       }
 
@@ -2252,49 +2408,77 @@
 
         if (isDiv2) {
           subtotal = Math.floor(subtotal / 2);
-          formulaStr = `${sumNum} / 2 (${subtotal})`;
+          formulaStr = `${sumNum} ÷ 2 (${subtotal})`;
         } else {
           formulaStr = `${sumNum}`;
         }
 
         subtotal = subtotal + penalty;
-        formulaStr += ` ${penalty !== 0 ? penalty : '- 0'}`;
+        if (penalty !== 0) {
+          formulaStr += ` - ${Math.abs(penalty)}`;
+        }
 
         if (!brutalMode && subtotal < 0) {
           subtotal = 0;
-          formulaStr += ` (Floored at 0)`;
+          formulaStr += ` (min 0)`;
         }
 
         subtotal += flipBonus;
-        if (flipBonus > 0) formulaStr += ` + 15 (Flip 7)`;
+        if (flipBonus > 0) formulaStr += ` + 15 Flip 7`;
 
         document.getElementById('formulaPreview').innerText = `${formulaStr} = ${subtotal}`;
         document.getElementById('calculatedTotal').innerText = subtotal;
 
       } else {
         const isX2 = document.getElementById('modX2').checked;
-        syncModX2UI(isX2);
         const flatBonus = selectedPositiveMods.reduce((a, b) => a + b, 0);
         const flipBonus = isFlip7 ? 15 : 0;
 
         const multipliedSum = isX2 ? sumNum * 2 : sumNum;
         const total = multipliedSum + flatBonus + flipBonus;
 
-        document.getElementById('formulaPreview').innerText = `(${sumNum}${isX2 ? ' x 2' : ''}) + ${flatBonus} + ${flipBonus} = ${total}`;
+        const parts = [];
+        if (isX2) {
+          parts.push(sumNum > 0 ? `(${sumNum} × 2)` : `0 × 2`);
+        } else if (sumNum > 0 || (flatBonus === 0 && flipBonus === 0)) {
+          parts.push(`${sumNum}`);
+        }
+        if (flatBonus > 0) parts.push(`${flatBonus} mods`);
+        if (flipBonus > 0) parts.push(`15 Flip 7`);
+
+        document.getElementById('formulaPreview').innerText = `${parts.join(' + ')} = ${total}`;
         document.getElementById('calculatedTotal').innerText = total;
       }
+      updateCommitButtonState();
     }
 
     function renderPlayerSelector() {
       const container = document.getElementById('playerSelectorContainer');
+      const autoAdvanceContainer = document.getElementById('autoAdvanceContainer');
       container.innerHTML = '';
 
       const players = gameState.players || [];
+      if (autoAdvanceContainer) {
+        if (players.length >= 2) {
+          autoAdvanceContainer.classList.remove('hidden');
+          autoAdvanceContainer.classList.add('flex');
+        } else {
+          autoAdvanceContainer.classList.add('hidden');
+          autoAdvanceContainer.classList.remove('flex');
+        }
+      }
+
       if (players.length === 0) {
         container.innerHTML = '<span class="text-xs text-slate-500 italic">Add players first</span>';
         activePlayerIdx = null;
+        updateCommitButtonState();
         return;
       }
+
+      const roundCounts = players.map(p => (p.rounds || []).length);
+      const maxRounds = Math.max(0, ...roundCounts);
+      const minRounds = Math.min(...roundCounts);
+      const isMidRound = (maxRounds > 0 && minRounds < maxRounds);
 
       if (activePlayerIdx === null || activePlayerIdx < 0 || activePlayerIdx >= players.length) {
         let myIdx = -1;
@@ -2313,6 +2497,7 @@
             (myPlayerId && p.id === myPlayerId) ||
             (!myPlayerId && myPlayerName && p.name && p.name.trim().toLowerCase() === myPlayerName.trim().toLowerCase())
           );
+          const isWaiting = isMidRound && roundCounts[idx] < maxRounds;
           const label = document.createElement('label');
           label.className = `px-2.5 py-1 rounded-md text-xs font-bold cursor-pointer transition-all flex items-center gap-1.5 active:scale-95 ${
             isSelected 
@@ -2322,7 +2507,7 @@
           
           label.innerHTML = `
             <input type="radio" name="activePlayerRadio" value="${idx}" ${isSelected ? 'checked' : ''} class="hidden">
-            <span class="truncate max-w-[9rem]">${escapeHtml(p.name)}${isMe ? ' <span class="opacity-75 text-[10px] font-normal">(You)</span>' : ''}</span>
+            <span class="truncate max-w-[9rem]">${isWaiting ? '⏳ ' : ''}${escapeHtml(p.name)}${isMe ? ' <span class="opacity-75 text-[10px] font-normal">(You)</span>' : ''}</span>
           `;
 
           label.onclick = () => {
@@ -2347,7 +2532,8 @@
             (myPlayerId && p.id === myPlayerId) ||
             (!myPlayerId && myPlayerName && p.name && p.name.trim().toLowerCase() === myPlayerName.trim().toLowerCase())
           );
-          opt.innerText = p.name + (isMe ? ' (You)' : '');
+          const isWaiting = isMidRound && roundCounts[idx] < maxRounds;
+          opt.innerText = (isWaiting ? '⏳ ' : '') + p.name + (isMe ? ' (You)' : '');
           if (activePlayerIdx === idx) opt.selected = true;
           select.appendChild(opt);
         });
@@ -2357,11 +2543,13 @@
         select.onchange = (e) => {
           activePlayerIdx = parseInt(e.target.value, 10);
           hideOtherPlayerUndoBtn();
+          updateCommitButtonState();
           renderScoreboard();
         };
 
         container.appendChild(select);
       }
+      updateCommitButtonState();
     }
 
     function findMyPlayerIndex() {
@@ -2637,6 +2825,16 @@
 
       const target = gameState.targetScore || 200;
       const roundBadge = document.getElementById('roundProgressBadge');
+      const soloBanner = document.getElementById('soloHostHelperBanner');
+      if (soloBanner) {
+        if (!gameState.players || gameState.players.length <= 1) {
+          soloBanner.classList.remove('hidden');
+          soloBanner.classList.add('flex');
+        } else {
+          soloBanner.classList.add('hidden');
+          soloBanner.classList.remove('flex');
+        }
+      }
 
       if (!gameState.players || gameState.players.length === 0) {
         if (roundBadge) roundBadge.innerText = 'Round 1';
@@ -2767,29 +2965,31 @@
               </button>
               ${isMe ? '<span class="text-[10px] sm:text-xs font-black text-sky-200 bg-sky-500/30 border border-sky-400/50 px-1.5 py-0.5 rounded-full shadow-sm tracking-wide shrink-0">You</span>' : ''}
               ${wins > 0 ? `<span class="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full bg-amber-500/15 border border-amber-400/40 text-amber-300 text-[10px] font-bold shrink-0" title="${wins} game${wins === 1 ? '' : 's'} won in this room">🏆 ${wins}</span>` : ''}
-              ${isDealer ? `<span class="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded bg-indigo-500/25 border border-indigo-400/50 text-indigo-200 text-[10px] font-bold tracking-wide shrink-0" title="Current Dealer for Round ${minRounds + 1}">🃏 Dealer</span>` : `<button onclick="setCurrentDealer(${idx})" class="text-[11px] opacity-35 hover:opacity-100 transition px-1 shrink-0" title="Set ${escapeHtml(p.name)} as current dealer">🃏</button>`}
+              ${isDealer ? `<span class="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded bg-indigo-500/25 border border-indigo-400/50 text-indigo-200 text-[10px] font-bold tracking-wide shrink-0" title="Current Dealer for Round ${minRounds + 1}">🃏 Dealer</span>` : `<button onclick="setCurrentDealer(${idx})" class="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded bg-slate-900/70 hover:bg-indigo-500/20 border border-slate-700 hover:border-indigo-400/50 text-slate-400 hover:text-indigo-200 text-[10px] font-semibold transition shrink-0" title="Set ${escapeHtml(p.name)} as current dealer">🃏 Deal</button>`}
               ${hasWon ? '<span class="text-amber-400 font-bold text-[10px] sm:text-xs bg-amber-500/20 border border-amber-400/40 px-1.5 py-0.5 rounded shrink-0">Winner!</span>' : ''}
               ${needsScoreForCurrentRound ? (isMe ? `<span class="inline-flex items-center px-1.5 py-0.5 rounded bg-amber-500/20 border border-amber-400/50 text-amber-300 text-[10px] font-bold tracking-wide shrink-0" title="Waiting for Round ${pRoundCount + 1} score">⏳ Needs R${pRoundCount + 1}</span>` : `<button type="button" onclick="sendNudgeToPlayer(${idx})" class="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400/50 text-amber-300 text-[10px] font-bold tracking-wide shrink-0 transition active:scale-95" title="Send nudge to ${escapeHtml(p.name)} for Round ${pRoundCount + 1}">⏳ Needs R${pRoundCount + 1} 🔔</button>`) : ''}
             </div>
           </td>
           <td class="py-1.5 px-1.5 sm:px-3 text-center align-middle whitespace-nowrap">
-            <div class="inline-flex flex-col items-center justify-center bg-slate-900/75 border border-slate-700/70 rounded-lg px-2 sm:px-3 py-1 shadow-inner min-w-[3.5rem]">
+            <button type="button" onclick="selectPlayerForScoring(${idx})" class="inline-flex flex-col items-center justify-center bg-slate-900/75 hover:bg-slate-900 border ${isCurrentlyActive ? 'border-amber-400/70' : 'border-slate-700/70'} hover:border-amber-400/70 rounded-lg px-2 sm:px-3 py-1 shadow-inner min-w-[3.5rem] cursor-pointer transition active:scale-95" title="Tap to score for ${escapeHtml(p.name)}">
               <div class="font-mono text-lg sm:text-xl md:text-2xl font-black leading-tight ${hasWon ? 'text-amber-400' : 'text-amber-300'}">${escapeHtml(total)}</div>
               <div class="text-[10px] font-sans font-semibold ${hasWon ? 'text-emerald-400' : 'text-slate-400'}">${hasWon ? '🎯 Goal!' : `${escapeHtml(pointsNeeded)} away`}</div>
-            </div>
+            </button>
           </td>
           <td class="py-2 px-1.5 sm:px-3 text-slate-400 text-xs align-middle break-words">
-            <button onclick="openRoundHistoryModal(${idx})" class="text-left hover:text-amber-300 transition group inline break-words" title="Click to view and edit rounds">
-              <span class="underline decoration-slate-600 group-hover:decoration-amber-300 underline-offset-2 font-mono break-words">${(p.rounds || []).map(r => escapeHtml(r)).join(' + ') || '0'}</span><span class="text-[10px] text-slate-500 group-hover:text-amber-400 ml-1 inline-block">✎</span>
+            <button onclick="openRoundHistoryModal(${idx})" class="max-w-full text-left bg-slate-900/50 hover:bg-slate-700/60 border border-slate-700/70 hover:border-amber-400/50 rounded-lg px-2 py-1 hover:text-amber-300 transition group inline-flex flex-wrap items-baseline break-words" title="Tap to view or edit rounds">
+              ${(p.rounds || []).length > 0
+                ? `<span class="font-mono break-words min-w-0">${p.rounds.map(r => escapeHtml(r)).join(' + ')}</span><span class="text-[10px] text-amber-400/90 font-semibold ml-1.5 whitespace-nowrap">✎ Edit</span>`
+                : `<span class="text-slate-500">No rounds</span><span class="text-[10px] text-amber-400/80 font-semibold ml-1.5 whitespace-nowrap">+ Add</span>`
+              }
             </button>
           </td>
           <td class="py-2 px-1 sm:px-2.5 text-center align-middle whitespace-nowrap">
-            <div class="inline-flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-2">
-              <button onclick="removeLastRound(${idx})" class="text-xs font-semibold text-amber-400 hover:text-amber-300 hover:underline" title="Undo last round score">
+            <div class="inline-flex flex-col sm:flex-row items-center justify-center gap-1.5">
+              <button onclick="removeLastRound(${idx})" class="px-2 py-1 rounded-md bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 text-xs font-semibold text-amber-300 transition active:scale-95" title="Undo last round score">
                 Undo
               </button>
-              <span class="hidden sm:inline text-slate-600">|</span>
-              <button onclick="promptRemovePlayer(${idx})" class="text-xs font-bold text-red-400 hover:text-red-300 hover:underline px-1" title="Remove player from match">
+              <button onclick="promptRemovePlayer(${idx})" class="px-2 py-1 rounded-md bg-red-500/10 hover:bg-red-500/25 border border-red-500/30 text-xs font-bold text-red-300 transition active:scale-95" title="Remove player from match">
                 ✕
               </button>
             </div>
@@ -2932,7 +3132,7 @@
               <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
                 <span class="text-xs font-bold text-amber-400">Round Total: 16 pts</span>
                 <button class="px-3.5 py-1.5 bg-amber-500 text-slate-900 font-bold text-xs rounded-lg shadow-sm pointer-events-none">
-                  Add to Score
+                  Add 16 pts → Chris
                 </button>
               </div>
             </div>
@@ -2972,7 +3172,7 @@
               </div>
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <span class="bg-amber-500/20 border border-amber-400 px-2.5 py-1 rounded-lg text-xs text-amber-300 font-bold">
-                  ☑ Flip 7 Bonus (+15 pts)
+                  ☑ Flip 7 (+15 • Auto at 7)
                 </span>
                 <span class="text-xs font-mono text-amber-400 font-bold">Cards: 7/7</span>
               </div>
@@ -3018,6 +3218,23 @@
               <div class="flex flex-wrap items-center gap-1.5">
                 <span class="bg-slate-900 border border-slate-600 rounded-lg px-2.5 py-1 text-base font-mono font-bold text-amber-400">42</span>
                 <span class="px-2 py-1 bg-slate-800 border border-slate-600 text-slate-300 rounded-lg text-xs font-bold">+15</span>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      {
+        title: "6. Fix Mistakes & Live Nudges",
+        desc: "Made a typo? Tap Undo on any row, or tap a player's round list (✎ Edit) to change or delete any round in place. Tap 🔔 Nudge to ping players who haven't entered their score yet.",
+        mockup: `
+          <div class="space-y-2.5">
+            <div class="guide-highlight bg-slate-800/90 border border-amber-500/80 p-2.5 rounded-xl flex flex-wrap items-center justify-between gap-2 text-xs">
+              <span class="bg-slate-900/70 border border-slate-700 rounded-lg px-2 py-1 font-mono text-slate-300">
+                18 + 24 <span class="text-amber-400 font-sans font-semibold ml-1">✎ Edit</span>
+              </span>
+              <div class="flex items-center gap-1.5">
+                <span class="px-2 py-1 rounded-md bg-amber-500/10 border border-amber-500/30 text-amber-300 font-semibold">Undo</span>
+                <span class="px-2 py-0.5 rounded-full bg-amber-500 text-slate-950 font-bold text-[11px]">🔔 Nudge</span>
               </div>
             </div>
           </div>
@@ -3087,7 +3304,30 @@
       }
     }
 
+    function initFirstVisitTip() {
+      const banner = document.getElementById('firstVisitTipBanner');
+      if (!banner) return;
+      try {
+        if (localStorage.getItem('flip7_guide_seen_v1') !== 'true') {
+          banner.classList.remove('hidden');
+          banner.classList.add('flex');
+        }
+      } catch (e) {}
+    }
+
+    function dismissFirstVisitTip() {
+      const banner = document.getElementById('firstVisitTipBanner');
+      if (banner) {
+        banner.classList.add('hidden');
+        banner.classList.remove('flex');
+      }
+      try {
+        localStorage.setItem('flip7_guide_seen_v1', 'true');
+      } catch (e) {}
+    }
+
     function openAppOverviewModal() {
+      dismissFirstVisitTip();
       const modal = document.getElementById('appOverviewModal');
       if (modal) {
         modal.classList.remove('hidden');
@@ -3182,6 +3422,12 @@
         addNewContainer.classList.add('hidden');
       } else {
         addNewContainer.classList.remove('hidden');
+      }
+
+      const joinRoomBtn = document.getElementById('identityJoinRoomBtn');
+      if (joinRoomBtn) {
+        if (players.length === 0) joinRoomBtn.classList.remove('hidden');
+        else joinRoomBtn.classList.add('hidden');
       }
 
       modal.classList.remove('hidden');
@@ -3453,6 +3699,17 @@
       }
     }
 
+    function selectPlayerForScoring(idx) {
+      const players = gameState.players || [];
+      if (!players[idx]) return;
+      activePlayerIdx = idx;
+      hideOtherPlayerUndoBtn();
+      renderPlayerSelector();
+      renderScoreboard();
+      updateCommitButtonState();
+      showToast(`Scoring for ${players[idx].name}`, "info");
+    }
+
     async function commitRoundScore(overrideScore = null, overridePlayerIdx = null) {
       if (isCommittingScore) return;
       dismissActiveKeyboard();
@@ -3465,6 +3722,16 @@
       if (!localTargetPlayer) return;
       const targetPlayerId = localTargetPlayer.id;
       const targetPlayerName = localTargetPlayer.name;
+
+      if (typeof overrideScore !== 'number' && isScoringInputEmpty()) {
+        const confirmZero = await showModal({
+          title: "No Score Entered",
+          message: `No cards or points are selected yet. Log 0 pts for "${targetPlayerName}"? (Tip: Use 💥 Bust (0) for a one-tap bust.)`,
+          confirmText: "Log 0 pts",
+          cancelText: "Cancel"
+        });
+        if (!confirmZero) return;
+      }
 
       const isScoringForOther = Boolean(
         (myPlayerId && targetPlayerId !== myPlayerId) ||
@@ -3544,8 +3811,19 @@
           clearCalculatorHand();
         }
 
-        // Default back to "You" on this device
-        if (myPlayerId && gameState.players) {
+        // Select next waiting player when Auto-next is enabled, otherwise default back to "You"
+        if (isAutoAdvanceEnabled() && gameState.players && gameState.players.length >= 2) {
+          const n = gameState.players.length;
+          let nextIdx = -1;
+          for (let offset = 1; offset <= n; offset++) {
+            const candidateIdx = (targetIdx + offset) % n;
+            if ((gameState.players[candidateIdx].rounds || []).length < updatedMax) {
+              nextIdx = candidateIdx;
+              break;
+            }
+          }
+          activePlayerIdx = (nextIdx !== -1) ? nextIdx : ((targetIdx + 1) % n);
+        } else if (myPlayerId && gameState.players) {
           const myIdx = gameState.players.findIndex(p => p.id === myPlayerId);
           if (myIdx !== -1) activePlayerIdx = myIdx;
         } else if (myPlayerName && gameState.players) {
@@ -3558,8 +3836,8 @@
       } finally {
         isCommittingScore = false;
         isPushing = false;
-        if (commitBtn) commitBtn.disabled = false;
         if (quickBustBtn) quickBustBtn.disabled = false;
+        updateCommitButtonState();
       }
     }
 
@@ -3695,6 +3973,7 @@
       activeHistoryPlayerIdx = idx;
       const player = gameState.players[idx];
       activeHistoryPlayerId = player.id;
+      editingHistoryRoundIdx = null;
 
       document.getElementById('historyPlayerName').innerText = player.name;
       const total = (player.rounds || []).reduce((a, b) => a + b, 0);
@@ -3720,15 +3999,79 @@
       rounds.forEach((pts, rIdx) => {
         const safeIdx = Number.isInteger(rIdx) ? rIdx : 0;
         const row = document.createElement('div');
-        row.className = "flex items-center justify-between bg-slate-900/80 px-3 py-2 rounded-lg border border-slate-700/60 text-xs";
-        row.innerHTML = `
-          <span class="text-slate-300 font-medium">Round ${escapeHtml(safeIdx + 1)}: <span class="font-mono font-bold text-amber-300">${escapeHtml(pts)} pts</span></span>
-          <button onclick="deleteSpecificRound(${safeIdx})" class="text-red-400 hover:text-red-300 font-bold px-2 py-0.5 rounded hover:bg-slate-800 transition" title="Delete this round">
-            ✕ Delete
-          </button>
-        `;
+        row.className = "flex flex-wrap items-center justify-between gap-2 bg-slate-900/80 px-3 py-2 rounded-lg border border-slate-700/60 text-xs";
+
+        if (editingHistoryRoundIdx === safeIdx) {
+          row.innerHTML = `
+            <span class="text-slate-300 font-medium">Round ${escapeHtml(safeIdx + 1)}:</span>
+            <div class="flex flex-wrap items-center gap-1.5 ml-auto">
+              <input type="number" id="historyEditRoundInput" min="-500" max="1000" value="${escapeHtml(pts)}" enterkeyhint="done" onkeydown="if(event.key==='Enter'||event.keyCode===13){event.preventDefault();dismissActiveKeyboard();saveEditedRound(${safeIdx});}else if(event.key==='Escape'){event.stopPropagation();cancelEditRound();}" class="w-20 bg-slate-800 border border-amber-400 rounded-md px-2 py-1 text-xs font-mono font-bold text-amber-300 focus:outline-none">
+              <button type="button" onclick="saveEditedRound(${safeIdx})" class="px-2.5 py-1 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-md transition active:scale-95">Save</button>
+              <button type="button" onclick="cancelEditRound()" class="px-2 py-1 bg-slate-700 hover:bg-slate-600 text-slate-200 font-semibold rounded-md transition active:scale-95">Cancel</button>
+            </div>
+          `;
+        } else {
+          row.innerHTML = `
+            <span class="text-slate-300 font-medium">Round ${escapeHtml(safeIdx + 1)}: <span class="font-mono font-bold text-amber-300">${escapeHtml(pts)} pts</span></span>
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="startEditRound(${safeIdx})" class="text-amber-300 hover:text-amber-200 font-semibold px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 border border-slate-700 transition" title="Edit this round">
+                ✎ Edit
+              </button>
+              <button type="button" onclick="deleteSpecificRound(${safeIdx})" class="text-red-400 hover:text-red-300 font-bold px-2 py-0.5 rounded hover:bg-slate-800 transition" title="Delete this round">
+                ✕ Delete
+              </button>
+            </div>
+          `;
+        }
         listContainer.appendChild(row);
       });
+
+      if (editingHistoryRoundIdx !== null) {
+        const editInput = document.getElementById('historyEditRoundInput');
+        if (editInput) {
+          setTimeout(() => { editInput.focus(); editInput.select(); }, 30);
+        }
+      }
+    }
+
+    function startEditRound(rIdx) {
+      const player = getActiveHistoryPlayer();
+      if (!player || !player.rounds || player.rounds[rIdx] === undefined) return;
+      editingHistoryRoundIdx = rIdx;
+      renderHistoryRoundsList(player);
+    }
+
+    function cancelEditRound() {
+      const player = getActiveHistoryPlayer();
+      editingHistoryRoundIdx = null;
+      if (player) renderHistoryRoundsList(player);
+    }
+
+    async function saveEditedRound(rIdx) {
+      const input = document.getElementById('historyEditRoundInput');
+      const val = parseInt(input ? input.value : '', 10);
+      if (isNaN(val) || val < -500 || val > 1000) {
+        return showToast("Please enter points between -500 and 1000.", "error");
+      }
+
+      dismissActiveKeyboard();
+      isPushing = true;
+      await pullLatestRemoteState();
+      const player = getActiveHistoryPlayer();
+      if (!player || !player.rounds || player.rounds[rIdx] === undefined) {
+        isPushing = false;
+        editingHistoryRoundIdx = null;
+        return;
+      }
+
+      player.rounds[rIdx] = val;
+      editingHistoryRoundIdx = null;
+      renderHistoryRoundsList(player);
+      const total = player.rounds.reduce((a, b) => a + b, 0);
+      document.getElementById('historyTotalScore').innerText = total;
+      renderScoreboard();
+      await syncState();
+      showToast(`Updated Round ${rIdx + 1} to ${val} pts`, "success");
     }
 
     function closeRoundHistoryModal() {
@@ -3736,6 +4079,7 @@
       if (modal) modal.classList.add('hidden');
       activeHistoryPlayerIdx = null;
       activeHistoryPlayerId = null;
+      editingHistoryRoundIdx = null;
     }
 
     function getActiveHistoryPlayer() {
@@ -3771,6 +4115,7 @@
           return;
         }
         player.rounds.splice(rIdx, 1);
+        editingHistoryRoundIdx = null;
         renderHistoryRoundsList(player);
         const total = player.rounds.reduce((a, b) => a + b, 0);
         document.getElementById('historyTotalScore').innerText = total;
@@ -3814,7 +4159,128 @@
       showToast(`Added ${val} pts to ${player.name}`, "success");
     }
 
-    function createNewRoom() {
+    function parseRoomCodeInput(rawInput) {
+      if (typeof rawInput !== 'string') return null;
+      const trimmed = rawInput.trim();
+      if (!trimmed) return null;
+
+      let candidate = trimmed;
+      try {
+        if (/^https?:\/\//i.test(trimmed) || trimmed.includes('?room=') || trimmed.includes('&room=')) {
+          const urlStr = /^https?:\/\//i.test(trimmed)
+            ? trimmed
+            : `https://example.com/${trimmed.startsWith('?') ? trimmed : '?' + trimmed.replace(/^[^?]*\?/, '')}`;
+          const parsed = new URL(urlStr);
+          const paramRoom = parsed.searchParams.get('room');
+          if (paramRoom) candidate = paramRoom.trim();
+        }
+      } catch (e) {}
+
+      if (/^[a-zA-Z0-9_-]{3,24}$/.test(candidate)) {
+        return candidate.toLowerCase();
+      }
+      return null;
+    }
+
+    function switchToRoomInPlace(targetRoom, isNewRoom = false) {
+      roomId = targetRoom;
+      STORAGE_KEY = `flip7_cache_${roomId}`;
+      DB_URL = `${FIREBASE_BASE_URL}/rooms/${encodeURIComponent(roomId)}.json`;
+      document.getElementById('roomDisplay').innerText = roomId.toUpperCase();
+      myPlayerId = null;
+      myPlayerName = null;
+      hasPromptedIdentity = false;
+      hasCompletedInitialRemoteSync = false;
+      try {
+        if (isNewRoom) {
+          localStorage.removeItem(`flip7_player_id_${roomId}`);
+          localStorage.removeItem(`flip7_player_identity_${roomId}`);
+        } else {
+          myPlayerId = localStorage.getItem(`flip7_player_id_${roomId}`);
+          myPlayerName = localStorage.getItem(`flip7_player_identity_${roomId}`);
+        }
+      } catch(e) {}
+      updateIdentityUI();
+      gameState = {
+        players: [],
+        mode: 'standard',
+        targetScore: 200,
+        whistlerRules: false,
+        brutalMode: false,
+        dealerOffset: 0,
+        timestamp: isNewRoom ? Date.now() : 0
+      };
+      if (!isNewRoom) {
+        try {
+          const cached = JSON.parse(localStorage.getItem(STORAGE_KEY));
+          if (cached && typeof cached === 'object' && cached.timestamp) {
+            gameState = cached;
+            sanitizeGameState(gameState);
+          }
+        } catch(e) {}
+      }
+      celebratedWinnerId = null;
+      lastSeenNudgeAt = 0;
+      lastNotifiedMissingRoundKey = null;
+      activePlayerIdx = null;
+      dismissNudgeAlertPopup();
+      dismissAmazeBanner();
+      saveLocal();
+      applyModeUI();
+      renderNumberButtons();
+      renderScoreboard();
+      if (isNewRoom) {
+        syncState();
+        checkAndPromptIdentity();
+      } else {
+        fetchRemoteState(true);
+      }
+    }
+
+    async function promptJoinRoom() {
+      const raw = await showModal({
+        title: "Join Existing Room",
+        message: "Enter a room code (e.g. F7_K4M9P2X7Q1) or paste a room invite link:",
+        showInput: true,
+        defaultValue: "",
+        confirmText: "Join Room",
+        cancelText: "Cancel",
+        maxLength: 200
+      });
+      if (raw === null) return;
+      const targetRoom = parseRoomCodeInput(raw);
+      if (!targetRoom) {
+        return showToast("Invalid room code or link. Codes are 3-24 letters/numbers.", "error");
+      }
+      if (targetRoom === roomId) {
+        return showToast(`You are already in room ${roomId.toUpperCase()}.`, "info");
+      }
+
+      closeIdentityModal();
+      try {
+        if (window.location.protocol !== 'blob:' && window.location.protocol !== 'about:' && window.location.pathname) {
+          const targetUrl = new URL(window.location.href);
+          targetUrl.searchParams.set('room', targetRoom);
+          window.location.href = targetUrl.toString();
+          return;
+        }
+      } catch (e) {}
+
+      switchToRoomInPlace(targetRoom, false);
+      showToast(`Joined room: ${targetRoom.toUpperCase()}`, "success");
+    }
+
+    async function createNewRoom() {
+      if ((gameState.players || []).length > 0) {
+        const confirmed = await showModal({
+          title: "Start a New Room?",
+          message: `Leave room ${roomId.toUpperCase()} and start a fresh scoreboard?`,
+          confirmText: "Create New Room",
+          cancelText: "Stay Here"
+        });
+        if (!confirmed) return;
+      }
+
       const newRoom = 'f7_' + generateSecureToken(10);
       try {
         if (window.location.protocol !== 'blob:' && window.location.protocol !== 'about:' && window.location.pathname) {
@@ -3825,38 +4291,7 @@
         }
       } catch (e) {}
 
-      roomId = newRoom;
-      STORAGE_KEY = `flip7_cache_${roomId}`;
-      DB_URL = `${FIREBASE_BASE_URL}/rooms/${encodeURIComponent(roomId)}.json`;
-      document.getElementById('roomDisplay').innerText = roomId.toUpperCase();
-      myPlayerId = null;
-      myPlayerName = null;
-      hasPromptedIdentity = false;
-      try {
-        localStorage.removeItem(`flip7_player_id_${roomId}`);
-        localStorage.removeItem(`flip7_player_identity_${roomId}`);
-      } catch(e) {}
-      updateIdentityUI();
-      gameState = {
-        players: [],
-        mode: 'standard',
-        targetScore: 200,
-        whistlerRules: false,
-        brutalMode: false,
-        dealerOffset: 0,
-        timestamp: Date.now()
-      };
-      celebratedWinnerId = null;
-      lastSeenNudgeAt = 0;
-      lastNotifiedMissingRoundKey = null;
-      dismissNudgeAlertPopup();
-      dismissAmazeBanner();
-      saveLocal();
-      applyModeUI();
-      renderNumberButtons();
-      renderScoreboard();
-      syncState();
-      checkAndPromptIdentity();
+      switchToRoomInPlace(newRoom, true);
       showToast(`Created new room: ${roomId.toUpperCase()}`, "success");
     }
 
@@ -3963,6 +4398,8 @@
     initAgePreferences();
     initAmazePreference();
     initNudgeAlertsPreference();
+    initAutoAdvancePreference();
+    initFirstVisitTip();
     updateIdentityUI();
     renderNumberButtons();
     renderScoreboard();
