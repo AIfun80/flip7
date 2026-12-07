@@ -197,36 +197,11 @@
       background: #475569;
     }
 
-    /* Always-visible floating top bar for Add Score & Bust actions */
-    #floatingScoreBar {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      z-index: 40;
-      padding: calc(env(safe-area-inset-top, 0px) + 0.45rem) 0.625rem 0.45rem;
-      background: rgba(15, 23, 42, 0.92);
-      -webkit-backdrop-filter: blur(10px);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid rgba(51, 65, 85, 0.9);
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
-    }
-    .floating-score-bar-inner {
-      max-width: 64rem;
-      margin: 0 auto;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-      gap: 0.5rem;
-    }
-    #floatingScoreBar button {
-      max-width: 100%;
-    }
-    #floatingScoreBar.scoring-other {
-      background: rgba(30, 27, 75, 0.96);
-      border-bottom: 2px solid rgba(56, 189, 248, 0.9);
-      box-shadow: 0 6px 22px rgba(14, 165, 233, 0.28);
+    /* Quick Score & Bust action bar inside Round Scoring (wraps cleanly for long names) */
+    #roundActionBar.scoring-other {
+      background: rgba(30, 27, 75, 0.92);
+      border-color: rgba(56, 189, 248, 0.9);
+      box-shadow: 0 4px 16px rgba(14, 165, 233, 0.22);
     }
   </style>
 </head>
@@ -521,28 +496,6 @@
   <!-- Toast Notification Bar (Top-centered) -->
   <div id="toastContainer" class="fixed top-4 left-1/2 -translate-x-1/2 z-[70] flex flex-col items-center gap-2 max-w-sm w-full pointer-events-none px-4"></div>
 
-  <!-- Floating Top Score & Bust Bar -->
-  <div id="floatingScoreBar" role="region" aria-label="Quick score actions">
-    <div class="floating-score-bar-inner">
-      <button id="commitScoreBtn" onclick="commitRoundScore()" class="px-3.5 py-2 bg-amber-500 hover:bg-amber-400 disabled:opacity-50 disabled:pointer-events-none text-slate-950 font-bold text-xs sm:text-sm rounded-lg transition whitespace-nowrap shadow-sm active:scale-95">
-        Add to Score
-      </button>
-      <button id="quickBustBtn" onclick="commitRoundScore(0)" class="px-3 py-2 bg-red-950/90 hover:bg-red-900 border border-red-700 disabled:opacity-50 disabled:pointer-events-none text-red-200 font-bold text-xs sm:text-sm rounded-lg transition whitespace-nowrap shadow-sm active:scale-95" title="Immediately log 0 points for this round">
-        💥 Bust (0)
-      </button>
-      <button type="button" id="floatingClearBtn" onclick="clearActiveScoringInput()" class="hidden items-center px-2.5 py-2 bg-slate-700 hover:bg-slate-600 border border-slate-600 text-slate-200 font-bold text-xs rounded-lg transition shadow-sm active:scale-95 whitespace-nowrap" title="Clear selected cards or score input">
-        ✕ Clear
-      </button>
-      <button type="button" id="backToMeBtn" onclick="selectMyPlayerForScoring()" class="hidden items-center gap-1 px-2.5 py-2 bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-xs rounded-lg transition shadow-sm active:scale-95 whitespace-nowrap" title="Switch scoring target back to yourself">
-        <span>↩ Back to You</span>
-      </button>
-      <button id="otherPlayerUndoBtn" onclick="undoOtherPlayerScore()" class="hidden items-center gap-1 px-2.5 sm:px-3 py-2 bg-red-600 hover:bg-red-500 text-white font-bold text-xs rounded-lg transition shadow-sm active:scale-95 whitespace-nowrap" title="Undo the score you just added to another player">
-        <span>↩ Undo</span>
-        <span id="otherPlayerUndoLabel" class="text-[11px] font-normal opacity-90"></span>
-      </button>
-    </div>
-  </div>
-
   <!-- Main Container -->
   <div class="max-w-5xl mx-auto space-y-5 pb-5 sm:pb-6">
     
@@ -777,11 +730,33 @@
 
     <!-- Round Scoring Section -->
     <div id="roundScoringSection" class="bg-slate-800 rounded-xl p-3 sm:p-4 md:p-5 border border-slate-700 shadow-lg space-y-4 zoom-compact-pad">
-      <div class="flex flex-wrap justify-between items-center gap-2">
-        <h2 class="text-base sm:text-lg font-bold text-amber-400">Round Scoring</h2>
-        <div class="inline-flex flex-wrap bg-slate-900 p-0.5 rounded-lg border border-slate-700 text-xs font-semibold">
-          <button id="btnTabCalc" onclick="setInputMode('calc')" class="px-2.5 sm:px-3 py-1 rounded-md bg-amber-500 text-slate-950 font-bold transition-all">Card Calculator</button>
-          <button id="btnTabManual" onclick="setInputMode('manual')" class="px-2.5 sm:px-3 py-1 rounded-md text-slate-400 hover:text-white transition-all">Manual Score</button>
+      <div class="space-y-2.5">
+        <div class="flex flex-wrap justify-between items-center gap-2">
+          <h2 class="text-base sm:text-lg font-bold text-amber-400">Round Scoring</h2>
+          <div class="inline-flex flex-wrap bg-slate-900 p-0.5 rounded-lg border border-slate-700 text-xs font-semibold">
+            <button id="btnTabCalc" onclick="setInputMode('calc')" class="px-2.5 sm:px-3 py-1 rounded-md bg-amber-500 text-slate-950 font-bold transition-all">Card Calculator</button>
+            <button id="btnTabManual" onclick="setInputMode('manual')" class="px-2.5 sm:px-3 py-1 rounded-md text-slate-400 hover:text-white transition-all">Manual Score</button>
+          </div>
+        </div>
+
+        <!-- Score & Bust Action Bar (wraps onto multiple lines cleanly for long names & zoom modes) -->
+        <div id="roundActionBar" class="flex flex-wrap items-center gap-2 bg-slate-900/80 border border-slate-700 rounded-xl p-2 sm:p-3 transition-colors" role="region" aria-label="Quick score actions">
+          <button id="commitScoreBtn" onclick="commitRoundScore()" class="px-3.5 py-2 bg-amber-500 hover:bg-amber-400 disabled:opacity-50 disabled:pointer-events-none text-slate-950 font-bold text-xs sm:text-sm rounded-lg transition shadow-sm active:scale-95 max-w-full break-words text-center">
+            Add to Score
+          </button>
+          <button id="quickBustBtn" onclick="commitRoundScore(0)" class="px-3 py-2 bg-red-950/90 hover:bg-red-900 border border-red-700 disabled:opacity-50 disabled:pointer-events-none text-red-200 font-bold text-xs sm:text-sm rounded-lg transition shadow-sm active:scale-95 max-w-full break-words text-center" title="Immediately log 0 points for this round">
+            💥 Bust (0)
+          </button>
+          <button type="button" id="floatingClearBtn" onclick="clearActiveScoringInput()" class="hidden items-center px-2.5 py-2 bg-slate-700 hover:bg-slate-600 border border-slate-600 text-slate-200 font-bold text-xs rounded-lg transition shadow-sm active:scale-95 whitespace-nowrap" title="Clear selected cards or score input">
+            ✕ Clear
+          </button>
+          <button type="button" id="backToMeBtn" onclick="selectMyPlayerForScoring()" class="hidden items-center gap-1 px-2.5 py-2 bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-xs rounded-lg transition shadow-sm active:scale-95 whitespace-nowrap" title="Switch scoring target back to yourself">
+            <span>↩ Back to You</span>
+          </button>
+          <button id="otherPlayerUndoBtn" onclick="undoOtherPlayerScore()" class="hidden items-center gap-1 px-2.5 sm:px-3 py-2 bg-red-600 hover:bg-red-500 text-white font-bold text-xs rounded-lg transition shadow-sm active:scale-95 max-w-full break-words" title="Undo the score you just added to another player">
+            <span>↩ Undo</span>
+            <span id="otherPlayerUndoLabel" class="text-[11px] font-normal opacity-90"></span>
+          </button>
         </div>
       </div>
 
@@ -1283,27 +1258,14 @@
     function updateToastContainerPosition() {
       const container = document.getElementById('toastContainer');
       if (!container) return;
-      const bar = document.getElementById('floatingScoreBar');
-      const barHeight = bar ? bar.offsetHeight : 0;
-      const baseTop = barHeight > 0 ? barHeight + 10 : 16;
       const vv = window.visualViewport;
       if (vv) {
-        const topOffset = Math.max(0, Math.round(vv.offsetTop)) + baseTop;
+        const topOffset = Math.max(0, Math.round(vv.offsetTop)) + 16;
         container.style.top = `${topOffset}px`;
       } else {
-        container.style.top = `${baseTop}px`;
+        container.style.top = '';
       }
     }
-
-    function syncFloatingActionBarOffset() {
-      const bar = document.getElementById('floatingScoreBar');
-      if (!bar) return;
-      const h = bar.offsetHeight || 52;
-      document.body.style.paddingTop = `${h + 10}px`;
-      updateToastContainerPosition();
-    }
-
-    window.addEventListener('resize', syncFloatingActionBarOffset);
 
     if (window.visualViewport) {
       window.visualViewport.addEventListener('resize', updateToastContainerPosition);
@@ -1635,7 +1597,6 @@
       } else if (isSheOld) {
         document.documentElement.classList.add('she-old');
       }
-      syncFloatingActionBarOffset();
     }
 
     function toggleSheOld(enabled) {
@@ -1857,7 +1818,7 @@
     function updateCommitButtonState() {
       const btn = document.getElementById('commitScoreBtn');
       if (!btn) return;
-      const floatingBar = document.getElementById('floatingScoreBar');
+      const actionBar = document.getElementById('roundActionBar');
       const quickBustBtn = document.getElementById('quickBustBtn');
       const clearBtn = document.getElementById('floatingClearBtn');
       const backToMeBtn = document.getElementById('backToMeBtn');
@@ -1878,42 +1839,41 @@
       }
 
       if (!targetPlayer) {
-        if (floatingBar) floatingBar.classList.remove('scoring-other');
+        if (actionBar) actionBar.classList.remove('scoring-other');
         if (backToMeBtn) {
           backToMeBtn.classList.add('hidden');
           backToMeBtn.classList.remove('inline-flex');
         }
-        btn.className = "px-3.5 py-2 bg-amber-500 hover:bg-amber-400 disabled:opacity-50 disabled:pointer-events-none text-slate-950 font-bold text-xs sm:text-sm rounded-lg transition whitespace-nowrap shadow-sm active:scale-95";
+        btn.className = "px-3.5 py-2 bg-amber-500 hover:bg-amber-400 disabled:opacity-50 disabled:pointer-events-none text-slate-950 font-bold text-xs sm:text-sm rounded-lg transition shadow-sm active:scale-95 max-w-full break-words text-center";
         btn.innerText = 'Add to Score';
         btn.disabled = true;
         btn.classList.remove('opacity-80');
         if (quickBustBtn) {
           quickBustBtn.innerText = isWhistlerActive() ? '💥 Busted Bitch (0)' : '💥 Bust (0)';
         }
-        syncFloatingActionBarOffset();
         return;
       }
 
       const isScoringOther = isOtherPlayer(targetPlayer.id, targetPlayer.name);
-      if (floatingBar) {
-        floatingBar.classList.toggle('scoring-other', isScoringOther);
+      if (actionBar) {
+        actionBar.classList.toggle('scoring-other', isScoringOther);
       }
 
       btn.className = isScoringOther
-        ? "px-3.5 py-2 bg-indigo-500 hover:bg-indigo-400 border border-sky-400 disabled:opacity-50 disabled:pointer-events-none text-white font-bold text-xs sm:text-sm rounded-lg transition whitespace-nowrap shadow-sm active:scale-95"
-        : "px-3.5 py-2 bg-amber-500 hover:bg-amber-400 disabled:opacity-50 disabled:pointer-events-none text-slate-950 font-bold text-xs sm:text-sm rounded-lg transition whitespace-nowrap shadow-sm active:scale-95";
+        ? "px-3.5 py-2 bg-indigo-500 hover:bg-indigo-400 border border-sky-400 disabled:opacity-50 disabled:pointer-events-none text-white font-bold text-xs sm:text-sm rounded-lg transition shadow-sm active:scale-95 max-w-full break-words text-center"
+        : "px-3.5 py-2 bg-amber-500 hover:bg-amber-400 disabled:opacity-50 disabled:pointer-events-none text-slate-950 font-bold text-xs sm:text-sm rounded-lg transition shadow-sm active:scale-95 max-w-full break-words text-center";
       btn.disabled = Boolean(isCommittingScore);
 
       const rawName = targetPlayer.name || 'Player';
-      const shortName = rawName.length > 12 ? rawName.slice(0, 11) + '…' : rawName;
+      const shortName = rawName.length > 14 ? rawName.slice(0, 13) + '…' : rawName;
 
       if (isEmpty) {
-        btn.innerText = isScoringOther ? `⚠️ Add to ${shortName}` : `Add to ${shortName}`;
+        btn.innerText = isScoringOther ? `⚠️ Add to ${rawName}` : `Add to ${rawName}`;
         btn.classList.add('opacity-80');
       } else {
         const score = parseInt(document.getElementById('calculatedTotal')?.innerText || '0', 10);
         const safeScore = isNaN(score) ? 0 : score;
-        btn.innerText = isScoringOther ? `⚠️ Add ${safeScore} pts → ${shortName}` : `Add ${safeScore} pts → ${shortName}`;
+        btn.innerText = isScoringOther ? `⚠️ Add ${safeScore} pts → ${rawName}` : `Add ${safeScore} pts → ${rawName}`;
         btn.classList.remove('opacity-80');
       }
 
@@ -1936,8 +1896,6 @@
           backToMeBtn.classList.remove('inline-flex');
         }
       }
-
-      syncFloatingActionBarOffset();
     }
 
     function updateManualScore() {
@@ -4050,13 +4008,22 @@
         `
       },
       {
-        title: "4. Floating Add Score & Bust Bar",
-        desc: "Your Add to Score and red 💥 Bust (0) buttons stay pinned to the top of the screen so you can log points or a bust anytime without scrolling.",
+        title: "4. Round Scoring & One-Tap Bust",
+        desc: "Your Add to Score and red 💥 Bust (0) buttons sit right inside the Round Scoring header and wrap cleanly on mobile so long names never get cut off.",
         mockup: `
           <div class="space-y-3">
-            <div class="guide-highlight bg-slate-900 border border-amber-500/80 p-3 rounded-xl flex flex-wrap items-center justify-center gap-2 shadow-lg">
-              <span class="px-3 py-1.5 bg-amber-500 text-slate-950 font-bold text-xs rounded-lg shadow-sm">Add 16 pts → Chris</span>
-              <span class="px-3 py-1.5 bg-red-950/90 border border-red-700 text-red-200 font-bold text-xs rounded-lg shadow-sm">💥 Bust (0)</span>
+            <div class="guide-highlight bg-slate-900/90 border border-amber-500/80 p-3 rounded-xl space-y-2.5 shadow-lg">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-sm font-bold text-amber-400">Round Scoring</span>
+                <div class="inline-flex bg-slate-800 p-0.5 rounded-lg border border-slate-700 text-[11px] font-semibold">
+                  <span class="px-2 py-0.5 rounded bg-amber-500 text-slate-950 font-bold">Card Calculator</span>
+                  <span class="px-2 py-0.5 text-slate-400">Manual Score</span>
+                </div>
+              </div>
+              <div class="flex flex-wrap items-center gap-2 bg-slate-900 border border-slate-700 rounded-lg p-2">
+                <span class="px-3 py-1.5 bg-amber-500 text-slate-950 font-bold text-xs rounded-lg shadow-sm">Add 16 pts → Chris</span>
+                <span class="px-3 py-1.5 bg-red-950/90 border border-red-700 text-red-200 font-bold text-xs rounded-lg shadow-sm">💥 Bust (0)</span>
+              </div>
             </div>
           </div>
         `
@@ -4945,7 +4912,6 @@
         undoBtn.classList.remove('hidden');
         undoBtn.classList.add('inline-flex');
       }
-      syncFloatingActionBarOffset();
     }
 
     function hideOtherPlayerUndoBtn() {
@@ -4954,7 +4920,6 @@
         undoBtn.classList.add('hidden');
         undoBtn.classList.remove('inline-flex');
       }
-      syncFloatingActionBarOffset();
     }
 
     async function undoOtherPlayerScore() {
@@ -5712,7 +5677,6 @@
     renderNumberButtons();
     renderScoreboard();
     calculateScore();
-    syncFloatingActionBarOffset();
 
     // Start live Firebase SSE streaming (with automatic fallback polling)
     setupRealtimeSync();
