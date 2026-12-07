@@ -196,6 +196,38 @@
     ::-webkit-scrollbar-thumb:hover {
       background: #475569;
     }
+
+    /* Always-visible floating top bar for Add Score & Bust actions */
+    #floatingScoreBar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      padding: calc(env(safe-area-inset-top, 0px) + 0.45rem) 0.625rem 0.45rem;
+      background: rgba(15, 23, 42, 0.92);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(51, 65, 85, 0.9);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+    }
+    .floating-score-bar-inner {
+      max-width: 64rem;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+    #floatingScoreBar button {
+      max-width: 100%;
+    }
+    #floatingScoreBar.scoring-other {
+      background: rgba(30, 27, 75, 0.96);
+      border-bottom: 2px solid rgba(56, 189, 248, 0.9);
+      box-shadow: 0 6px 22px rgba(14, 165, 233, 0.28);
+    }
   </style>
 </head>
 <body class="bg-slate-900 text-slate-100 min-h-screen px-2.5 py-3 sm:p-4 md:p-6 safe-pb font-sans relative overflow-x-hidden selection:bg-amber-500 selection:text-slate-950">
@@ -267,7 +299,12 @@
 
       <!-- Option B: Select Existing Player -->
       <div id="existingPlayersContainer" class="space-y-2 hidden">
-        <label class="text-xs font-semibold uppercase tracking-wider text-slate-300">Already on the scoreboard? Select yourself:</label>
+        <div class="flex items-center justify-between gap-2">
+          <label class="text-xs font-semibold uppercase tracking-wider text-slate-300">Already on the scoreboard? Select yourself:</label>
+          <button type="button" onclick="fetchRemoteState(false)" class="text-[11px] text-sky-400 hover:text-sky-300 font-semibold underline underline-offset-2 transition shrink-0" title="Refresh player list">
+            ↻ Refresh
+          </button>
+        </div>
         <p class="text-[11px] text-slate-400">Only tap an existing name if someone already added you — don't select another player.</p>
         <div id="existingPlayersList" class="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-44 overflow-y-auto pr-1">
           <!-- Populated dynamically -->
@@ -330,21 +367,6 @@
       <div class="pt-2 flex justify-end">
         <button onclick="closeRoundHistoryModal()" class="px-4 py-1.5 bg-slate-700 hover:bg-slate-600 text-slate-200 text-xs font-bold rounded-lg transition active:scale-95">
           Done
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Fullscreen Whistler GIF Overlay -->
-  <div id="whistlerGifOverlay" class="fixed inset-0 z-[60] bg-black/90 backdrop-blur-md flex flex-col items-center justify-center hidden p-2 sm:p-4 cursor-pointer select-none" onclick="dismissWhistlerGif()">
-    <div class="relative w-full h-full max-h-[92vh] max-w-[96vw] flex items-center justify-center">
-      <img id="whistlerGifImg" src="https://i.gifer.com/pg.gif" referrerpolicy="no-referrer" onerror="this.onerror=null; this.src='https://i.gifer.com/pg.gif';" alt="Whistler Rules" class="w-full h-full object-contain rounded-2xl shadow-2xl pointer-events-none">
-      <div class="absolute top-3 right-3 flex items-center gap-2 pointer-events-auto">
-        <span class="bg-black/70 text-pink-300 text-[11px] font-semibold px-2.5 py-1 rounded-full border border-pink-500/30 shadow-md">
-          Auto-closing...
-        </span>
-        <button onclick="dismissWhistlerGif()" class="bg-black/80 hover:bg-black text-white px-3 py-1 rounded-full text-xs font-bold border border-white/30 transition shadow-lg">
-          ✕ Close
         </button>
       </div>
     </div>
@@ -499,15 +521,37 @@
   <!-- Toast Notification Bar (Top-centered) -->
   <div id="toastContainer" class="fixed top-4 left-1/2 -translate-x-1/2 z-[70] flex flex-col items-center gap-2 max-w-sm w-full pointer-events-none px-4"></div>
 
+  <!-- Floating Top Score & Bust Bar -->
+  <div id="floatingScoreBar" role="region" aria-label="Quick score actions">
+    <div class="floating-score-bar-inner">
+      <button id="commitScoreBtn" onclick="commitRoundScore()" class="px-3.5 py-2 bg-amber-500 hover:bg-amber-400 disabled:opacity-50 disabled:pointer-events-none text-slate-950 font-bold text-xs sm:text-sm rounded-lg transition whitespace-nowrap shadow-sm active:scale-95">
+        Add to Score
+      </button>
+      <button id="quickBustBtn" onclick="commitRoundScore(0)" class="px-3 py-2 bg-red-950/90 hover:bg-red-900 border border-red-700 disabled:opacity-50 disabled:pointer-events-none text-red-200 font-bold text-xs sm:text-sm rounded-lg transition whitespace-nowrap shadow-sm active:scale-95" title="Immediately log 0 points for this round">
+        💥 Bust (0)
+      </button>
+      <button type="button" id="floatingClearBtn" onclick="clearActiveScoringInput()" class="hidden items-center px-2.5 py-2 bg-slate-700 hover:bg-slate-600 border border-slate-600 text-slate-200 font-bold text-xs rounded-lg transition shadow-sm active:scale-95 whitespace-nowrap" title="Clear selected cards or score input">
+        ✕ Clear
+      </button>
+      <button type="button" id="backToMeBtn" onclick="selectMyPlayerForScoring()" class="hidden items-center gap-1 px-2.5 py-2 bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-xs rounded-lg transition shadow-sm active:scale-95 whitespace-nowrap" title="Switch scoring target back to yourself">
+        <span>↩ Back to You</span>
+      </button>
+      <button id="otherPlayerUndoBtn" onclick="undoOtherPlayerScore()" class="hidden items-center gap-1 px-2.5 sm:px-3 py-2 bg-red-600 hover:bg-red-500 text-white font-bold text-xs rounded-lg transition shadow-sm active:scale-95 whitespace-nowrap" title="Undo the score you just added to another player">
+        <span>↩ Undo</span>
+        <span id="otherPlayerUndoLabel" class="text-[11px] font-normal opacity-90"></span>
+      </button>
+    </div>
+  </div>
+
   <!-- Main Container -->
   <div class="max-w-5xl mx-auto space-y-5 pb-5 sm:pb-6">
     
     <!-- Header -->
     <header class="text-center space-y-1">
       <div id="whistlerBadgeContainer" class="min-h-[24px]">
-        <button id="whistlerBadge" onclick="showWhistlerGif()" title="Click to view Whistler GIF" class="hidden inline-flex items-center px-2 py-0.5 rounded-full bg-pink-500/20 text-pink-400 hover:bg-pink-500/30 border border-pink-500/30 text-xs font-bold tracking-wide uppercase transition shadow-sm">
-          Whistler Active 🎬
-        </button>
+        <span id="whistlerBadge" class="hidden inline-flex items-center px-2 py-0.5 rounded-full bg-pink-500/20 text-pink-400 border border-pink-500/30 text-xs font-bold tracking-wide uppercase shadow-sm">
+          Whistler Active
+        </span>
       </div>
       <h1 class="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-wider break-words" id="headerTitle">
         <span class="text-amber-400">FLIP 7</span> <span class="text-slate-100">CALCULATOR</span>
@@ -524,9 +568,6 @@
             <svg class="w-3.5 h-3.5 fill-current shrink-0" viewBox="0 0 24 24"><path d="M3 11h8V3H3v8zm2-6h4v4H5V5zM3 21h8v-8H3v8zm2-6h4v4H5v-4zm8-12v8h8V3h-8zm6 6h-4V5h4v4zm-5.99 4h2v2h-2v-2zm2 2h2v2h-2v-2zm-2 2h2v2h-2v-2zm4 0h2v2h-2v-2zm2 2h2v2h-2v-2zm-4 0h2v2h-2v-2zm2-6h2v2h-2v-2zm2 2h2v2h-2v-2z"/></svg>
             <span>Share</span>
           </button>
-          <button onclick="copyShareLink()" title="Copy room invite link" class="p-1.5 rounded-lg bg-slate-700/80 hover:bg-amber-500 text-slate-300 hover:text-slate-950 transition active:scale-95 flex items-center justify-center">
-            <svg class="w-3.5 h-3.5 fill-current shrink-0" viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
-          </button>
         </div>
 
         <!-- Mode Toggle -->
@@ -539,9 +580,6 @@
         <div id="myIdentityBadgeContainer" class="flex flex-wrap items-center gap-1.5 bg-slate-900 border border-slate-700 px-2.5 py-1 rounded-lg text-xs max-w-full">
           <span class="text-slate-400">You:</span>
           <span id="myIdentityName" class="font-bold text-amber-300 font-sans truncate max-w-[10rem]">Guest</span>
-          <button onclick="openIdentityModal(true)" class="ml-1 text-[11px] text-sky-400 hover:text-sky-300 underline font-medium" title="Switch player">
-            Switch
-          </button>
         </div>
 
         <!-- Whistler Rules Toggle Switch -->
@@ -632,7 +670,11 @@
           </span>
         </div>
 
-        <button onclick="fetchRemoteState(true)" title="Force Sync Now" class="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 bg-slate-700 hover:bg-slate-600 text-slate-200 font-bold rounded-lg text-xs transition active:scale-95 border border-slate-600">
+        <button type="button" onclick="openIdentityModal(true)" title="Switch which player is using this device" class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-slate-700 hover:bg-slate-600 text-slate-200 font-bold rounded-lg text-xs transition active:scale-95 border border-slate-600">
+          <span>👤 Switch User</span>
+        </button>
+
+        <button onclick="fetchRemoteState(true)" title="Force Sync Now" class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-slate-700 hover:bg-slate-600 text-slate-200 font-bold rounded-lg text-xs transition active:scale-95 border border-slate-600">
           <svg class="w-3.5 h-3.5 fill-current shrink-0" viewBox="0 0 24 24"><path d="M17.65 6.35C16.2 4.9 14.21 4 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08c-.82 2.33-3.04 4-5.65 4-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg>
           <span>Sync Now</span>
         </button>
@@ -736,12 +778,7 @@
     <!-- Round Scoring Section -->
     <div id="roundScoringSection" class="bg-slate-800 rounded-xl p-3 sm:p-4 md:p-5 border border-slate-700 shadow-lg space-y-4 zoom-compact-pad">
       <div class="flex flex-wrap justify-between items-center gap-2">
-        <div class="flex flex-wrap items-center gap-2 sm:gap-3">
-          <h2 class="text-base sm:text-lg font-bold text-amber-400">Round Scoring</h2>
-          <button id="quickBustBtn" onclick="commitRoundScore(0)" class="px-2.5 sm:px-3 py-1 bg-red-950/80 hover:bg-red-900 border border-red-700 disabled:opacity-50 disabled:pointer-events-none text-red-200 font-bold text-xs rounded-lg transition whitespace-nowrap shadow-sm active:scale-95" title="Immediately log 0 points for this round">
-            💥 Bust (0)
-          </button>
-        </div>
+        <h2 class="text-base sm:text-lg font-bold text-amber-400">Round Scoring</h2>
         <div class="inline-flex flex-wrap bg-slate-900 p-0.5 rounded-lg border border-slate-700 text-xs font-semibold">
           <button id="btnTabCalc" onclick="setInputMode('calc')" class="px-2.5 sm:px-3 py-1 rounded-md bg-amber-500 text-slate-950 font-bold transition-all">Card Calculator</button>
           <button id="btnTabManual" onclick="setInputMode('manual')" class="px-2.5 sm:px-3 py-1 rounded-md text-slate-400 hover:text-white transition-all">Manual Score</button>
@@ -845,16 +882,6 @@
           <div id="playerSelectorContainer" class="flex flex-wrap items-center gap-1.5 max-w-full">
             <!-- Rendered by renderPlayerSelector() -->
           </div>
-
-          <button id="commitScoreBtn" onclick="commitRoundScore()" class="px-3 sm:px-3.5 py-1.5 bg-amber-500 hover:bg-amber-600 disabled:opacity-50 disabled:pointer-events-none text-slate-900 font-bold text-xs rounded-lg transition whitespace-nowrap shadow-sm active:scale-95">
-            Add to Score
-          </button>
-
-          <!-- Undo option for scores added to other players -->
-          <button id="otherPlayerUndoBtn" onclick="undoOtherPlayerScore()" class="hidden items-center gap-1 px-2.5 sm:px-3 py-1.5 bg-red-600 hover:bg-red-500 text-white font-bold text-xs rounded-lg transition shadow-sm active:scale-95 whitespace-nowrap" title="Undo the score you just added to another player">
-            <span>↩ Undo</span>
-            <span id="otherPlayerUndoLabel" class="text-[11px] font-normal opacity-90"></span>
-          </button>
         </div>
       </div>
 
@@ -1256,14 +1283,27 @@
     function updateToastContainerPosition() {
       const container = document.getElementById('toastContainer');
       if (!container) return;
+      const bar = document.getElementById('floatingScoreBar');
+      const barHeight = bar ? bar.offsetHeight : 0;
+      const baseTop = barHeight > 0 ? barHeight + 10 : 16;
       const vv = window.visualViewport;
       if (vv) {
-        const topOffset = Math.max(0, Math.round(vv.offsetTop)) + 16;
+        const topOffset = Math.max(0, Math.round(vv.offsetTop)) + baseTop;
         container.style.top = `${topOffset}px`;
       } else {
-        container.style.top = '';
+        container.style.top = `${baseTop}px`;
       }
     }
+
+    function syncFloatingActionBarOffset() {
+      const bar = document.getElementById('floatingScoreBar');
+      if (!bar) return;
+      const h = bar.offsetHeight || 52;
+      document.body.style.paddingTop = `${h + 10}px`;
+      updateToastContainerPosition();
+    }
+
+    window.addEventListener('resize', syncFloatingActionBarOffset);
 
     if (window.visualViewport) {
       window.visualViewport.addEventListener('resize', updateToastContainerPosition);
@@ -1580,41 +1620,6 @@
       if (banner) banner.classList.add('hidden');
     }
 
-    let whistlerGifTimeout = null;
-
-    function showWhistlerGif() {
-      const overlay = document.getElementById('whistlerGifOverlay');
-      if (overlay) {
-        if (whistlerGifTimeout) {
-          clearTimeout(whistlerGifTimeout);
-          whistlerGifTimeout = null;
-        }
-
-        overlay.classList.remove('hidden');
-        const img = document.getElementById('whistlerGifImg');
-        if (img) {
-          const currentSrc = img.src;
-          img.src = '';
-          img.src = currentSrc;
-        }
-
-        whistlerGifTimeout = setTimeout(() => {
-          dismissWhistlerGif();
-        }, 3500);
-      }
-    }
-
-    function dismissWhistlerGif() {
-      if (whistlerGifTimeout) {
-        clearTimeout(whistlerGifTimeout);
-        whistlerGifTimeout = null;
-      }
-      const overlay = document.getElementById('whistlerGifOverlay');
-      if (overlay) {
-        overlay.classList.add('hidden');
-      }
-    }
-
     function applyFontSizeClasses() {
       const isSheOld = !!document.getElementById('sheOldToggle')?.checked;
       const isEvenOlder = !!document.getElementById('evenOlderToggle')?.checked;
@@ -1630,6 +1635,7 @@
       } else if (isSheOld) {
         document.documentElement.classList.add('she-old');
       }
+      syncFloatingActionBarOffset();
     }
 
     function toggleSheOld(enabled) {
@@ -1729,15 +1735,15 @@
     }
 
     function getBustCheckboxLabelText() {
-      return 'Busted (0 pts)';
+      return isWhistlerActive() ? 'Busted Bitch (0 pts)' : 'Busted (0 pts)';
     }
 
     function getBustPresetBtnText() {
-      return isWhistlerActive() ? 'Busted (0)' : 'Bust (0)';
+      return isWhistlerActive() ? 'Busted Bitch (0)' : 'Bust (0)';
     }
 
     function getBustFormulaText() {
-      return 'BUSTED = 0 Points';
+      return isWhistlerActive() ? 'BUSTED BITCH = 0 Points' : 'BUSTED = 0 Points';
     }
 
     function toggleAdvancedDrawer() {
@@ -1758,9 +1764,6 @@
     async function toggleWhistlerRules(enabled) {
       gameState.whistlerRules = enabled;
       updateWhistlerUI();
-      if (enabled) {
-        showWhistlerGif();
-      }
       if (scoringInputMode === 'calc') {
         calculateScore();
       }
@@ -1790,18 +1793,20 @@
 
       const quickBustBtn = document.getElementById('quickBustBtn');
       if (quickBustBtn) {
-        quickBustBtn.innerText = active ? '💥 Busted (0)' : '💥 Bust (0)';
+        quickBustBtn.innerText = active ? '💥 Busted Bitch (0)' : '💥 Bust (0)';
       }
 
       const myTurnQuickBustBtn = document.getElementById('myTurnQuickBustBtn');
       if (myTurnQuickBustBtn) {
-        myTurnQuickBustBtn.innerText = active ? '💥 Busted (0)' : '💥 I Busted (0)';
+        myTurnQuickBustBtn.innerText = active ? '💥 Busted Bitch (0)' : '💥 I Busted (0)';
       }
 
       const nudgeAlertBustBtn = document.getElementById('nudgeAlertBustBtn');
       if (nudgeAlertBustBtn) {
-        nudgeAlertBustBtn.innerText = active ? '💥 Busted (0)' : '💥 I Busted (0)';
+        nudgeAlertBustBtn.innerText = active ? '💥 Busted Bitch (0)' : '💥 I Busted (0)';
       }
+
+      updateCommitButtonState();
     }
 
     function setInputMode(mode) {
@@ -1846,34 +1851,111 @@
       );
     }
 
+    function clearActiveScoringInput() {
+      if (scoringInputMode === 'manual') {
+        const manualInput = document.getElementById('manualScoreInput');
+        if (manualInput) manualInput.value = '';
+        updateManualScore();
+      } else {
+        clearCalculatorHand();
+      }
+    }
+
+    function selectMyPlayerForScoring() {
+      const myIdx = findMyPlayerIndex();
+      if (myIdx === -1) return;
+      setActivePlayerByIndex(myIdx);
+      hideOtherPlayerUndoBtn();
+      renderPlayerSelector();
+      renderScoreboard();
+      updateCommitButtonState();
+      showToast(`Back to scoring for ${gameState.players[myIdx].name}`, "info");
+    }
+
     function updateCommitButtonState() {
       const btn = document.getElementById('commitScoreBtn');
       if (!btn) return;
+      const floatingBar = document.getElementById('floatingScoreBar');
+      const quickBustBtn = document.getElementById('quickBustBtn');
+      const clearBtn = document.getElementById('floatingClearBtn');
+      const backToMeBtn = document.getElementById('backToMeBtn');
+
       const players = gameState.players || [];
       const pIdx = getSelectedPlayerIndex();
       const targetPlayer = (pIdx !== null && pIdx >= 0 && pIdx < players.length) ? players[pIdx] : null;
+      const isEmpty = isScoringInputEmpty();
+
+      if (clearBtn) {
+        if (!isEmpty) {
+          clearBtn.classList.remove('hidden');
+          clearBtn.classList.add('inline-flex');
+        } else {
+          clearBtn.classList.add('hidden');
+          clearBtn.classList.remove('inline-flex');
+        }
+      }
 
       if (!targetPlayer) {
+        if (floatingBar) floatingBar.classList.remove('scoring-other');
+        if (backToMeBtn) {
+          backToMeBtn.classList.add('hidden');
+          backToMeBtn.classList.remove('inline-flex');
+        }
+        btn.className = "px-3.5 py-2 bg-amber-500 hover:bg-amber-400 disabled:opacity-50 disabled:pointer-events-none text-slate-950 font-bold text-xs sm:text-sm rounded-lg transition whitespace-nowrap shadow-sm active:scale-95";
         btn.innerText = 'Add to Score';
         btn.disabled = true;
         btn.classList.remove('opacity-80');
+        if (quickBustBtn) {
+          quickBustBtn.innerText = isWhistlerActive() ? '💥 Busted Bitch (0)' : '💥 Bust (0)';
+        }
+        syncFloatingActionBarOffset();
         return;
       }
 
+      const isScoringOther = isOtherPlayer(targetPlayer.id, targetPlayer.name);
+      if (floatingBar) {
+        floatingBar.classList.toggle('scoring-other', isScoringOther);
+      }
+
+      btn.className = isScoringOther
+        ? "px-3.5 py-2 bg-indigo-500 hover:bg-indigo-400 border border-sky-400 disabled:opacity-50 disabled:pointer-events-none text-white font-bold text-xs sm:text-sm rounded-lg transition whitespace-nowrap shadow-sm active:scale-95"
+        : "px-3.5 py-2 bg-amber-500 hover:bg-amber-400 disabled:opacity-50 disabled:pointer-events-none text-slate-950 font-bold text-xs sm:text-sm rounded-lg transition whitespace-nowrap shadow-sm active:scale-95";
       btn.disabled = Boolean(isCommittingScore);
+
       const rawName = targetPlayer.name || 'Player';
       const shortName = rawName.length > 12 ? rawName.slice(0, 11) + '…' : rawName;
-      const isEmpty = isScoringInputEmpty();
 
       if (isEmpty) {
-        btn.innerText = `Add to ${shortName}`;
+        btn.innerText = isScoringOther ? `⚠️ Add to ${shortName}` : `Add to ${shortName}`;
         btn.classList.add('opacity-80');
       } else {
         const score = parseInt(document.getElementById('calculatedTotal')?.innerText || '0', 10);
         const safeScore = isNaN(score) ? 0 : score;
-        btn.innerText = `Add ${safeScore} pts → ${shortName}`;
+        btn.innerText = isScoringOther ? `⚠️ Add ${safeScore} pts → ${shortName}` : `Add ${safeScore} pts → ${shortName}`;
         btn.classList.remove('opacity-80');
       }
+
+      if (quickBustBtn) {
+        if (isScoringOther) {
+          quickBustBtn.innerText = isWhistlerActive()
+            ? `💥 ${shortName}: Busted Bitch (0)`
+            : `💥 Bust ${shortName} (0)`;
+        } else {
+          quickBustBtn.innerText = isWhistlerActive() ? '💥 Busted Bitch (0)' : '💥 Bust (0)';
+        }
+      }
+
+      if (backToMeBtn) {
+        if (isScoringOther && findMyPlayerIndex() !== -1) {
+          backToMeBtn.classList.remove('hidden');
+          backToMeBtn.classList.add('inline-flex');
+        } else {
+          backToMeBtn.classList.add('hidden');
+          backToMeBtn.classList.remove('inline-flex');
+        }
+      }
+
+      syncFloatingActionBarOffset();
     }
 
     function updateManualScore() {
@@ -2463,7 +2545,7 @@
 
     async function runAtomicRoomMutation(mutateFn, options = {}) {
       const normalizedOpts = (typeof options === 'number') ? { maxAttempts: options } : (options || {});
-      const { maxAttempts = 5, offlineOp = null, skipQueue = false } = normalizedOpts;
+      const { maxAttempts = 10, offlineOp = null, skipQueue = false } = normalizedOpts;
       isPushing = true;
       let resolvedOfflineOp = offlineOp;
       try {
@@ -2740,8 +2822,6 @@
       if (e.key !== 'Escape') return;
       if (isModalVisible('customModal')) {
         closeModal(false);
-      } else if (isModalVisible('whistlerGifOverlay')) {
-        dismissWhistlerGif();
       } else if (isModalVisible('nudgeAlertPopup')) {
         dismissNudgeAlertPopup();
       } else if (isModalVisible('joinRoomModal')) {
@@ -3744,10 +3824,10 @@
             </div>
           </td>
           <td class="py-1.5 px-1.5 sm:px-3 text-center align-middle whitespace-nowrap">
-            <button type="button" onclick="selectPlayerForScoring(${idx})" class="inline-flex flex-col items-center justify-center bg-slate-900/75 hover:bg-slate-900 border ${isCurrentlyActive ? 'border-amber-400/70' : 'border-slate-700/70'} hover:border-amber-400/70 rounded-lg px-2 sm:px-3 py-1 shadow-inner min-w-[3.5rem] cursor-pointer transition active:scale-95" title="Tap to score for ${escapeHtml(p.name)}">
+            <div class="inline-flex flex-col items-center justify-center bg-slate-900/75 border ${isCurrentlyActive ? 'border-amber-400/70' : 'border-slate-700/70'} rounded-lg px-2 sm:px-3 py-1 shadow-inner min-w-[3.5rem]">
               <div class="font-mono text-lg sm:text-xl md:text-2xl font-black leading-tight ${hasWon ? 'text-amber-400' : 'text-amber-300'}">${escapeHtml(total)}</div>
               <div class="text-[10px] font-sans font-semibold ${hasWon ? 'text-emerald-400' : 'text-slate-400'}">${hasWon ? '🎯 Goal!' : `${escapeHtml(pointsNeeded)} away`}</div>
-            </button>
+            </div>
           </td>
           <td class="py-2 px-1.5 sm:px-3 text-slate-400 text-xs align-middle break-words">
             <button onclick="openRoundHistoryModal(${idx})" class="max-w-full text-left bg-slate-900/50 hover:bg-slate-700/60 border border-slate-700/70 hover:border-amber-400/50 rounded-lg px-2 py-1 hover:text-amber-300 transition group inline-flex flex-wrap items-baseline break-words" title="Tap to view or edit rounds">
@@ -3958,26 +4038,20 @@
         `
       },
       {
-        title: "4. One-Tap Bust Button",
-        desc: "Busted your hand? Tap the red 💥 Bust (0) button right next to Round Scoring to immediately log 0 points without scrolling down.",
+        title: "4. Floating Add Score & Bust Bar",
+        desc: "Your Add to Score and red 💥 Bust (0) buttons stay pinned to the top of the screen so you can log points or a bust anytime without scrolling.",
         mockup: `
           <div class="space-y-3">
-            <div class="guide-highlight bg-slate-900 border border-red-500/80 p-3 rounded-xl flex flex-wrap items-center justify-between gap-2">
-              <div class="flex flex-wrap items-center gap-2">
-                <span class="text-sm font-bold text-amber-400">Round Scoring</span>
-                <span class="px-2.5 py-1 bg-red-950/80 border border-red-700 text-red-200 font-bold text-xs rounded-lg shadow-sm">💥 Bust (0)</span>
-              </div>
-              <div class="inline-flex bg-slate-800 p-0.5 rounded-lg border border-slate-700 text-[11px] font-semibold">
-                <span class="px-2 py-0.5 rounded bg-amber-500 text-slate-950 font-bold">Card Calculator</span>
-                <span class="px-2 py-0.5 text-slate-400">Manual Score</span>
-              </div>
+            <div class="guide-highlight bg-slate-900 border border-amber-500/80 p-3 rounded-xl flex flex-wrap items-center justify-center gap-2 shadow-lg">
+              <span class="px-3 py-1.5 bg-amber-500 text-slate-950 font-bold text-xs rounded-lg shadow-sm">Add 16 pts → Chris</span>
+              <span class="px-3 py-1.5 bg-red-950/90 border border-red-700 text-red-200 font-bold text-xs rounded-lg shadow-sm">💥 Bust (0)</span>
             </div>
           </div>
         `
       },
       {
         title: "5. Seating, Dealer & Single-Device Tips",
-        desc: "Drag ⋮⋮ to match seating order or tap 🃏 Deal to set the dealer. Keeping score on one device? Tap any player's Score box to switch who you're scoring for, or use Manual Score.",
+        desc: "Drag ⋮⋮ to match seating order or tap 🃏 Deal to set the dealer. Keeping score on one device? Use the player selector under Round Scoring to switch who you're scoring for, or use Manual Score.",
         mockup: `
           <div class="space-y-2.5">
             <div class="bg-slate-800/90 border border-slate-700 p-2.5 rounded-xl flex flex-wrap items-center justify-between gap-2 text-xs">
@@ -4243,6 +4317,9 @@
       renderIdentityModalPlayers();
 
       modal.classList.remove('hidden');
+      if (!isSseConnected) {
+        fetchRemoteState(false);
+      }
       setTimeout(() => input.focus(), 80);
     }
 
@@ -4634,17 +4711,6 @@
       }
     }
 
-    function selectPlayerForScoring(idx) {
-      const players = gameState.players || [];
-      if (!players[idx]) return;
-      setActivePlayerByIndex(idx);
-      hideOtherPlayerUndoBtn();
-      renderPlayerSelector();
-      renderScoreboard();
-      updateCommitButtonState();
-      showToast(`Scoring for ${players[idx].name}`, "info");
-    }
-
     async function commitRoundScore(overrideScore = null, overridePlayerIdx = null) {
       if (isCommittingScore || modalResolve) return;
       dismissActiveKeyboard();
@@ -4696,6 +4762,28 @@
             cancelText: "Cancel"
           });
           if (!confirmOther) return;
+        }
+
+        const currentRoundCounts = (gameState.players || []).map(p => (p.rounds || []).length);
+        const currentMaxRounds = currentRoundCounts.length > 0 ? Math.max(...currentRoundCounts) : 0;
+        const currentMinRounds = currentRoundCounts.length > 0 ? Math.min(...currentRoundCounts) : 0;
+        const targetRoundCount = (localTargetPlayer.rounds || []).length;
+        const isLoggingAhead = (
+          currentRoundCounts.length >= 2 &&
+          currentMaxRounds > 0 &&
+          currentMinRounds < currentMaxRounds &&
+          targetRoundCount >= currentMaxRounds
+        );
+        if (isLoggingAhead) {
+          const subject = isScoringForOther ? targetPlayerName : 'You';
+          const scoreText = (typeof score === 'number' && !isNaN(score)) ? `${score} pts` : '0 pts';
+          const confirmAhead = await showModal({
+            title: "Ahead of the Table",
+            message: `${subject} already logged Round ${currentMaxRounds} while other players are still finishing it. Log Round ${targetRoundCount + 1} (${scoreText}) now?`,
+            confirmText: `Log Round ${targetRoundCount + 1}`,
+            cancelText: "Cancel"
+          });
+          if (!confirmAhead) return;
         }
 
         const result = await runAtomicRoomMutation(() => {
@@ -4845,6 +4933,7 @@
         undoBtn.classList.remove('hidden');
         undoBtn.classList.add('inline-flex');
       }
+      syncFloatingActionBarOffset();
     }
 
     function hideOtherPlayerUndoBtn() {
@@ -4853,6 +4942,7 @@
         undoBtn.classList.add('hidden');
         undoBtn.classList.remove('inline-flex');
       }
+      syncFloatingActionBarOffset();
     }
 
     async function undoOtherPlayerScore() {
@@ -5564,8 +5654,8 @@
       if (navigator.share) {
         try {
           await navigator.share({
-            title: `Join Flip 7 Room (${roomId.toUpperCase()})`,
-            text: `Scan or tap to join our Flip 7 scoreboard (Room ${roomId.toUpperCase()}):`,
+            title: 'Join our Flip 7 Game',
+            text: 'Click the link to join our Flip 7 Game -',
             url: shareUrl
           });
         } catch (e) {}
@@ -5610,6 +5700,7 @@
     renderNumberButtons();
     renderScoreboard();
     calculateScore();
+    syncFloatingActionBarOffset();
 
     // Start live Firebase SSE streaming (with automatic fallback polling)
     setupRealtimeSync();
