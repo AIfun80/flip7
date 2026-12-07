@@ -55,7 +55,7 @@ This document provides project context, architecture details, security constrain
 - **Scoring Interface:**
   - Multi-modifier stack support.
   - Dark emerald unselected/selected styling for `x2` (`bg-emerald-950/75 border-emerald-500/60 text-emerald-300`).
-  - Always-visible floating top action bar (`#floatingScoreBar`) holding `Add to <Name>`, one-tap `💥 Bust (0)` (`💥 Busted Bitch (0)` under Whistler Rules), quick `✕ Clear`, and an indigo/sky `scoring-other` highlight with `↩ Back to You` when targeting another player.
+  - Dedicated wrapping action bar (`#roundActionBar`) right inside the Round Scoring header holding `Add to <Name>`, one-tap `💥 Bust (0)` (`💥 Busted Bitch (0)` under Whistler Rules), quick `✕ Clear`, and an indigo/sky `scoring-other` highlight with `↩ Back to You` when targeting another player.
   - Pre-commit confirmation modals when scoring for another player (`Score for Another Player?`) or logging ahead of the table (`Ahead of the Table`).
   - `Switch User` tucked inside the collapsible Advanced Options drawer (`#advancedSettingsDrawer`), alongside mobile-visible `Sync Now`.
   - Manual Score tab for typing custom round sums directly.
@@ -71,7 +71,7 @@ The interactive onboarding guide is driven by `guideSteps` inside `index.html`. 
 - **Step 1:** Share Room & Add to Score (shows 10-char room sample `F7_K4M9P2X7Q1`, QR Share icon, Add to Score button).
 - **Step 2:** Standard vs. Vengeance mode toggle.
 - **Step 3:** Modifier Stacking (`☐ x2` dark emerald badge, number modifiers, Flip 7 bonus).
-- **Step 4:** Floating Add Score & Bust Bar (`Add 16 pts → Chris` alongside `💥 Bust (0)`).
+- **Step 4:** Round Scoring & One-Tap Bust (`Add 16 pts → Chris` alongside `💥 Bust (0)` inside the Round Scoring header).
 - **Step 5:** Seating reordering, Dealer button rotation, player selector under Round Scoring, and Manual Score tab.
 
 ---
