@@ -3296,6 +3296,33 @@
       updateCommitButtonState();
     }
 
+    function getRoundProgressInfo(players = []) {
+      const list = players || [];
+      const roundCounts = list.map(p => (p.rounds || []).length);
+      const maxRounds = roundCounts.length > 0 ? Math.max(0, ...roundCounts) : 0;
+      const minRounds = roundCounts.length > 0 ? Math.min(...roundCounts) : 0;
+      const isMidRound = (maxRounds > 0 && minRounds < maxRounds);
+      const loggedCount = maxRounds > 0 ? roundCounts.filter(c => c >= maxRounds).length : 0;
+      const waitingCount = isMidRound ? (list.length - loggedCount) : 0;
+      const hasMajorityLogged = isMidRound && (
+        list.length <= 2 ? loggedCount >= 1 : loggedCount > (list.length / 2)
+      );
+      const isPlayerMissingScore = (count) => {
+        if (!isMidRound || count >= maxRounds) return false;
+        return (maxRounds - count) >= 2 || hasMajorityLogged;
+      };
+      return {
+        roundCounts,
+        maxRounds,
+        minRounds,
+        isMidRound,
+        loggedCount,
+        waitingCount,
+        hasMajorityLogged,
+        isPlayerMissingScore
+      };
+    }
+
     function renderPlayerSelector() {
       const container = document.getElementById('playerSelectorContainer');
       container.innerHTML = '';
@@ -3310,10 +3337,7 @@
         return;
       }
 
-      const roundCounts = players.map(p => (p.rounds || []).length);
-      const maxRounds = Math.max(0, ...roundCounts);
-      const minRounds = Math.min(...roundCounts);
-      const isMidRound = (maxRounds > 0 && minRounds < maxRounds);
+      const { roundCounts, isPlayerMissingScore } = getRoundProgressInfo(players);
 
       syncActivePlayerSelection();
 
@@ -3327,7 +3351,7 @@
             (myPlayerId && p.id === myPlayerId) ||
             (!myPlayerId && myPlayerName && p.name && p.name.trim().toLowerCase() === myPlayerName.trim().toLowerCase())
           );
-          const isWaiting = isMidRound && roundCounts[idx] < maxRounds;
+          const isWaiting = isPlayerMissingScore(roundCounts[idx]);
           const label = document.createElement('label');
           label.className = `px-2.5 py-1 rounded-md text-xs font-bold cursor-pointer transition-all flex items-center gap-1.5 active:scale-95 ${
             isSelected 
@@ -3362,7 +3386,7 @@
             (myPlayerId && p.id === myPlayerId) ||
             (!myPlayerId && myPlayerName && p.name && p.name.trim().toLowerCase() === myPlayerName.trim().toLowerCase())
           );
-          const isWaiting = isMidRound && roundCounts[idx] < maxRounds;
+          const isWaiting = isPlayerMissingScore(roundCounts[idx]);
           opt.innerText = (isWaiting ? '⏳ ' : '') + p.name + (isMe ? ' (You)' : '');
           if (activePlayerIdx === idx) opt.selected = true;
           select.appendChild(opt);
@@ -3451,19 +3475,18 @@
       await commitRoundScore(0, targetIdx);
     }
 
-    function updateMyTurnBannerAndNudgeUI(roundCounts, maxRounds, minRounds, isMidRound) {
+    function updateMyTurnBannerAndNudgeUI() {
       const banner = document.getElementById('myTurnScoreBanner');
       const titleEl = document.getElementById('myTurnBannerTitle');
       const subtextEl = document.getElementById('myTurnBannerSubtext');
       const nudgeBtn = document.getElementById('nudgeWaitingBtn');
       const players = gameState.players || [];
+      const { roundCounts, maxRounds, loggedCount, isPlayerMissingScore } = getRoundProgressInfo(players);
       const myIdx = findMyPlayerIndex();
       const myId = myIdx !== -1 && players[myIdx] ? players[myIdx].id : null;
 
       if (nudgeBtn) {
-        const waitingOthers = isMidRound
-          ? players.filter((p, i) => roundCounts[i] < maxRounds && p.id !== myId)
-          : [];
+        const waitingOthers = players.filter((p, i) => isPlayerMissingScore(roundCounts[i]) && p.id !== myId);
         if (waitingOthers.length > 0) {
           nudgeBtn.innerText = waitingOthers.length > 1 ? `🔔 Nudge (${waitingOthers.length})` : '🔔 Nudge';
           nudgeBtn.classList.remove('hidden');
@@ -3476,11 +3499,10 @@
 
       if (!banner || !titleEl || !subtextEl) return;
 
-      if (isMidRound && myIdx !== -1 && roundCounts[myIdx] < maxRounds) {
+      if (myIdx !== -1 && isPlayerMissingScore(roundCounts[myIdx])) {
         const myRounds = roundCounts[myIdx];
         const neededRound = myRounds + 1;
         const roundsBehind = maxRounds - myRounds;
-        const loggedCount = roundCounts.filter(c => c >= maxRounds).length;
 
         titleEl.innerText = roundsBehind > 1
           ? `⚠️ ${roundsBehind} rounds behind (Needs Round ${neededRound})`
@@ -3673,35 +3695,34 @@
 
       if (!gameState.players || gameState.players.length === 0) {
         if (roundBadge) roundBadge.innerText = 'Round 1';
-        updateMyTurnBannerAndNudgeUI([], 0, 0, false);
+        updateMyTurnBannerAndNudgeUI();
         tbody.innerHTML = '<tr><td colspan="4" class="text-center py-6 text-slate-500">No players yet. Add up to 10 players to start!</td></tr>';
         renderPlayerSelector();
         return;
       }
 
       const totals = gameState.players.map(p => (p.rounds || []).reduce((a, b) => a + b, 0));
-      const roundCounts = gameState.players.map(p => (p.rounds || []).length);
       const maxTotal = Math.max(0, ...totals);
-      const maxRounds = Math.max(0, ...roundCounts);
-      const minRounds = Math.min(...roundCounts);
-      const isMidRound = (maxRounds > 0 && minRounds < maxRounds);
+      const { roundCounts, maxRounds, minRounds, isMidRound, loggedCount, waitingCount, hasMajorityLogged, isPlayerMissingScore } = getRoundProgressInfo(gameState.players);
       const currentDealerIdx = ((gameState.dealerOffset || 0) + minRounds) % gameState.players.length;
 
       if (roundBadge) {
         if (maxRounds === 0) {
           roundBadge.innerText = 'Round 1';
           roundBadge.className = "px-2 py-0.5 rounded-full bg-slate-900 border border-slate-700 text-[11px] font-semibold text-amber-300";
-        } else if (isMidRound) {
-          const waitingCount = roundCounts.filter(c => c < maxRounds).length;
+        } else if (isMidRound && hasMajorityLogged) {
           roundBadge.innerText = `Round ${maxRounds} • Waiting on ${waitingCount}`;
           roundBadge.className = "px-2 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/50 text-[11px] font-bold text-amber-300";
+        } else if (isMidRound) {
+          roundBadge.innerText = `Round ${maxRounds} • ${loggedCount}/${gameState.players.length} logged`;
+          roundBadge.className = "px-2 py-0.5 rounded-full bg-slate-900 border border-slate-700 text-[11px] font-semibold text-sky-200";
         } else {
           roundBadge.innerText = `Round ${maxRounds + 1}`;
           roundBadge.className = "px-2 py-0.5 rounded-full bg-slate-900 border border-slate-700 text-[11px] font-semibold text-emerald-300";
         }
       }
 
-      updateMyTurnBannerAndNudgeUI(roundCounts, maxRounds, minRounds, isMidRound);
+      updateMyTurnBannerAndNudgeUI();
 
       let activeWinner = null;
       let highestWinningScore = -Infinity;
@@ -3712,7 +3733,15 @@
         const hasWon = total >= target;
         const isLeader = (total > 0 && total === maxTotal);
         const isDealer = (idx === currentDealerIdx);
-        const needsScoreForCurrentRound = (isMidRound && pRoundCount < maxRounds);
+        const needsScoreForCurrentRound = isPlayerMissingScore(pRoundCount);
+        const roundCountPillClass = pRoundCount >= maxRounds
+          ? 'bg-emerald-500/20 border border-emerald-500/50 text-emerald-300'
+          : needsScoreForCurrentRound
+            ? 'bg-amber-500/20 border border-amber-400/50 text-amber-300'
+            : 'bg-slate-800 border border-slate-600 text-slate-300';
+        const roundCountPill = maxRounds > 0
+          ? `<span class="inline-flex items-center font-mono font-bold text-[10px] px-1.5 py-0.5 rounded shrink-0 ${roundCountPillClass}" title="${pRoundCount} of ${maxRounds} rounds logged">${pRoundCount}/${maxRounds}</span>`
+          : '';
         const pointsNeeded = Math.max(0, target - total);
         const wins = p.wins || 0;
 
@@ -3812,10 +3841,11 @@
             </div>
           </td>
           <td class="py-2 px-1.5 sm:px-3 text-slate-400 text-xs align-middle break-words">
-            <button onclick="openRoundHistoryModal(${idx})" class="max-w-full text-left bg-slate-900/50 hover:bg-slate-700/60 border border-slate-700/70 hover:border-amber-400/50 rounded-lg px-2 py-1 hover:text-amber-300 transition group inline-flex flex-wrap items-baseline break-words" title="Tap to view or edit rounds">
+            <button onclick="openRoundHistoryModal(${idx})" class="max-w-full text-left bg-slate-900/50 hover:bg-slate-700/60 border ${needsScoreForCurrentRound ? 'border-amber-500/40' : 'border-slate-700/70'} hover:border-amber-400/50 rounded-lg px-2 py-1 hover:text-amber-300 transition group inline-flex flex-wrap items-center gap-1.5 break-words" title="Tap to view or edit rounds">
+              ${roundCountPill}
               ${(p.rounds || []).length > 0
-                ? `<span class="font-mono break-words min-w-0">${p.rounds.map(r => escapeHtml(r)).join(' + ')}</span><span class="text-[10px] text-amber-400/90 font-semibold ml-1.5 whitespace-nowrap">✎ Edit</span>`
-                : `<span class="text-slate-500">No rounds</span><span class="text-[10px] text-amber-400/80 font-semibold ml-1.5 whitespace-nowrap">+ Add</span>`
+                ? `<span class="font-mono break-words min-w-0">${p.rounds.map(r => escapeHtml(r)).join(' + ')}</span><span class="text-[10px] text-amber-400/90 font-semibold whitespace-nowrap">✎ Edit</span>`
+                : `<span class="text-slate-500">No rounds</span><span class="text-[10px] text-amber-400/80 font-semibold whitespace-nowrap">+ Add</span>`
               }
             </button>
           </td>
