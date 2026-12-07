@@ -9,7 +9,7 @@ This document provides project context, architecture details, security constrain
 - **Project Name:** Flip 7 Scorekeeper
 - **Live Deployment:** [https://aifun80.github.io/flip7/](https://aifun80.github.io/flip7/)
 - **GitHub Repository:** [https://github.com/AIfun80/flip7](https://github.com/AIfun80/flip7)
-- **Local Workspace Path:** `C:\Users\chris\.gemini\antigravity\scratch\flip7`
+- **Local Workspace Path:** `E:\Google Drive\AI\flip 7`
 - **Application Type:** Single-file responsive client-side web application (`index.html`).
 
 ---
@@ -55,7 +55,9 @@ This document provides project context, architecture details, security constrain
 - **Scoring Interface:**
   - Multi-modifier stack support.
   - Dark emerald unselected/selected styling for `x2` (`bg-emerald-950/75 border-emerald-500/60 text-emerald-300`).
-  - One-tap `💥 Bust (0)` button (`bg-red-950/80 border-red-700 text-red-200`) alongside `Add to Score`.
+  - Always-visible floating top action bar (`#floatingScoreBar`) holding `Add to <Name>`, one-tap `💥 Bust (0)` (`💥 Busted Bitch (0)` under Whistler Rules), quick `✕ Clear`, and an indigo/sky `scoring-other` highlight with `↩ Back to You` when targeting another player.
+  - Pre-commit confirmation modals when scoring for another player (`Score for Another Player?`) or logging ahead of the table (`Ahead of the Table`).
+  - `Switch User` tucked inside the collapsible Advanced Options drawer (`#advancedSettingsDrawer`), alongside mobile-visible `Sync Now`.
   - Manual Score tab for typing custom round sums directly.
 - **Seating & Table Order:**
   - Drag-and-drop player rows with boxed grip handles (`⋮⋮`).
@@ -65,12 +67,12 @@ This document provides project context, architecture details, security constrain
 
 ## 5. In-App Interactive Guide
 
-The interactive onboarding guide is driven by `guideSteps` inside `index.html` (approx. line 2413). Any changes to live calculator UI must be matched in the Guide mockups:
+The interactive onboarding guide is driven by `guideSteps` inside `index.html`. Any changes to live calculator UI must be matched in the Guide mockups:
 - **Step 1:** Share Room & Add to Score (shows 10-char room sample `F7_K4M9P2X7Q1`, QR Share icon, Add to Score button).
 - **Step 2:** Standard vs. Vengeance mode toggle.
 - **Step 3:** Modifier Stacking (`☐ x2` dark emerald badge, number modifiers, Flip 7 bonus).
-- **Step 4:** One-Tap Bust Button (`💥 Bust (0)` styling).
-- **Step 5:** Seating reordering, Dealer button rotation, and Manual Score tab.
+- **Step 4:** Floating Add Score & Bust Bar (`Add 16 pts → Chris` alongside `💥 Bust (0)`).
+- **Step 5:** Seating reordering, Dealer button rotation, player selector under Round Scoring, and Manual Score tab.
 
 ---
 
