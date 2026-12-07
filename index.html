@@ -845,11 +845,6 @@
             <!-- Rendered by renderPlayerSelector() -->
           </div>
 
-          <label id="autoAdvanceContainer" class="hidden items-center gap-1.5 bg-slate-800 border border-slate-700 hover:border-amber-400/50 px-2 py-1 rounded-lg text-[11px] text-slate-300 cursor-pointer select-none transition" title="Automatically select the next player after logging a score (great for single-device scorekeeping)">
-            <input type="checkbox" id="autoAdvanceToggle" onchange="toggleAutoAdvanceSetting(this.checked)" class="accent-amber-400 w-3.5 h-3.5 rounded cursor-pointer shrink-0">
-            <span class="font-semibold whitespace-nowrap">Auto-next player</span>
-          </label>
-
           <button id="commitScoreBtn" onclick="commitRoundScore()" class="px-3 sm:px-3.5 py-1.5 bg-amber-500 hover:bg-amber-600 disabled:opacity-50 disabled:pointer-events-none text-slate-900 font-bold text-xs rounded-lg transition whitespace-nowrap shadow-sm active:scale-95">
             Add to Score
           </button>
@@ -1876,27 +1871,6 @@
         btn.innerText = `Add ${safeScore} pts → ${shortName}`;
         btn.classList.remove('opacity-80');
       }
-    }
-
-    function isAutoAdvanceEnabled() {
-      const toggle = document.getElementById('autoAdvanceToggle');
-      return toggle ? toggle.checked : false;
-    }
-
-    function toggleAutoAdvanceSetting(enabled) {
-      try {
-        localStorage.setItem('flip7_auto_advance_pref', enabled ? 'true' : 'false');
-      } catch (e) {}
-    }
-
-    function initAutoAdvancePreference() {
-      try {
-        const pref = localStorage.getItem('flip7_auto_advance_pref');
-        const toggle = document.getElementById('autoAdvanceToggle');
-        if (toggle && pref !== null) {
-          toggle.checked = (pref === 'true');
-        }
-      } catch (e) {}
     }
 
     function updateManualScore() {
@@ -3151,19 +3125,9 @@
 
     function renderPlayerSelector() {
       const container = document.getElementById('playerSelectorContainer');
-      const autoAdvanceContainer = document.getElementById('autoAdvanceContainer');
       container.innerHTML = '';
 
       const players = gameState.players || [];
-      if (autoAdvanceContainer) {
-        if (players.length >= 2) {
-          autoAdvanceContainer.classList.remove('hidden');
-          autoAdvanceContainer.classList.add('flex');
-        } else {
-          autoAdvanceContainer.classList.add('hidden');
-          autoAdvanceContainer.classList.remove('flex');
-        }
-      }
 
       if (players.length === 0) {
         container.innerHTML = '<span class="text-xs text-slate-500 italic">Add players first</span>';
@@ -3914,7 +3878,7 @@
       },
       {
         title: "5. Seating, Dealer & Single-Device Tips",
-        desc: "Drag ⋮⋮ to match seating order or tap 🃏 Deal to set the dealer. Keeping score on one device? Tap any player's Score box to switch who you're scoring for, check Auto-next player, or use Manual Score.",
+        desc: "Drag ⋮⋮ to match seating order or tap 🃏 Deal to set the dealer. Keeping score on one device? Tap any player's Score box to switch who you're scoring for, or use Manual Score.",
         mockup: `
           <div class="space-y-2.5">
             <div class="bg-slate-800/90 border border-slate-700 p-2.5 rounded-xl flex flex-wrap items-center justify-between gap-2 text-xs">
@@ -3928,7 +3892,7 @@
               <span class="bg-slate-900/80 border border-amber-400/60 rounded-lg px-2 py-0.5 font-mono font-bold text-amber-300">74 pts</span>
             </div>
             <div class="guide-highlight bg-slate-800/90 border border-amber-500/80 p-2.5 rounded-xl flex flex-wrap items-center justify-between gap-2">
-              <span class="text-xs text-slate-300 font-semibold">☑ Auto-next player • Manual Score:</span>
+              <span class="text-xs text-slate-300 font-semibold">Manual Score:</span>
               <div class="flex flex-wrap items-center gap-1.5">
                 <span class="bg-slate-900 border border-slate-600 rounded-lg px-2.5 py-1 text-base font-mono font-bold text-amber-400">42</span>
                 <span class="px-2 py-1 bg-slate-800 border border-slate-600 text-slate-300 rounded-lg text-xs font-bold">+15</span>
@@ -4339,17 +4303,6 @@
         updateIdentityUI();
       }
 
-      // If someone batch-adds 2+ players on one device and hasn't explicitly set Auto-next yet, turn it on to speed up scoring
-      if (addedPlayers.length >= 2) {
-        try {
-          if (localStorage.getItem('flip7_auto_advance_pref') === null) {
-            const toggle = document.getElementById('autoAdvanceToggle');
-            if (toggle) toggle.checked = true;
-            localStorage.setItem('flip7_auto_advance_pref', 'true');
-          }
-        } catch (e) {}
-      }
-
       if (myPlayerId) {
         const myIdx = gameState.players.findIndex(p => p.id === myPlayerId);
         activePlayerIdx = (myIdx !== -1) ? myIdx : 0;
@@ -4643,8 +4596,7 @@
             data: {
               targetPlayerId: targetPlayer.id,
               targetPlayerName: targetPlayer.name,
-              targetIdx: gameState.players.indexOf(targetPlayer),
-              updatedMax
+              targetIdx: gameState.players.indexOf(targetPlayer)
             },
             offlineOp: {
               type: 'add_round',
@@ -4663,7 +4615,7 @@
           return showToast("Another player updated the room simultaneously — please tap again.", "error");
         }
 
-        const { targetPlayerId: committedId, targetPlayerName: committedName, targetIdx, updatedMax } = result.data;
+        const { targetPlayerId: committedId, targetPlayerName: committedName, targetIdx } = result.data;
         renderScoreboard();
 
         if (isScoringForOther) {
@@ -4690,19 +4642,8 @@
           clearCalculatorHand();
         }
 
-        // Select next waiting player when Auto-next is enabled, otherwise default back to "You"
-        if (isAutoAdvanceEnabled() && gameState.players && gameState.players.length >= 2) {
-          const n = gameState.players.length;
-          let nextIdx = -1;
-          for (let offset = 1; offset <= n; offset++) {
-            const candidateIdx = (targetIdx + offset) % n;
-            if ((gameState.players[candidateIdx].rounds || []).length < updatedMax) {
-              nextIdx = candidateIdx;
-              break;
-            }
-          }
-          activePlayerIdx = (nextIdx !== -1) ? nextIdx : ((targetIdx + 1) % n);
-        } else if (myPlayerId && gameState.players) {
+        // Default back to "You" after logging a score
+        if (myPlayerId && gameState.players) {
           const myIdx = gameState.players.findIndex(p => p.id === myPlayerId);
           if (myIdx !== -1) activePlayerIdx = myIdx;
         } else if (myPlayerName && gameState.players) {
@@ -5517,7 +5458,6 @@
     initAgePreferences();
     initAmazePreference();
     initNudgeAlertsPreference();
-    initAutoAdvancePreference();
     initFirstVisitTip();
     updateIdentityUI();
     updateOfflineQueueUI();
