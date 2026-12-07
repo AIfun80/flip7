@@ -1726,15 +1726,15 @@
     }
 
     function getBustCheckboxLabelText() {
-      return isWhistlerActive() ? 'Busted Bitch (0 pts)' : 'Busted (0 pts)';
+      return 'Busted (0 pts)';
     }
 
     function getBustPresetBtnText() {
-      return isWhistlerActive() ? 'Busted Bitch (0)' : 'Bust (0)';
+      return isWhistlerActive() ? 'Busted (0)' : 'Bust (0)';
     }
 
     function getBustFormulaText() {
-      return isWhistlerActive() ? 'BUSTED BITCH = 0 Points' : 'BUSTED = 0 Points';
+      return 'BUSTED = 0 Points';
     }
 
     function toggleAdvancedDrawer() {
@@ -1787,17 +1787,17 @@
 
       const quickBustBtn = document.getElementById('quickBustBtn');
       if (quickBustBtn) {
-        quickBustBtn.innerText = active ? '💥 Busted Bitch (0)' : '💥 Bust (0)';
+        quickBustBtn.innerText = active ? '💥 Busted (0)' : '💥 Bust (0)';
       }
 
       const myTurnQuickBustBtn = document.getElementById('myTurnQuickBustBtn');
       if (myTurnQuickBustBtn) {
-        myTurnQuickBustBtn.innerText = active ? '💥 Busted Bitch (0)' : '💥 I Busted (0)';
+        myTurnQuickBustBtn.innerText = active ? '💥 Busted (0)' : '💥 I Busted (0)';
       }
 
       const nudgeAlertBustBtn = document.getElementById('nudgeAlertBustBtn');
       if (nudgeAlertBustBtn) {
-        nudgeAlertBustBtn.innerText = active ? '💥 Busted Bitch (0)' : '💥 I Busted (0)';
+        nudgeAlertBustBtn.innerText = active ? '💥 Busted (0)' : '💥 I Busted (0)';
       }
     }
 
