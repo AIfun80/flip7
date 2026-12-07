@@ -247,29 +247,30 @@
         <button id="identityModalCloseBtn" onclick="closeIdentityModal()" class="text-slate-400 hover:text-white text-lg p-1 transition hidden" title="Close">&times;</button>
       </div>
 
-      <!-- Option A: Select Existing Player -->
-      <div id="existingPlayersContainer" class="space-y-2 hidden">
-        <label class="text-xs font-semibold uppercase tracking-wider text-amber-400">Select Existing Player:</label>
-        <div id="existingPlayersList" class="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-44 overflow-y-auto pr-1">
-          <!-- Populated dynamically -->
+      <!-- Option A: Add New Player -->
+      <div id="addNewPlayerContainer" class="space-y-2">
+        <label id="addNewPlayerLabel" class="text-xs font-semibold uppercase tracking-wider text-amber-400">Your Name (Join as New Player):</label>
+        <div class="flex flex-col sm:flex-row gap-2">
+          <input type="text" id="identityNameInput" placeholder="Name..." maxlength="20" onkeydown="if(event.key==='Enter') submitNewIdentity()" class="flex-1 min-w-0 bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-amber-400 font-medium">
+          <button id="identityJoinMatchBtn" onclick="submitNewIdentity()" class="px-4 py-2 bg-amber-500 hover:bg-amber-400 disabled:opacity-50 disabled:pointer-events-none text-slate-950 font-bold rounded-lg text-xs transition shadow-sm whitespace-nowrap active:scale-95 shrink-0">
+            Join Match
+          </button>
         </div>
       </div>
 
       <!-- Divider -->
       <div id="identityDivider" class="relative flex py-1 items-center hidden">
         <div class="flex-grow border-t border-slate-700"></div>
-        <span class="flex-shrink mx-3 text-[11px] uppercase tracking-wider font-bold text-slate-500">or add new</span>
+        <span class="flex-shrink mx-3 text-[11px] uppercase tracking-wider font-bold text-slate-500">or claim existing</span>
         <div class="flex-grow border-t border-slate-700"></div>
       </div>
 
-      <!-- Option B: Add New Player -->
-      <div id="addNewPlayerContainer" class="space-y-2">
-        <label id="addNewPlayerLabel" class="text-xs font-semibold uppercase tracking-wider text-slate-300">New Player Name:</label>
-        <div class="flex flex-col sm:flex-row gap-2">
-          <input type="text" id="identityNameInput" placeholder="Name..." maxlength="20" onkeydown="if(event.key==='Enter') submitNewIdentity()" class="flex-1 min-w-0 bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-amber-400 font-medium">
-          <button onclick="submitNewIdentity()" class="px-4 py-2 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold rounded-lg text-xs transition shadow-sm whitespace-nowrap active:scale-95 shrink-0">
-            Join Match
-          </button>
+      <!-- Option B: Select Existing Player -->
+      <div id="existingPlayersContainer" class="space-y-2 hidden">
+        <label class="text-xs font-semibold uppercase tracking-wider text-slate-300">Already on the scoreboard? Select yourself:</label>
+        <p class="text-[11px] text-slate-400">Only tap an existing name if someone already added you — don't select another player.</p>
+        <div id="existingPlayersList" class="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-44 overflow-y-auto pr-1">
+          <!-- Populated dynamically -->
         </div>
       </div>
 
@@ -1155,6 +1156,7 @@
     let lastConnStatus = null;
     let pollTimeoutId = null;
     let activePlayerIdx = null;
+    let activePlayerId = null;
     let activeHistoryPlayerIdx = null;
     let activeHistoryPlayerId = null;
     let editingHistoryRoundIdx = null;
@@ -1163,6 +1165,7 @@
     let myPlayerId = null;
     let myPlayerName = null;
     let hasPromptedIdentity = false;
+    let isSubmittingIdentity = false;
     let lastOtherPlayerCommit = null;
     let otherPlayerBannerTimeout = null;
     let otherPlayerDismissTimeout = null;
@@ -2232,6 +2235,73 @@
       return true;
     }
 
+    function isOtherPlayer(targetPlayerId, targetPlayerName) {
+      return Boolean(
+        (myPlayerId && targetPlayerId !== myPlayerId) ||
+        (!myPlayerId && myPlayerName && targetPlayerName && targetPlayerName.toLowerCase() !== myPlayerName.toLowerCase())
+      );
+    }
+
+    function setActivePlayerByIndex(idx) {
+      const players = gameState.players || [];
+      if (typeof idx === 'number' && idx >= 0 && idx < players.length && players[idx]) {
+        activePlayerIdx = idx;
+        activePlayerId = players[idx].id;
+      } else {
+        activePlayerIdx = null;
+        activePlayerId = null;
+      }
+    }
+
+    function syncIdentityWithGameState() {
+      const players = gameState.players || [];
+      if (myPlayerId) {
+        const matched = players.find(p => p.id === myPlayerId);
+        if (matched && matched.name !== myPlayerName) {
+          myPlayerName = matched.name;
+          try {
+            localStorage.setItem(`flip7_player_identity_${roomId}`, myPlayerName);
+          } catch (e) {}
+          updateIdentityUI();
+        }
+      } else if (myPlayerName) {
+        const matched = players.find(p => p.name.trim().toLowerCase() === myPlayerName.trim().toLowerCase());
+        if (matched) {
+          myPlayerId = matched.id;
+          myPlayerName = matched.name;
+          try {
+            localStorage.setItem(`flip7_player_id_${roomId}`, myPlayerId);
+            localStorage.setItem(`flip7_player_identity_${roomId}`, myPlayerName);
+          } catch (e) {}
+          updateIdentityUI();
+        }
+      }
+    }
+
+    function syncActivePlayerSelection() {
+      const players = gameState.players || [];
+      if (players.length === 0) {
+        activePlayerIdx = null;
+        activePlayerId = null;
+        return;
+      }
+      if (activePlayerId) {
+        const foundIdx = players.findIndex(p => p.id === activePlayerId);
+        if (foundIdx !== -1) {
+          activePlayerIdx = foundIdx;
+          return;
+        }
+        activePlayerId = null;
+      }
+      const myIdx = findMyPlayerIndex();
+      if (myIdx !== -1) {
+        activePlayerIdx = myIdx;
+        activePlayerId = players[myIdx].id;
+      } else {
+        activePlayerIdx = 0;
+      }
+    }
+
     function applyRemoteGameState(remote, isInitialLoad = false) {
       if (pendingOfflineOps.length > 0) {
         return;
@@ -2239,12 +2309,15 @@
       if (!isPushing && !isDraggingPlayerRow && remote && typeof remote === 'object' && remote.timestamp && remote.timestamp > gameState.timestamp) {
         gameState = remote;
         sanitizeGameState(gameState);
+        syncIdentityWithGameState();
+        syncActivePlayerSelection();
         saveLocal();
         applyModeUI();
         updateWhistlerUI();
         renderNumberButtons();
         renderScoreboard();
         if (scoringInputMode === 'calc') calculateScore();
+        refreshIdentityModalIfOpen();
       }
       hasCompletedInitialRemoteSync = true;
       handleIncomingNudge(isInitialLoad);
@@ -2252,8 +2325,11 @@
     }
 
     async function pullLatestRemoteState() {
+      try {
+        await ensureFirebaseAuthToken(false);
+      } catch (e) {}
       const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 3500);
+      const timeoutId = setTimeout(() => controller.abort(), 5000);
       try {
         const res = await fetchAuthorizedDb({
           cache: 'no-store',
@@ -2315,7 +2391,7 @@
 
     async function syncState(options = {}) {
       const { useEtag = false, keepPushing = false } = options;
-      gameState.timestamp = Date.now();
+      gameState.timestamp = Math.max(Date.now(), (gameState.timestamp || 0) + 1);
       sanitizeGameState(gameState);
       saveLocal();
 
@@ -2387,14 +2463,43 @@
 
     async function runAtomicRoomMutation(mutateFn, options = {}) {
       const normalizedOpts = (typeof options === 'number') ? { maxAttempts: options } : (options || {});
-      const { maxAttempts = 3, offlineOp = null, skipQueue = false } = normalizedOpts;
+      const { maxAttempts = 5, offlineOp = null, skipQueue = false } = normalizedOpts;
       isPushing = true;
       let resolvedOfflineOp = offlineOp;
       try {
         for (let attempt = 0; attempt < maxAttempts; attempt++) {
-          const pulled = await pullLatestRemoteState();
-          if (attempt > 0 && !pulled) {
-            return { ok: false, conflict: true, aborted: false, retryable: false };
+          let pulled = await pullLatestRemoteState();
+          if (!pulled && (typeof navigator === 'undefined' || navigator.onLine !== false)) {
+            await new Promise(resolve => setTimeout(resolve, 200 + Math.floor(Math.random() * 200)));
+            pulled = await pullLatestRemoteState();
+          }
+          if (!pulled) {
+            if (attempt > 0) {
+              return { ok: false, conflict: true, aborted: false, retryable: false };
+            }
+            const outcome = mutateFn(attempt) || {};
+            if (outcome.offlineOp) {
+              resolvedOfflineOp = outcome.offlineOp;
+            }
+            if (outcome.abort) {
+              return { ok: true, conflict: false, aborted: true, outcome };
+            }
+            gameState.timestamp = Math.max(Date.now(), (gameState.timestamp || 0) + 1);
+            sanitizeGameState(gameState);
+            saveLocal();
+            const queued = Boolean(resolvedOfflineOp && !skipQueue);
+            if (queued) {
+              enqueueOfflineOp(resolvedOfflineOp);
+            }
+            return {
+              ok: false,
+              conflict: false,
+              nudgeRejected: false,
+              retryable: true,
+              aborted: false,
+              queued,
+              data: outcome.data !== undefined ? outcome.data : outcome
+            };
           }
 
           const outcome = mutateFn(attempt) || {};
@@ -2419,6 +2524,9 @@
               queued: Boolean(!syncRes.ok && syncRes.retryable && resolvedOfflineOp && !skipQueue),
               data: outcome.data !== undefined ? outcome.data : outcome
             };
+          }
+          if (attempt < maxAttempts - 1) {
+            await new Promise(resolve => setTimeout(resolve, 120 + Math.floor(Math.random() * 220)));
           }
         }
         await pullLatestRemoteState();
@@ -2825,7 +2933,10 @@
 
       if (selectedPlayerId && gameState.players) {
         const updatedSelectedIdx = gameState.players.findIndex(p => p.id === selectedPlayerId);
-        if (updatedSelectedIdx !== -1) activePlayerIdx = updatedSelectedIdx;
+        if (updatedSelectedIdx !== -1) setActivePlayerByIndex(updatedSelectedIdx);
+        else syncActivePlayerSelection();
+      } else {
+        syncActivePlayerSelection();
       }
 
       renderScoreboard();
@@ -3132,6 +3243,7 @@
       if (players.length === 0) {
         container.innerHTML = '<span class="text-xs text-slate-500 italic">Add players first</span>';
         activePlayerIdx = null;
+        activePlayerId = null;
         updateCommitButtonState();
         return;
       }
@@ -3141,12 +3253,7 @@
       const minRounds = Math.min(...roundCounts);
       const isMidRound = (maxRounds > 0 && minRounds < maxRounds);
 
-      if (activePlayerIdx === null || activePlayerIdx < 0 || activePlayerIdx >= players.length) {
-        let myIdx = -1;
-        if (myPlayerId) myIdx = players.findIndex(p => p.id === myPlayerId);
-        if (myIdx === -1 && myPlayerName) myIdx = players.findIndex(p => p.name.trim().toLowerCase() === myPlayerName.trim().toLowerCase());
-        activePlayerIdx = (myIdx !== -1) ? myIdx : 0;
-      }
+      syncActivePlayerSelection();
 
       if (players.length <= 4) {
         const wrapper = document.createElement('div');
@@ -3172,7 +3279,7 @@
           `;
 
           label.onclick = () => {
-            activePlayerIdx = idx;
+            setActivePlayerByIndex(idx);
             hideOtherPlayerUndoBtn();
             renderPlayerSelector();
             renderScoreboard();
@@ -3202,7 +3309,7 @@
         select.value = String(activePlayerIdx);
 
         select.onchange = (e) => {
-          activePlayerIdx = parseInt(e.target.value, 10);
+          setActivePlayerByIndex(parseInt(e.target.value, 10));
           hideOtherPlayerUndoBtn();
           updateCommitButtonState();
           renderScoreboard();
@@ -3230,22 +3337,14 @@
     function getSelectedPlayerIndex() {
       const players = gameState.players || [];
       if (players.length === 0) return null;
-      if (activePlayerIdx !== null && activePlayerIdx >= 0 && activePlayerIdx < players.length) {
-        return activePlayerIdx;
-      }
-      const myIdx = findMyPlayerIndex();
-      if (myIdx !== -1) {
-        activePlayerIdx = myIdx;
-        return myIdx;
-      }
-      activePlayerIdx = 0;
-      return 0;
+      syncActivePlayerSelection();
+      return activePlayerIdx;
     }
 
     function scrollToRoundScoring() {
       const myIdx = findMyPlayerIndex();
       if (myIdx !== -1) {
-        activePlayerIdx = myIdx;
+        setActivePlayerByIndex(myIdx);
         renderPlayerSelector();
       }
       const section = document.getElementById('roundScoringSection');
@@ -4041,7 +4140,7 @@
         } catch(e) {}
         updateIdentityUI();
         const myIdx = players.findIndex(p => p.id === myPlayerId);
-        if (myIdx !== -1) activePlayerIdx = myIdx;
+        if (myIdx !== -1) setActivePlayerByIndex(myIdx);
         hasPromptedIdentity = true;
         renderPlayerSelector();
         renderScoreboard();
@@ -4051,21 +4150,14 @@
       }
     }
 
-    function openIdentityModal(allowCancel = true) {
-      const modal = document.getElementById('playerIdentityModal');
-      const closeBtn = document.getElementById('identityModalCloseBtn');
+    function renderIdentityModalPlayers() {
       const existingContainer = document.getElementById('existingPlayersContainer');
       const existingList = document.getElementById('existingPlayersList');
       const divider = document.getElementById('identityDivider');
       const addNewContainer = document.getElementById('addNewPlayerContainer');
-      const input = document.getElementById('identityNameInput');
-
-      input.value = '';
-      if (allowCancel) {
-        closeBtn.classList.remove('hidden');
-      } else {
-        closeBtn.classList.add('hidden');
-      }
+      const joinRoomBtn = document.getElementById('identityJoinRoomBtn');
+      const recentContainer = document.getElementById('identityRecentRoomsContainer');
+      if (!existingContainer || !existingList || !divider || !addNewContainer) return;
 
       const players = gameState.players || [];
       if (players.length > 0) {
@@ -4089,7 +4181,21 @@
             <span class="truncate">${escapeHtml(p.name)}</span>
             ${isCurrent ? '<span class="text-[10px] text-amber-400">Current</span>' : '<span class="text-[10px] text-slate-400">Select</span>'}
           `;
-          btn.onclick = () => selectMyIdentity(p.name, p.id);
+          btn.onclick = async () => {
+            if (isCurrent) {
+              await selectMyIdentity(p.name, p.id);
+              return;
+            }
+            const confirmed = await showModal({
+              title: "Confirm Existing Player",
+              message: `Are you "${p.name}"? Only select an existing player if someone already added you — otherwise tap Cancel and enter your own name.`,
+              confirmText: `Yes, I'm ${p.name}`,
+              cancelText: "Cancel"
+            });
+            if (confirmed) {
+              await selectMyIdentity(p.name, p.id);
+            }
+          };
           existingList.appendChild(btn);
         });
       } else {
@@ -4103,7 +4209,6 @@
         addNewContainer.classList.remove('hidden');
       }
 
-      const joinRoomBtn = document.getElementById('identityJoinRoomBtn');
       if (joinRoomBtn) {
         if (players.length === 0) joinRoomBtn.classList.remove('hidden');
         else joinRoomBtn.classList.add('hidden');
@@ -4111,10 +4216,31 @@
 
       if (players.length === 0) {
         renderRecentRoomsList('identityRecentRoomsContainer', 'identityRecentRoomsList', { excludeCurrent: true });
-      } else {
-        const recentContainer = document.getElementById('identityRecentRoomsContainer');
-        if (recentContainer) recentContainer.classList.add('hidden');
+      } else if (recentContainer) {
+        recentContainer.classList.add('hidden');
       }
+    }
+
+    function refreshIdentityModalIfOpen() {
+      const modal = document.getElementById('playerIdentityModal');
+      if (modal && !modal.classList.contains('hidden')) {
+        renderIdentityModalPlayers();
+      }
+    }
+
+    function openIdentityModal(allowCancel = true) {
+      const modal = document.getElementById('playerIdentityModal');
+      const closeBtn = document.getElementById('identityModalCloseBtn');
+      const input = document.getElementById('identityNameInput');
+
+      input.value = '';
+      if (allowCancel) {
+        closeBtn.classList.remove('hidden');
+      } else {
+        closeBtn.classList.add('hidden');
+      }
+
+      renderIdentityModalPlayers();
 
       modal.classList.remove('hidden');
       setTimeout(() => input.focus(), 80);
@@ -4145,7 +4271,7 @@
       if (myPlayerId) idx = players.findIndex(p => p.id === myPlayerId);
       if (idx === -1) idx = players.findIndex(p => p.name === name);
       if (idx !== -1) {
-        activePlayerIdx = idx;
+        setActivePlayerByIndex(idx);
       }
 
       closeIdentityModal();
@@ -4154,7 +4280,9 @@
     }
 
     async function submitNewIdentity() {
+      if (isSubmittingIdentity) return;
       const input = document.getElementById('identityNameInput');
+      const joinBtn = document.getElementById('identityJoinMatchBtn');
       const rawName = input ? input.value : '';
       const trimmed = (rawName || '').trim().slice(0, PLAYER_NAME_MAX_LEN);
 
@@ -4162,35 +4290,41 @@
         return showToast("Please enter a player name.", "error");
       }
 
-      const result = await runAtomicRoomMutation(() => {
-        if (!gameState.players) gameState.players = [];
-        const existing = gameState.players.find(p => p.name.toLowerCase() === trimmed.toLowerCase());
-        if (existing) return { abort: true, existing };
-        if (gameState.players.length >= 10) return { abort: true, full: true };
+      isSubmittingIdentity = true;
+      if (joinBtn) joinBtn.disabled = true;
+      try {
+        const result = await runAtomicRoomMutation(() => {
+          if (!gameState.players) gameState.players = [];
+          const existing = gameState.players.find(p => p.name.toLowerCase() === trimmed.toLowerCase());
+          if (existing) return { abort: true, existing };
+          if (gameState.players.length >= 10) return { abort: true, full: true };
 
-        const newPlayer = { id: generatePlayerId(), name: trimmed, rounds: [] };
-        gameState.players.push(newPlayer);
-        activePlayerIdx = gameState.players.length - 1;
-        return {
-          data: { newPlayer },
-          offlineOp: { type: 'add_player', player: { id: newPlayer.id, name: newPlayer.name } }
-        };
-      });
+          const newPlayer = { id: generatePlayerId(), name: trimmed, rounds: [] };
+          gameState.players.push(newPlayer);
+          return {
+            data: { newPlayer },
+            offlineOp: { type: 'add_player', player: { id: newPlayer.id, name: newPlayer.name } }
+          };
+        });
 
-      if (result.aborted) {
-        if (result.outcome.existing) {
-          await selectMyIdentity(result.outcome.existing.name, result.outcome.existing.id);
-        } else if (result.outcome.full) {
-          showToast("Maximum 10 players supported.", "error");
+        if (result.aborted) {
+          if (result.outcome.existing) {
+            await selectMyIdentity(result.outcome.existing.name, result.outcome.existing.id);
+          } else if (result.outcome.full) {
+            showToast("Maximum 10 players supported.", "error");
+          }
+          return;
         }
-        return;
-      }
 
-      if (!result.ok && result.conflict) {
-        return showToast("Could not join right now due to simultaneous edit — please try again.", "error");
-      }
+        if (!result.ok && result.conflict) {
+          return showToast("Could not join right now due to simultaneous edit — please try again.", "error");
+        }
 
-      await selectMyIdentity(result.data.newPlayer.name, result.data.newPlayer.id);
+        await selectMyIdentity(result.data.newPlayer.name, result.data.newPlayer.id);
+      } finally {
+        isSubmittingIdentity = false;
+        if (joinBtn) joinBtn.disabled = false;
+      }
     }
 
     function parseBatchPlayerNames(rawInput, existingPlayers = [], maxPlayers = MAX_PLAYERS) {
@@ -4293,7 +4427,7 @@
 
       const { addedPlayers, skippedDuplicates, truncatedCount } = result.data;
       const firstAdded = addedPlayers[0];
-      if (firstAdded && !myPlayerId && !myPlayerName) {
+      if (firstAdded && findMyPlayerIndex() === -1) {
         myPlayerId = firstAdded.id;
         myPlayerName = firstAdded.name;
         try {
@@ -4303,15 +4437,8 @@
         updateIdentityUI();
       }
 
-      if (myPlayerId) {
-        const myIdx = gameState.players.findIndex(p => p.id === myPlayerId);
-        activePlayerIdx = (myIdx !== -1) ? myIdx : 0;
-      } else if (myPlayerName) {
-        const myIdx = gameState.players.findIndex(p => p.name.trim().toLowerCase() === myPlayerName.trim().toLowerCase());
-        activePlayerIdx = (myIdx !== -1) ? myIdx : 0;
-      } else {
-        activePlayerIdx = 0;
-      }
+      const myIdx = findMyPlayerIndex();
+      setActivePlayerByIndex(myIdx !== -1 ? myIdx : 0);
 
       hideOtherPlayerUndoBtn();
       renderScoreboard();
@@ -4334,9 +4461,12 @@
       const currentName = player.name;
       const targetId = player.id;
 
+      const renamingOther = isOtherPlayer(targetId, currentName);
       const newName = await showModal({
-        title: "Rename Player",
-        message: `Enter new name for "${currentName}":`,
+        title: renamingOther ? "Rename Another Player" : "Rename Player",
+        message: renamingOther
+          ? `You are renaming another player ("${currentName}"). Enter new name:`
+          : `Enter new name for "${currentName}":`,
         showInput: true,
         defaultValue: currentName,
         confirmText: "Save Name"
@@ -4427,15 +4557,10 @@
           updateIdentityUI();
         }
 
-        if (myPlayerId && gameState.players.length > 0) {
-          const myIdx = gameState.players.findIndex(p => p.id === myPlayerId);
-          activePlayerIdx = (myIdx !== -1) ? myIdx : 0;
-        } else if (myPlayerName && gameState.players.length > 0) {
-          const myIdx = gameState.players.findIndex(p => p.name.trim().toLowerCase() === myPlayerName.trim().toLowerCase());
-          activePlayerIdx = (myIdx !== -1) ? myIdx : 0;
-        } else {
-          activePlayerIdx = gameState.players.length > 0 ? 0 : null;
+        if (activePlayerId === targetId) {
+          activePlayerId = null;
         }
+        syncActivePlayerSelection();
         renderScoreboard();
         showToast(`Removed ${targetName}`, "info");
       }
@@ -4512,7 +4637,7 @@
     function selectPlayerForScoring(idx) {
       const players = gameState.players || [];
       if (!players[idx]) return;
-      activePlayerIdx = idx;
+      setActivePlayerByIndex(idx);
       hideOtherPlayerUndoBtn();
       renderPlayerSelector();
       renderScoreboard();
@@ -4521,7 +4646,7 @@
     }
 
     async function commitRoundScore(overrideScore = null, overridePlayerIdx = null) {
-      if (isCommittingScore) return;
+      if (isCommittingScore || modalResolve) return;
       dismissActiveKeyboard();
       hideInlineScoreFeedback();
       const pIdx = (typeof overridePlayerIdx === 'number') ? overridePlayerIdx : getSelectedPlayerIndex();
@@ -4532,21 +4657,7 @@
       if (!localTargetPlayer) return;
       const targetPlayerId = localTargetPlayer.id;
       const targetPlayerName = localTargetPlayer.name;
-
-      if (typeof overrideScore !== 'number' && isScoringInputEmpty()) {
-        const confirmZero = await showModal({
-          title: "No Score Entered",
-          message: `No cards or points are selected yet. Log 0 pts for "${targetPlayerName}"? (Tip: Use 💥 Bust (0) for a one-tap bust.)`,
-          confirmText: "Log 0 pts",
-          cancelText: "Cancel"
-        });
-        if (!confirmZero) return;
-      }
-
-      const isScoringForOther = Boolean(
-        (myPlayerId && targetPlayerId !== myPlayerId) ||
-        (!myPlayerId && myPlayerName && targetPlayerName.toLowerCase() !== myPlayerName.toLowerCase())
-      );
+      const isScoringForOther = isOtherPlayer(targetPlayerId, targetPlayerName);
       const score = (typeof overrideScore === 'number')
         ? overrideScore
         : parseInt(document.getElementById('calculatedTotal').innerText, 10);
@@ -4558,6 +4669,35 @@
       if (quickBustBtn) quickBustBtn.disabled = true;
 
       try {
+        if (typeof overrideScore !== 'number' && isScoringInputEmpty()) {
+          if (isScoringForOther) {
+            const confirmZeroOther = await showModal({
+              title: "Score for Another Player?",
+              message: `No cards or points are selected yet. Are you sure you want to give 0 pts to ${targetPlayerName} instead of yourself?`,
+              confirmText: `Yes, give 0 pts to ${targetPlayerName}`,
+              cancelText: "Cancel"
+            });
+            if (!confirmZeroOther) return;
+          } else {
+            const confirmZero = await showModal({
+              title: "No Score Entered",
+              message: `No cards or points are selected yet. Log 0 pts for "${targetPlayerName}"? (Tip: Use 💥 Bust (0) for a one-tap bust.)`,
+              confirmText: "Log 0 pts",
+              cancelText: "Cancel"
+            });
+            if (!confirmZero) return;
+          }
+        } else if (isScoringForOther) {
+          const scoreLabel = (typeof score === 'number' && !isNaN(score)) ? `${score} pts` : 'points';
+          const confirmOther = await showModal({
+            title: "Score for Another Player?",
+            message: `Are you sure you want to give ${scoreLabel} to ${targetPlayerName} instead of yourself?`,
+            confirmText: `Yes, give to ${targetPlayerName}`,
+            cancelText: "Cancel"
+          });
+          if (!confirmOther) return;
+        }
+
         const result = await runAtomicRoomMutation(() => {
           let targetPlayer = (gameState.players || []).find(p => p.id === targetPlayerId);
           if (!targetPlayer) {
@@ -4643,13 +4783,8 @@
         }
 
         // Default back to "You" after logging a score
-        if (myPlayerId && gameState.players) {
-          const myIdx = gameState.players.findIndex(p => p.id === myPlayerId);
-          if (myIdx !== -1) activePlayerIdx = myIdx;
-        } else if (myPlayerName && gameState.players) {
-          const myIdx = gameState.players.findIndex(p => p.name.toLowerCase() === myPlayerName.toLowerCase());
-          if (myIdx !== -1) activePlayerIdx = myIdx;
-        }
+        const myIdx = findMyPlayerIndex();
+        if (myIdx !== -1) setActivePlayerByIndex(myIdx);
 
         renderPlayerSelector();
         renderScoreboard();
@@ -5016,6 +5151,16 @@
         return showToast("Please enter points between -500 and 1000.", "error");
       }
 
+      if (isOtherPlayer(initialPlayer.id, initialPlayer.name)) {
+        const confirmOther = await showModal({
+          title: "Score for Another Player?",
+          message: `Are you sure you want to give ${val} pts to ${initialPlayer.name} instead of yourself?`,
+          confirmText: `Yes, give to ${initialPlayer.name}`,
+          cancelText: "Cancel"
+        });
+        if (!confirmOther) return;
+      }
+
       dismissActiveKeyboard();
       const result = await runAtomicRoomMutation(() => {
         const player = getActiveHistoryPlayer();
@@ -5130,6 +5275,7 @@
       lastSeenNudgeAt = 0;
       lastNotifiedMissingRoundKey = null;
       activePlayerIdx = null;
+      activePlayerId = null;
       dismissNudgeAlertPopup();
       dismissAmazeBanner();
       saveLocal();
