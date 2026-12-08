@@ -5632,7 +5632,7 @@
         try {
           await navigator.share({
             title: 'Join our Flip 7 Game',
-            text: 'Click the link to join our Flip 7 Game -',
+            text: `Join our Flip 7 Game (Room ${roomId.toUpperCase()}):`,
             url: shareUrl
           });
         } catch (e) {}
