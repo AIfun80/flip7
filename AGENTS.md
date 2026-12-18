@@ -68,18 +68,19 @@ This document provides project context, architecture details, security constrain
 ## 5. In-App Interactive Guide
 
 The interactive onboarding guide is driven by `guideSteps` inside `index.html`. Any changes to live calculator UI must be matched in the Guide mockups:
-- **Step 1:** Share Room & Add to Score (shows 10-char room sample `F7_K4M9P2X7Q1`, QR Share icon, Add to Score button).
+- **Step 1:** Share Room & Add to Score (shows 10-char room sample `F7_K4M9P2X7Q1`, QR Share icon, Switch Room, Add Player(s), and Add to Score button).
 - **Step 2:** Standard vs. Vengeance mode toggle.
 - **Step 3:** Modifier Stacking (`☐ x2` dark emerald badge, number modifiers, Flip 7 bonus).
 - **Step 4:** Round Scoring & One-Tap Bust (`Add 16 pts → Chris` alongside `💥 Bust (0)` inside the Round Scoring header).
 - **Step 5:** Seating reordering, Dealer button rotation, player selector under Round Scoring, and Manual Score tab.
+- **Step 6:** Fix Mistakes & Live Nudges (Undo, Round History `✎ Edit`, `🔔 Nudge`, and Live Stream / offline queue status).
 
 ---
 
 ## 6. Automated Maintenance
 
-- **Workflow:** `.github/workflows/cleanup-rooms.yml` runs every Sunday at midnight UTC.
-- **Function:** Queries Firebase RTDB via GitHub Secrets (`FIREBASE_CLEANUP_TOKEN` or REST auth) to prune game rooms inactive for more than 7 days.
+- **Workflow:** `.github/workflows/cleanup-rooms.yml` runs every Sunday at 09:00 UTC (with `workflow_dispatch` support).
+- **Function:** Queries Firebase RTDB via GitHub Secrets (`FIREBASE_SERVICE_ACCOUNT`) to purge game rooms inactive for more than 48 hours (and malformed entries without a numeric timestamp).
 
 ---
 
