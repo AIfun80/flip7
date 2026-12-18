@@ -4,9 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self' https://flip7app-dbdfe-default-rtdb.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; object-src 'none'; base-uri 'none'; form-action 'none';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self' https://flip7app-dbdfe-default-rtdb.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; object-src 'none'; base-uri 'none'; form-action 'none';">
   <title>Flip 7 Calculator</title>
-  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js" integrity="sha384-lQXOAyZwHXE55JFyrOMB7nY2Wv+m5ZWNtJcHrd1rceRQXAYNLak8ukN5TjBTcIwz" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js" integrity="sha384-lQXOAyZwHXE55JFyrOMB7nY2Wv+m5ZWNtJcHrd1rceRQXAYNLak8ukN5TjBTcIwz" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
   <style id="tailwind-compiled">*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.19 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.\!container{width:100%!important}.container{width:100%}@media (min-width:640px){.\!container{max-width:640px!important}.container{max-width:640px}}@media (min-width:768px){.\!container{max-width:768px!important}.container{max-width:768px}}@media (min-width:1024px){.\!container{max-width:1024px!important}.container{max-width:1024px}}@media (min-width:1280px){.\!container{max-width:1280px!important}.container{max-width:1280px}}@media (min-width:1536px){.\!container{max-width:1536px!important}.container{max-width:1536px}}.pointer-events-none{pointer-events:none}.pointer-events-auto{pointer-events:auto}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0}.left-1{left:.25rem}.left-1\/2{left:50%}.right-3{right:.75rem}.top-1{top:.25rem}.top-1\/2{top:50%}.top-3{top:.75rem}.top-4{top:1rem}.z-10{z-index:10}.z-50{z-index:50}.z-\[55\]{z-index:55}.z-\[58\]{z-index:58}.z-\[60\]{z-index:60}.z-\[65\]{z-index:65}.z-\[70\]{z-index:70}.mx-3{margin-left:.75rem;margin-right:.75rem}.mx-auto{margin-left:auto;margin-right:auto}.mb-3{margin-bottom:.75rem}.ml-1{margin-left:.25rem}.ml-1\.5{margin-left:.375rem}.ml-auto{margin-left:auto}.mt-0{margin-top:0}.mt-0\.5{margin-top:.125rem}.mt-1{margin-top:.25rem}.block{display:block}.flex{display:flex}.inline-flex{display:inline-flex}.table{display:table}.grid{display:grid}.hidden{display:none}.h-1{height:.25rem}.h-1\.5{height:.375rem}.h-2{height:.5rem}.h-3{height:.75rem}.h-3\.5{height:.875rem}.h-6{height:1.5rem}.h-7{height:1.75rem}.h-\[200px\]{height:200px}.h-full{height:100%}.max-h-44{max-height:11rem}.max-h-52{max-height:13rem}.max-h-\[90vh\]{max-height:90vh}.max-h-\[92vh\]{max-height:92vh}.min-h-\[24px\]{min-height:24px}.min-h-\[340px\]{min-height:340px}.min-h-screen{min-height:100vh}.w-1\.5{width:.375rem}.w-2{width:.5rem}.w-20{width:5rem}.w-28{width:7rem}.w-3{width:.75rem}.w-3\.5{width:.875rem}.w-6{width:1.5rem}.w-7{width:1.75rem}.w-\[200px\]{width:200px}.w-\[42\%\]{width:42%}.w-\[90vw\]{width:90vw}.w-full{width:100%}.min-w-0{min-width:0}.min-w-\[120px\]{min-width:120px}.min-w-\[140px\]{min-width:140px}.min-w-\[3\.5rem\]{min-width:3.5rem}.max-w-2xl{max-width:42rem}.max-w-5xl{max-width:64rem}.max-w-\[10rem\]{max-width:10rem}.max-w-\[96vw\]{max-width:96vw}.max-w-\[9rem\]{max-width:9rem}.max-w-full{max-width:100%}.max-w-lg{max-width:32rem}.max-w-md{max-width:28rem}.max-w-sm{max-width:24rem}.flex-1{flex:1 1 0%}.flex-shrink{flex-shrink:1}.shrink-0{flex-shrink:0}.flex-grow{flex-grow:1}.basis-\[200px\]{flex-basis:200px}.border-collapse{border-collapse:collapse}.-translate-x-1{--tw-translate-x:-0.25rem}.-translate-x-1,.-translate-x-1\/2{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.-translate-x-1\/2{--tw-translate-x:-50%}.-translate-y-1{--tw-translate-y:-0.25rem}.-translate-y-1,.-translate-y-1\/2{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.-translate-y-1\/2{--tw-translate-y:-50%}.-translate-y-3{--tw-translate-y:-0.75rem}.-translate-y-3,.scale-100{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.scale-100{--tw-scale-x:1;--tw-scale-y:1}.scale-95{--tw-scale-x:.95;--tw-scale-y:.95}.scale-95,.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@keyframes pulse{50%{opacity:.5}}.animate-pulse{animation:pulse 2s cubic-bezier(.4,0,.6,1) infinite}.cursor-grab{cursor:grab}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;-moz-user-select:none;user-select:none}.select-all{-webkit-user-select:all;-moz-user-select:all;user-select:all}.resize{resize:both}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.grid-cols-7{grid-template-columns:repeat(7,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.items-baseline{align-items:baseline}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-0{gap:0}.gap-0\.5{gap:.125rem}.gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.gap-3{gap:.75rem}.gap-4{gap:1rem}.space-y-0>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0px*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0px*var(--tw-space-y-reverse))}.space-y-0\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.125rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.125rem*var(--tw-space-y-reverse))}.space-y-1>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.25rem*var(--tw-space-y-reverse))}.space-y-1\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.375rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.375rem*var(--tw-space-y-reverse))}.space-y-2>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.5rem*var(--tw-space-y-reverse))}.space-y-2\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.625rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.625rem*var(--tw-space-y-reverse))}.space-y-3>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.75rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.75rem*var(--tw-space-y-reverse))}.space-y-3\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.875rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.875rem*var(--tw-space-y-reverse))}.space-y-4>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem*var(--tw-space-y-reverse))}.space-y-5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem*var(--tw-space-y-reverse))}.divide-y>:not([hidden])~:not([hidden]){--tw-divide-y-reverse:0;border-top-width:calc(1px*(1 - var(--tw-divide-y-reverse)));border-bottom-width:calc(1px*var(--tw-divide-y-reverse))}.divide-slate-700>:not([hidden])~:not([hidden]){--tw-divide-opacity:1;border-color:rgb(51 65 85/var(--tw-divide-opacity,1))}.divide-slate-700\/50>:not([hidden])~:not([hidden]){border-color:rgba(51,65,85,.5)}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.overflow-x-hidden{overflow-x:hidden}.truncate{overflow:hidden;text-overflow:ellipsis}.truncate,.whitespace-nowrap{white-space:nowrap}.break-words{overflow-wrap:break-word}.rounded{border-radius:.25rem}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-md{border-radius:.375rem}.rounded-xl{border-radius:.75rem}.border{border-width:1px}.border-2{border-width:2px}.border-4{border-width:4px}.border-b{border-bottom-width:1px}.border-b-2{border-bottom-width:2px}.border-l-2{border-left-width:2px}.border-t{border-top-width:1px}.border-t-2{border-top-width:2px}.border-amber-300{--tw-border-opacity:1;border-color:rgb(252 211 77/var(--tw-border-opacity,1))}.border-amber-400{--tw-border-opacity:1;border-color:rgb(251 191 36/var(--tw-border-opacity,1))}.border-amber-400\/40{border-color:rgba(251,191,36,.4)}.border-amber-400\/50{border-color:rgba(251,191,36,.5)}.border-amber-400\/60{border-color:rgba(251,191,36,.6)}.border-amber-400\/70{border-color:rgba(251,191,36,.7)}.border-amber-400\/75{border-color:rgba(251,191,36,.75)}.border-amber-400\/80{border-color:rgba(251,191,36,.8)}.border-amber-500{--tw-border-opacity:1;border-color:rgb(245 158 11/var(--tw-border-opacity,1))}.border-amber-500\/30{border-color:rgba(245,158,11,.3)}.border-amber-500\/40{border-color:rgba(245,158,11,.4)}.border-amber-500\/60{border-color:rgba(245,158,11,.6)}.border-amber-500\/80{border-color:rgba(245,158,11,.8)}.border-emerald-300{--tw-border-opacity:1;border-color:rgb(110 231 183/var(--tw-border-opacity,1))}.border-emerald-500{--tw-border-opacity:1;border-color:rgb(16 185 129/var(--tw-border-opacity,1))}.border-emerald-500\/50{border-color:rgba(16,185,129,.5)}.border-emerald-500\/60{border-color:rgba(16,185,129,.6)}.border-indigo-400{--tw-border-opacity:1;border-color:rgb(129 140 248/var(--tw-border-opacity,1))}.border-indigo-400\/50{border-color:rgba(129,140,248,.5)}.border-indigo-500{--tw-border-opacity:1;border-color:rgb(99 102 241/var(--tw-border-opacity,1))}.border-indigo-500\/50{border-color:rgba(99,102,241,.5)}.border-pink-500{--tw-border-opacity:1;border-color:rgb(236 72 153/var(--tw-border-opacity,1))}.border-pink-500\/30{border-color:rgba(236,72,153,.3)}.border-purple-400{--tw-border-opacity:1;border-color:rgb(192 132 252/var(--tw-border-opacity,1))}.border-purple-800{--tw-border-opacity:1;border-color:rgb(107 33 168/var(--tw-border-opacity,1))}.border-red-400{--tw-border-opacity:1;border-color:rgb(248 113 113/var(--tw-border-opacity,1))}.border-red-500{--tw-border-opacity:1;border-color:rgb(239 68 68/var(--tw-border-opacity,1))}.border-red-500\/30{border-color:rgba(239,68,68,.3)}.border-red-500\/40{border-color:rgba(239,68,68,.4)}.border-red-500\/50{border-color:rgba(239,68,68,.5)}.border-red-500\/80{border-color:rgba(239,68,68,.8)}.border-red-600{--tw-border-opacity:1;border-color:rgb(220 38 38/var(--tw-border-opacity,1))}.border-red-700{--tw-border-opacity:1;border-color:rgb(185 28 28/var(--tw-border-opacity,1))}.border-sky-400{--tw-border-opacity:1;border-color:rgb(56 189 248/var(--tw-border-opacity,1))}.border-sky-400\/50{border-color:rgba(56,189,248,.5)}.border-slate-600{--tw-border-opacity:1;border-color:rgb(71 85 105/var(--tw-border-opacity,1))}.border-slate-700{--tw-border-opacity:1;border-color:rgb(51 65 85/var(--tw-border-opacity,1))}.border-slate-700\/60{border-color:rgba(51,65,85,.6)}.border-slate-700\/70{border-color:rgba(51,65,85,.7)}.border-slate-700\/80{border-color:rgba(51,65,85,.8)}.border-transparent{border-color:transparent}.border-white{--tw-border-opacity:1;border-color:rgb(255 255 255/var(--tw-border-opacity,1))}.border-white\/30{border-color:hsla(0,0%,100%,.3)}.border-b-amber-400{--tw-border-opacity:1;border-bottom-color:rgb(251 191 36/var(--tw-border-opacity,1))}.border-l-sky-400{--tw-border-opacity:1;border-left-color:rgb(56 189 248/var(--tw-border-opacity,1))}.border-t-amber-400{--tw-border-opacity:1;border-top-color:rgb(251 191 36/var(--tw-border-opacity,1))}.bg-amber-400{--tw-bg-opacity:1;background-color:rgb(251 191 36/var(--tw-bg-opacity,1))}.bg-amber-500{--tw-bg-opacity:1;background-color:rgb(245 158 11/var(--tw-bg-opacity,1))}.bg-amber-500\/10{background-color:rgba(245,158,11,.1)}.bg-amber-500\/15{background-color:rgba(245,158,11,.15)}.bg-amber-500\/20{background-color:rgba(245,158,11,.2)}.bg-amber-950{--tw-bg-opacity:1;background-color:rgb(69 26 3/var(--tw-bg-opacity,1))}.bg-amber-950\/40{background-color:rgba(69,26,3,.4)}.bg-amber-950\/75{background-color:rgba(69,26,3,.75)}.bg-amber-950\/80{background-color:rgba(69,26,3,.8)}.bg-black{--tw-bg-opacity:1;background-color:rgb(0 0 0/var(--tw-bg-opacity,1))}.bg-black\/60{background-color:rgba(0,0,0,.6)}.bg-black\/65{background-color:rgba(0,0,0,.65)}.bg-black\/70{background-color:rgba(0,0,0,.7)}.bg-black\/75{background-color:rgba(0,0,0,.75)}.bg-black\/80{background-color:rgba(0,0,0,.8)}.bg-black\/85{background-color:rgba(0,0,0,.85)}.bg-black\/90{background-color:rgba(0,0,0,.9)}.bg-emerald-400{--tw-bg-opacity:1;background-color:rgb(52 211 153/var(--tw-bg-opacity,1))}.bg-emerald-500{--tw-bg-opacity:1;background-color:rgb(16 185 129/var(--tw-bg-opacity,1))}.bg-emerald-500\/20{background-color:rgba(16,185,129,.2)}.bg-emerald-600{--tw-bg-opacity:1;background-color:rgb(5 150 105/var(--tw-bg-opacity,1))}.bg-emerald-900{--tw-bg-opacity:1;background-color:rgb(6 78 59/var(--tw-bg-opacity,1))}.bg-emerald-950{--tw-bg-opacity:1;background-color:rgb(2 44 34/var(--tw-bg-opacity,1))}.bg-emerald-950\/75{background-color:rgba(2,44,34,.75)}.bg-emerald-950\/90{background-color:rgba(2,44,34,.9)}.bg-indigo-500{--tw-bg-opacity:1;background-color:rgb(99 102 241/var(--tw-bg-opacity,1))}.bg-indigo-500\/25{background-color:rgba(99,102,241,.25)}.bg-indigo-600{--tw-bg-opacity:1;background-color:rgb(79 70 229/var(--tw-bg-opacity,1))}.bg-indigo-600\/80{background-color:rgba(79,70,229,.8)}.bg-indigo-950{--tw-bg-opacity:1;background-color:rgb(30 27 75/var(--tw-bg-opacity,1))}.bg-indigo-950\/75{background-color:rgba(30,27,75,.75)}.bg-pink-500{--tw-bg-opacity:1;background-color:rgb(236 72 153/var(--tw-bg-opacity,1))}.bg-pink-500\/20{background-color:rgba(236,72,153,.2)}.bg-purple-950{--tw-bg-opacity:1;background-color:rgb(59 7 100/var(--tw-bg-opacity,1))}.bg-purple-950\/60{background-color:rgba(59,7,100,.6)}.bg-red-400{--tw-bg-opacity:1;background-color:rgb(248 113 113/var(--tw-bg-opacity,1))}.bg-red-500{--tw-bg-opacity:1;background-color:rgb(239 68 68/var(--tw-bg-opacity,1))}.bg-red-500\/10{background-color:rgba(239,68,68,.1)}.bg-red-500\/20{background-color:rgba(239,68,68,.2)}.bg-red-600{--tw-bg-opacity:1;background-color:rgb(220 38 38/var(--tw-bg-opacity,1))}.bg-red-600\/80{background-color:rgba(220,38,38,.8)}.bg-red-950{--tw-bg-opacity:1;background-color:rgb(69 10 10/var(--tw-bg-opacity,1))}.bg-red-950\/80{background-color:rgba(69,10,10,.8)}.bg-red-950\/90{background-color:rgba(69,10,10,.9)}.bg-sky-500{--tw-bg-opacity:1;background-color:rgb(14 165 233/var(--tw-bg-opacity,1))}.bg-sky-500\/30{background-color:rgba(14,165,233,.3)}.bg-sky-950{--tw-bg-opacity:1;background-color:rgb(8 47 73/var(--tw-bg-opacity,1))}.bg-sky-950\/25{background-color:rgba(8,47,73,.25)}.bg-slate-600{--tw-bg-opacity:1;background-color:rgb(71 85 105/var(--tw-bg-opacity,1))}.bg-slate-700{--tw-bg-opacity:1;background-color:rgb(51 65 85/var(--tw-bg-opacity,1))}.bg-slate-700\/30{background-color:rgba(51,65,85,.3)}.bg-slate-700\/60{background-color:rgba(51,65,85,.6)}.bg-slate-700\/80{background-color:rgba(51,65,85,.8)}.bg-slate-700\/90{background-color:rgba(51,65,85,.9)}.bg-slate-800{--tw-bg-opacity:1;background-color:rgb(30 41 59/var(--tw-bg-opacity,1))}.bg-slate-800\/90{background-color:rgba(30,41,59,.9)}.bg-slate-800\/95{background-color:rgba(30,41,59,.95)}.bg-slate-900{--tw-bg-opacity:1;background-color:rgb(15 23 42/var(--tw-bg-opacity,1))}.bg-slate-900\/50{background-color:rgba(15,23,42,.5)}.bg-slate-900\/60{background-color:rgba(15,23,42,.6)}.bg-slate-900\/70{background-color:rgba(15,23,42,.7)}.bg-slate-900\/75{background-color:rgba(15,23,42,.75)}.bg-slate-900\/80{background-color:rgba(15,23,42,.8)}.bg-slate-900\/85{background-color:rgba(15,23,42,.85)}.bg-slate-900\/90{background-color:rgba(15,23,42,.9)}.bg-slate-900\/95{background-color:rgba(15,23,42,.95)}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.fill-current{fill:currentColor}.object-contain{-o-object-fit:contain;object-fit:contain}.p-0{padding:0}.p-0\.5{padding:.125rem}.p-1{padding:.25rem}.p-1\.5{padding:.375rem}.p-2{padding:.5rem}.p-2\.5{padding:.625rem}.p-3{padding:.75rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.px-1{padding-left:.25rem;padding-right:.25rem}.px-1\.5{padding-left:.375rem;padding-right:.375rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-3\.5{padding-left:.875rem;padding-right:.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.py-0{padding-top:0;padding-bottom:0}.py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.pb-1{padding-bottom:.25rem}.pb-2{padding-bottom:.5rem}.pb-2\.5{padding-bottom:.625rem}.pb-5{padding-bottom:1.25rem}.pr-1{padding-right:.25rem}.pt-1{padding-top:.25rem}.pt-2{padding-top:.5rem}.pt-3{padding-top:.75rem}.text-left{text-align:left}.text-center{text-align:center}.align-middle{vertical-align:middle}.font-mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace}.font-sans{font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-black{font-weight:900}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-medium{font-weight:500}.font-normal{font-weight:400}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.italic{font-style:italic}.leading-none{line-height:1}.leading-relaxed{line-height:1.625}.leading-tight{line-height:1.25}.tracking-wide{letter-spacing:.025em}.tracking-wider{letter-spacing:.05em}.tracking-widest{letter-spacing:.1em}.text-amber-100{--tw-text-opacity:1;color:rgb(254 243 199/var(--tw-text-opacity,1))}.text-amber-100\/90{color:hsla(48,96%,89%,.9)}.text-amber-200{--tw-text-opacity:1;color:rgb(253 230 138/var(--tw-text-opacity,1))}.text-amber-300{--tw-text-opacity:1;color:rgb(252 211 77/var(--tw-text-opacity,1))}.text-amber-400{--tw-text-opacity:1;color:rgb(251 191 36/var(--tw-text-opacity,1))}.text-amber-400\/80{color:rgba(251,191,36,.8)}.text-amber-400\/90{color:rgba(251,191,36,.9)}.text-emerald-200{--tw-text-opacity:1;color:rgb(167 243 208/var(--tw-text-opacity,1))}.text-emerald-300{--tw-text-opacity:1;color:rgb(110 231 183/var(--tw-text-opacity,1))}.text-emerald-300\/70{color:rgba(110,231,183,.7)}.text-emerald-400{--tw-text-opacity:1;color:rgb(52 211 153/var(--tw-text-opacity,1))}.text-indigo-100{--tw-text-opacity:1;color:rgb(224 231 255/var(--tw-text-opacity,1))}.text-indigo-200{--tw-text-opacity:1;color:rgb(199 210 254/var(--tw-text-opacity,1))}.text-indigo-300{--tw-text-opacity:1;color:rgb(165 180 252/var(--tw-text-opacity,1))}.text-indigo-300\/80{color:rgba(165,180,252,.8)}.text-pink-300{--tw-text-opacity:1;color:rgb(249 168 212/var(--tw-text-opacity,1))}.text-pink-400{--tw-text-opacity:1;color:rgb(244 114 182/var(--tw-text-opacity,1))}.text-purple-300{--tw-text-opacity:1;color:rgb(216 180 254/var(--tw-text-opacity,1))}.text-red-100{--tw-text-opacity:1;color:rgb(254 226 226/var(--tw-text-opacity,1))}.text-red-200{--tw-text-opacity:1;color:rgb(254 202 202/var(--tw-text-opacity,1))}.text-red-300{--tw-text-opacity:1;color:rgb(252 165 165/var(--tw-text-opacity,1))}.text-red-400{--tw-text-opacity:1;color:rgb(248 113 113/var(--tw-text-opacity,1))}.text-sky-200{--tw-text-opacity:1;color:rgb(186 230 253/var(--tw-text-opacity,1))}.text-sky-400{--tw-text-opacity:1;color:rgb(56 189 248/var(--tw-text-opacity,1))}.text-slate-100{--tw-text-opacity:1;color:rgb(241 245 249/var(--tw-text-opacity,1))}.text-slate-200{--tw-text-opacity:1;color:rgb(226 232 240/var(--tw-text-opacity,1))}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225/var(--tw-text-opacity,1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184/var(--tw-text-opacity,1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139/var(--tw-text-opacity,1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105/var(--tw-text-opacity,1))}.text-slate-900{--tw-text-opacity:1;color:rgb(15 23 42/var(--tw-text-opacity,1))}.text-slate-950{--tw-text-opacity:1;color:rgb(2 6 23/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.underline{text-decoration-line:underline}.decoration-amber-500{text-decoration-color:#f59e0b}.decoration-amber-500\/40{text-decoration-color:rgba(245,158,11,.4)}.decoration-slate-600{text-decoration-color:#475569}.underline-offset-2{text-underline-offset:2px}.underline-offset-4{text-underline-offset:4px}.accent-amber-400{accent-color:#fbbf24}.accent-emerald-500{accent-color:#10b981}.accent-pink-500{accent-color:#ec4899}.accent-purple-400{accent-color:#c084fc}.accent-red-500{accent-color:#ef4444}.accent-sky-400{accent-color:#38bdf8}.opacity-0{opacity:0}.opacity-100{opacity:1}.opacity-40{opacity:.4}.opacity-60{opacity:.6}.opacity-75{opacity:.75}.opacity-80{opacity:.8}.opacity-90{opacity:.9}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgba(0,0,0,.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color)}.shadow-2xl,.shadow-inner{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-inner{--tw-shadow:inset 0 2px 4px 0 rgba(0,0,0,.05);--tw-shadow-colored:inset 0 2px 4px 0 var(--tw-shadow-color)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color),0 4px 6px -4px var(--tw-shadow-color)}.shadow-lg,.shadow-md{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgba(0,0,0,.1),0 2px 4px -2px rgba(0,0,0,.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color),0 2px 4px -2px var(--tw-shadow-color)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgba(0,0,0,.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-amber-400{--tw-shadow-color:#fbbf24;--tw-shadow:var(--tw-shadow-colored)}.shadow-amber-400\/50{--tw-shadow-color:rgba(251,191,36,.5);--tw-shadow:var(--tw-shadow-colored)}.shadow-amber-500{--tw-shadow-color:#f59e0b;--tw-shadow:var(--tw-shadow-colored)}.shadow-amber-500\/20{--tw-shadow-color:rgba(245,158,11,.2);--tw-shadow:var(--tw-shadow-colored)}.shadow-amber-500\/30{--tw-shadow-color:rgba(245,158,11,.3);--tw-shadow:var(--tw-shadow-colored)}.shadow-emerald-500{--tw-shadow-color:#10b981;--tw-shadow:var(--tw-shadow-colored)}.shadow-emerald-500\/20{--tw-shadow-color:rgba(16,185,129,.2);--tw-shadow:var(--tw-shadow-colored)}.ring-2{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.ring-amber-400{--tw-ring-opacity:1;--tw-ring-color:rgb(251 191 36/var(--tw-ring-opacity,1))}.blur{--tw-blur:blur(8px)}.blur,.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px)}.backdrop-blur-md,.backdrop-blur-sm{-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-colors{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-opacity{transition-property:opacity;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.duration-300{transition-duration:.3s}.ease-in-out{transition-timing-function:cubic-bezier(.4,0,.2,1)}.selection\:bg-amber-500 ::-moz-selection{--tw-bg-opacity:1;background-color:rgb(245 158 11/var(--tw-bg-opacity,1))}.selection\:bg-amber-500 ::selection{--tw-bg-opacity:1;background-color:rgb(245 158 11/var(--tw-bg-opacity,1))}.selection\:text-slate-950 ::-moz-selection{--tw-text-opacity:1;color:rgb(2 6 23/var(--tw-text-opacity,1))}.selection\:text-slate-950 ::selection{--tw-text-opacity:1;color:rgb(2 6 23/var(--tw-text-opacity,1))}.selection\:bg-amber-500::-moz-selection{--tw-bg-opacity:1;background-color:rgb(245 158 11/var(--tw-bg-opacity,1))}.selection\:bg-amber-500::selection{--tw-bg-opacity:1;background-color:rgb(245 158 11/var(--tw-bg-opacity,1))}.selection\:text-slate-950::-moz-selection{--tw-text-opacity:1;color:rgb(2 6 23/var(--tw-text-opacity,1))}.selection\:text-slate-950::selection{--tw-text-opacity:1;color:rgb(2 6 23/var(--tw-text-opacity,1))}.hover\:border-amber-400\/50:hover{border-color:rgba(251,191,36,.5)}.hover\:border-amber-400\/60:hover{border-color:rgba(251,191,36,.6)}.hover\:border-amber-400\/70:hover{border-color:rgba(251,191,36,.7)}.hover\:border-indigo-400\/50:hover{border-color:rgba(129,140,248,.5)}.hover\:border-pink-500\/60:hover{border-color:rgba(236,72,153,.6)}.hover\:border-purple-400\/60:hover{border-color:rgba(192,132,252,.6)}.hover\:border-sky-400\/60:hover{border-color:rgba(56,189,248,.6)}.hover\:bg-amber-400:hover{--tw-bg-opacity:1;background-color:rgb(251 191 36/var(--tw-bg-opacity,1))}.hover\:bg-amber-500:hover{--tw-bg-opacity:1;background-color:rgb(245 158 11/var(--tw-bg-opacity,1))}.hover\:bg-amber-500\/20:hover{background-color:rgba(245,158,11,.2)}.hover\:bg-amber-500\/35:hover{background-color:rgba(245,158,11,.35)}.hover\:bg-amber-600:hover{--tw-bg-opacity:1;background-color:rgb(217 119 6/var(--tw-bg-opacity,1))}.hover\:bg-black:hover{--tw-bg-opacity:1;background-color:rgb(0 0 0/var(--tw-bg-opacity,1))}.hover\:bg-emerald-400:hover{--tw-bg-opacity:1;background-color:rgb(52 211 153/var(--tw-bg-opacity,1))}.hover\:bg-emerald-500:hover{--tw-bg-opacity:1;background-color:rgb(16 185 129/var(--tw-bg-opacity,1))}.hover\:bg-emerald-900\/75:hover{background-color:rgba(6,78,59,.75)}.hover\:bg-indigo-400:hover{--tw-bg-opacity:1;background-color:rgb(129 140 248/var(--tw-bg-opacity,1))}.hover\:bg-indigo-500\/20:hover{background-color:rgba(99,102,241,.2)}.hover\:bg-indigo-600:hover{--tw-bg-opacity:1;background-color:rgb(79 70 229/var(--tw-bg-opacity,1))}.hover\:bg-pink-500\/30:hover{background-color:rgba(236,72,153,.3)}.hover\:bg-red-500:hover{--tw-bg-opacity:1;background-color:rgb(239 68 68/var(--tw-bg-opacity,1))}.hover\:bg-red-500\/25:hover{background-color:rgba(239,68,68,.25)}.hover\:bg-red-600:hover{--tw-bg-opacity:1;background-color:rgb(220 38 38/var(--tw-bg-opacity,1))}.hover\:bg-red-900:hover{--tw-bg-opacity:1;background-color:rgb(127 29 29/var(--tw-bg-opacity,1))}.hover\:bg-sky-400:hover{--tw-bg-opacity:1;background-color:rgb(56 189 248/var(--tw-bg-opacity,1))}.hover\:bg-slate-600:hover{--tw-bg-opacity:1;background-color:rgb(71 85 105/var(--tw-bg-opacity,1))}.hover\:bg-slate-700:hover{--tw-bg-opacity:1;background-color:rgb(51 65 85/var(--tw-bg-opacity,1))}.hover\:bg-slate-700\/50:hover{background-color:rgba(51,65,85,.5)}.hover\:bg-slate-700\/60:hover{background-color:rgba(51,65,85,.6)}.hover\:bg-slate-800:hover{--tw-bg-opacity:1;background-color:rgb(30 41 59/var(--tw-bg-opacity,1))}.hover\:bg-slate-900:hover{--tw-bg-opacity:1;background-color:rgb(15 23 42/var(--tw-bg-opacity,1))}.hover\:text-amber-200:hover{--tw-text-opacity:1;color:rgb(253 230 138/var(--tw-text-opacity,1))}.hover\:text-amber-300:hover{--tw-text-opacity:1;color:rgb(252 211 77/var(--tw-text-opacity,1))}.hover\:text-amber-400:hover{--tw-text-opacity:1;color:rgb(251 191 36/var(--tw-text-opacity,1))}.hover\:text-emerald-100:hover{--tw-text-opacity:1;color:rgb(209 250 229/var(--tw-text-opacity,1))}.hover\:text-indigo-200:hover{--tw-text-opacity:1;color:rgb(199 210 254/var(--tw-text-opacity,1))}.hover\:text-red-300:hover{--tw-text-opacity:1;color:rgb(252 165 165/var(--tw-text-opacity,1))}.hover\:text-sky-300:hover{--tw-text-opacity:1;color:rgb(125 211 252/var(--tw-text-opacity,1))}.hover\:text-slate-200:hover{--tw-text-opacity:1;color:rgb(226 232 240/var(--tw-text-opacity,1))}.hover\:text-slate-950:hover{--tw-text-opacity:1;color:rgb(2 6 23/var(--tw-text-opacity,1))}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.hover\:opacity-100:hover{opacity:1}.focus\:border-amber-400:focus{--tw-border-opacity:1;border-color:rgb(251 191 36/var(--tw-border-opacity,1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.active\:scale-95:active{--tw-scale-x:.95;--tw-scale-y:.95;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.active\:cursor-grabbing:active{cursor:grabbing}.active\:border-amber-400:active{--tw-border-opacity:1;border-color:rgb(251 191 36/var(--tw-border-opacity,1))}.active\:bg-amber-500:active{--tw-bg-opacity:1;background-color:rgb(245 158 11/var(--tw-bg-opacity,1))}.active\:text-slate-950:active{--tw-text-opacity:1;color:rgb(2 6 23/var(--tw-text-opacity,1))}.disabled\:pointer-events-none:disabled{pointer-events:none}.disabled\:opacity-30:disabled{opacity:.3}.disabled\:opacity-50:disabled{opacity:.5}.group:hover .group-hover\:text-amber-300{--tw-text-opacity:1;color:rgb(252 211 77/var(--tw-text-opacity,1))}.group:hover .group-hover\:text-amber-400{--tw-text-opacity:1;color:rgb(251 191 36/var(--tw-text-opacity,1))}.group:hover .group-hover\:text-pink-300{--tw-text-opacity:1;color:rgb(249 168 212/var(--tw-text-opacity,1))}.group:hover .group-hover\:text-purple-300{--tw-text-opacity:1;color:rgb(216 180 254/var(--tw-text-opacity,1))}.group:hover .group-hover\:text-sky-300{--tw-text-opacity:1;color:rgb(125 211 252/var(--tw-text-opacity,1))}.group:hover .group-hover\:decoration-amber-400{text-decoration-color:#fbbf24}.group:hover .group-hover\:opacity-100{opacity:1}@media (min-width:640px){.sm\:inline{display:inline}.sm\:hidden{display:none}.sm\:h-3\.5{height:.875rem}.sm\:h-8{height:2rem}.sm\:w-3\.5{width:.875rem}.sm\:w-36{width:9rem}.sm\:w-8{width:2rem}.sm\:w-auto{width:auto}.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.sm\:flex-row{flex-direction:row}.sm\:gap-1\.5{gap:.375rem}.sm\:gap-2{gap:.5rem}.sm\:gap-3{gap:.75rem}.sm\:gap-4{gap:1rem}.sm\:p-3{padding:.75rem}.sm\:p-4{padding:1rem}.sm\:p-5{padding:1.25rem}.sm\:p-6{padding:1.5rem}.sm\:px-2\.5{padding-left:.625rem;padding-right:.625rem}.sm\:px-3{padding-left:.75rem;padding-right:.75rem}.sm\:px-3\.5{padding-left:.875rem;padding-right:.875rem}.sm\:pb-6{padding-bottom:1.5rem}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-4xl{font-size:2.25rem;line-height:2.5rem}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-sm{font-size:.875rem;line-height:1.25rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}.sm\:text-xs{font-size:.75rem;line-height:1rem}}@media (min-width:768px){.md\:inline-flex{display:inline-flex}.md\:w-auto{width:auto}.md\:flex-1{flex:1 1 0%}.md\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.md\:flex-row{flex-direction:row}.md\:items-center{align-items:center}.md\:p-4{padding:1rem}.md\:p-5{padding:1.25rem}.md\:p-6{padding:1.5rem}.md\:p-8{padding:2rem}.md\:text-2xl{font-size:1.5rem;line-height:2rem}.md\:text-3xl{font-size:1.875rem;line-height:2.25rem}.md\:text-4xl{font-size:2.25rem;line-height:2.5rem}.md\:text-base{font-size:1rem;line-height:1.5rem}.md\:text-lg{font-size:1.125rem;line-height:1.75rem}}</style>
   <style>
     html.she-old {
@@ -170,13 +170,23 @@
       position: relative;
     }
 
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.97); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .animate-fade-in {
+      animation: fadeIn 0.16s ease-out both;
+    }
+
     @media (prefers-reduced-motion: reduce) {
       .amaze-flashing {
         animation: none !important;
         display: none !important;
       }
       .amaze-banner-anim,
-      .guide-highlight {
+      .guide-highlight,
+      .animate-fade-in {
         animation: none !important;
       }
     }
@@ -221,14 +231,14 @@
   </div>
 
   <!-- Incoming Live Nudge Alert Pop-up -->
-  <div id="nudgeAlertPopup" class="fixed inset-0 z-[65] flex items-center justify-center bg-black/65 backdrop-blur-sm hidden p-3 sm:p-4" onclick="if(event.target === this) dismissNudgeAlertPopup()">
+  <div id="nudgeAlertPopup" role="dialog" aria-modal="true" aria-labelledby="nudgeAlertTitle" class="fixed inset-0 z-[65] flex items-center justify-center bg-black/65 backdrop-blur-sm hidden p-3 sm:p-4" onclick="if(event.target === this) dismissNudgeAlertPopup()">
     <div class="bg-slate-900 border-2 border-amber-400 rounded-2xl max-w-sm w-full p-4 sm:p-5 space-y-3 shadow-2xl text-left max-h-[90vh] overflow-y-auto zoom-compact-pad">
       <div class="flex items-start justify-between gap-2">
         <div class="min-w-0">
           <h3 id="nudgeAlertTitle" class="text-sm sm:text-base font-extrabold text-amber-300 break-words">🔔 Score Needed!</h3>
           <p id="nudgeAlertMessage" class="text-xs text-slate-200 mt-1 leading-relaxed break-words"></p>
         </div>
-        <button type="button" onclick="dismissNudgeAlertPopup()" class="text-slate-400 hover:text-white font-black text-2xl leading-none px-1.5 py-0.5 transition active:scale-95 shrink-0" title="Dismiss">&times;</button>
+        <button type="button" onclick="dismissNudgeAlertPopup()" aria-label="Dismiss nudge alert" class="text-slate-400 hover:text-white font-black text-2xl leading-none px-1.5 py-0.5 transition active:scale-95 shrink-0" title="Dismiss">&times;</button>
       </div>
       <div class="flex flex-wrap items-center gap-2 pt-1">
         <button type="button" id="nudgeAlertBustBtn" onclick="logMyQuickBust()" class="flex-1 min-w-[120px] py-2 px-3 bg-red-950/90 hover:bg-red-900 border border-red-600 text-red-100 font-bold text-xs rounded-xl transition active:scale-95 shadow-sm whitespace-nowrap">
@@ -242,7 +252,7 @@
   </div>
 
   <!-- Player Identity Selection Modal -->
-  <div id="playerIdentityModal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm hidden p-3 sm:p-4">
+  <div id="playerIdentityModal" role="dialog" aria-modal="true" aria-label="Select Player Identity" class="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm hidden p-3 sm:p-4">
     <div class="bg-slate-800 border border-slate-700 rounded-2xl max-w-md w-full p-4 sm:p-6 space-y-4 shadow-2xl animate-fade-in text-left max-h-[92vh] overflow-y-auto zoom-compact-pad">
       <div class="flex items-center justify-between pb-1 border-b border-slate-700/60">
         <div>
@@ -251,7 +261,7 @@
           </h3>
           <p class="text-xs text-slate-400 mt-0.5">Your scores will default to your selected player.</p>
         </div>
-        <button id="identityModalCloseBtn" onclick="closeIdentityModal()" class="text-slate-400 hover:text-white text-lg p-1 transition hidden" title="Close">&times;</button>
+        <button id="identityModalCloseBtn" type="button" onclick="closeIdentityModal()" aria-label="Close player identity modal" class="text-slate-400 hover:text-white text-lg p-1 transition hidden" title="Close">&times;</button>
       </div>
 
       <!-- Option A: Add New Player -->
@@ -306,7 +316,7 @@
   </div>
 
   <!-- Round History & Recovery Modal -->
-  <div id="roundHistoryModal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm hidden p-3 sm:p-4">
+  <div id="roundHistoryModal" role="dialog" aria-modal="true" aria-label="Round History and Edit" class="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm hidden p-3 sm:p-4">
     <div class="bg-slate-800 border border-slate-700 rounded-2xl max-w-lg w-full p-4 sm:p-5 md:p-6 space-y-4 shadow-2xl animate-fade-in text-left max-h-[92vh] overflow-y-auto zoom-compact-pad">
       <div class="flex items-center justify-between pb-2 border-b border-slate-700/60">
         <div>
@@ -315,7 +325,7 @@
           </h3>
           <p class="text-xs text-slate-400 mt-0.5">Player: <span id="historyPlayerName" class="font-bold text-amber-400"></span></p>
         </div>
-        <button onclick="closeRoundHistoryModal()" class="text-slate-400 hover:text-white text-xl p-1 transition" title="Close">&times;</button>
+        <button type="button" onclick="closeRoundHistoryModal()" aria-label="Close round history modal" class="text-slate-400 hover:text-white text-xl p-1 transition" title="Close">&times;</button>
       </div>
 
       <div class="text-xs text-slate-300 flex flex-wrap items-center justify-between gap-2 bg-slate-900/60 p-2.5 rounded-lg border border-slate-700/60">
@@ -348,7 +358,7 @@
   </div>
 
   <!-- Celebratory Banner Overlay -->
-  <div id="amazeBannerOverlay" class="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm hidden p-3 sm:p-4">
+  <div id="amazeBannerOverlay" role="dialog" aria-modal="true" aria-labelledby="amazeWinnerHeading" class="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm hidden p-3 sm:p-4">
     <div class="bg-slate-800 border-2 border-amber-400 p-5 sm:p-6 md:p-8 rounded-2xl max-w-md w-full text-center space-y-4 shadow-2xl shadow-amber-500/30 amaze-banner-anim max-h-[92vh] overflow-y-auto zoom-compact-pad">
       <div class="text-3xl sm:text-4xl">👑 ⚡ 🏆</div>
       <h2 id="amazeWinnerHeading" class="text-xl sm:text-2xl md:text-3xl font-black text-amber-400 tracking-wide uppercase break-words"></h2>
@@ -356,10 +366,10 @@
       <p class="text-xs text-slate-300">Victory achieved! All hail the new champion.</p>
       <div id="amazeMatchStats" class="bg-slate-900/85 border border-slate-700 rounded-xl p-3 text-left space-y-1.5 text-xs hidden"></div>
       <div class="flex flex-col sm:flex-row gap-2 pt-1">
-        <button onclick="startNextGameFromBanner()" class="flex-1 py-2.5 px-3 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black rounded-xl text-xs transition tracking-wider uppercase shadow-lg shadow-emerald-500/20 active:scale-98">
+        <button onclick="startNextGameFromBanner()" class="flex-1 py-2.5 px-3 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black rounded-xl text-xs transition tracking-wider uppercase shadow-lg shadow-emerald-500/20 active:scale-95">
           🏆 Start Next Game
         </button>
-        <button onclick="dismissAmazeBanner()" class="flex-1 py-2.5 px-3 bg-amber-500 hover:bg-amber-400 text-slate-950 font-black rounded-xl text-xs transition tracking-wider uppercase shadow-lg shadow-amber-500/20 active:scale-98">
+        <button onclick="dismissAmazeBanner()" class="flex-1 py-2.5 px-3 bg-amber-500 hover:bg-amber-400 text-slate-950 font-black rounded-xl text-xs transition tracking-wider uppercase shadow-lg shadow-amber-500/20 active:scale-95">
           Keep Playing
         </button>
       </div>
@@ -367,7 +377,7 @@
   </div>
 
   <!-- In-App Interactive Modal -->
-  <div id="customModal" class="fixed inset-0 z-[60] flex items-center justify-center bg-black/60 backdrop-blur-sm hidden p-3 sm:p-4">
+  <div id="customModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" class="fixed inset-0 z-[60] flex items-center justify-center bg-black/60 backdrop-blur-sm hidden p-3 sm:p-4">
     <div class="bg-slate-800 border border-slate-700 rounded-2xl max-w-md w-full p-4 sm:p-5 space-y-4 shadow-2xl animate-fade-in max-h-[92vh] overflow-y-auto zoom-compact-pad">
       <h3 id="modalTitle" class="text-base font-bold text-white"></h3>
       <p id="modalMessage" class="text-xs text-slate-300 leading-relaxed"></p>
@@ -382,11 +392,11 @@
   </div>
 
   <!-- Visual Walkthrough Guide Modal -->
-  <div id="appOverviewModal" class="fixed inset-0 z-[55] flex items-center justify-center bg-black/85 backdrop-blur-md hidden p-2.5 sm:p-4 md:p-6">
+  <div id="appOverviewModal" role="dialog" aria-modal="true" aria-labelledby="guideTitle" class="fixed inset-0 z-[55] flex items-center justify-center bg-black/85 backdrop-blur-md hidden p-2.5 sm:p-4 md:p-6">
     <div class="bg-slate-800 border border-slate-700 rounded-2xl max-w-2xl w-full p-4 sm:p-5 md:p-6 shadow-2xl animate-fade-in text-left min-h-[340px] max-h-[92vh] flex flex-col justify-between zoom-compact-pad">
       <div class="flex items-center justify-between pb-2.5 border-b border-slate-700 shrink-0">
         <div class="flex flex-wrap items-center gap-1.5" id="guideStepDots"></div>
-        <button onclick="closeAppOverviewModal()" class="text-slate-400 hover:text-white text-xl p-1 transition" title="Close Guide">&times;</button>
+        <button type="button" onclick="closeAppOverviewModal()" aria-label="Close guide" class="text-slate-400 hover:text-white text-xl p-1 transition" title="Close Guide">&times;</button>
       </div>
 
       <div class="space-y-3 overflow-y-auto pr-1 flex-1 py-2 text-xs text-slate-300 leading-relaxed">
@@ -417,7 +427,7 @@
   </div>
 
   <!-- Share Room QR Code Modal -->
-  <div id="shareRoomModal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm hidden p-3 sm:p-4" onclick="if(event.target === this) closeShareModal()">
+  <div id="shareRoomModal" role="dialog" aria-modal="true" aria-label="Share Room QR Code" class="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm hidden p-3 sm:p-4" onclick="if(event.target === this) closeShareModal()">
     <div class="bg-slate-800 border border-slate-700 rounded-2xl max-w-sm w-full p-4 sm:p-6 space-y-3.5 shadow-2xl animate-fade-in text-center max-h-[92vh] overflow-y-auto zoom-compact-pad">
       <div class="flex items-center justify-between pb-2 border-b border-slate-700/60">
         <div class="text-left">
@@ -426,7 +436,7 @@
           </h3>
           <p class="text-xs text-slate-400 mt-0.5">Room Code: <span id="shareModalRoomCode" class="font-mono font-bold text-amber-400"></span></p>
         </div>
-        <button onclick="closeShareModal()" class="text-slate-400 hover:text-white text-xl p-1 transition leading-none" title="Close">&times;</button>
+        <button type="button" onclick="closeShareModal()" aria-label="Close share modal" class="text-slate-400 hover:text-white text-xl p-1 transition leading-none" title="Close">&times;</button>
       </div>
 
       <p class="text-xs text-slate-300">Scan with your phone camera to join this scoreboard live:</p>
@@ -456,7 +466,7 @@
   </div>
 
   <!-- Join Room & Recent Rooms Modal -->
-  <div id="joinRoomModal" class="fixed inset-0 z-[58] flex items-center justify-center bg-black/80 backdrop-blur-sm hidden p-3 sm:p-4" onclick="if(event.target === this) closeJoinRoomModal()">
+  <div id="joinRoomModal" role="dialog" aria-modal="true" aria-label="Switch Room" class="fixed inset-0 z-[58] flex items-center justify-center bg-black/80 backdrop-blur-sm hidden p-3 sm:p-4" onclick="if(event.target === this) closeJoinRoomModal()">
     <div class="bg-slate-800 border border-slate-700 rounded-2xl max-w-md w-full p-4 sm:p-6 space-y-4 shadow-2xl animate-fade-in text-left max-h-[92vh] overflow-y-auto zoom-compact-pad">
       <div class="flex items-center justify-between pb-2 border-b border-slate-700/60">
         <div>
@@ -465,7 +475,7 @@
           </h3>
           <p class="text-xs text-slate-400 mt-0.5">Enter a room code, paste an invite link, or pick a recent game.</p>
         </div>
-        <button type="button" onclick="closeJoinRoomModal()" class="text-slate-400 hover:text-white text-xl p-1 transition leading-none" title="Close">&times;</button>
+        <button type="button" onclick="closeJoinRoomModal()" aria-label="Close switch room modal" class="text-slate-400 hover:text-white text-xl p-1 transition leading-none" title="Close">&times;</button>
       </div>
 
       <div class="space-y-2">
@@ -771,7 +781,7 @@
 
           <!-- Lucky 13 Extra Duplicate Button -->
           <div id="lucky13Container" class="pt-1 hidden">
-            <button id="btnLucky13" onclick="toggleLucky13()" class="w-full py-1.5 bg-slate-700 hover:bg-slate-600 text-xs font-bold text-slate-300 rounded-lg border border-slate-600 transition active:scale-98">
+            <button id="btnLucky13" onclick="toggleLucky13()" class="w-full py-1.5 bg-slate-700 hover:bg-slate-600 text-xs font-bold text-slate-300 rounded-lg border border-slate-600 transition active:scale-95">
               [+] Add 2nd "Lucky 13" Card (+13)
             </button>
           </div>
@@ -835,7 +845,7 @@
         <div class="space-y-1 max-w-full">
           <label class="text-xs font-semibold text-slate-300">Enter Round Score Directly:</label>
           <div class="flex flex-wrap items-center gap-2">
-            <input type="number" id="manualScoreInput" enterkeyhint="done" placeholder="0" oninput="updateManualScore()" onkeydown="if(event.key==='Enter'||event.keyCode===13){event.preventDefault();dismissActiveKeyboard();commitRoundScore();}" class="bg-slate-800 border border-slate-600 rounded-lg px-3 py-2 text-lg sm:text-xl font-mono font-bold text-amber-400 w-28 sm:w-36 max-w-full focus:outline-none focus:border-amber-400">
+            <input type="number" id="manualScoreInput" min="-5000" max="5000" enterkeyhint="done" placeholder="0" oninput="updateManualScore()" onkeydown="if(event.key==='Enter'||event.keyCode===13){event.preventDefault();dismissActiveKeyboard();commitRoundScore();}" class="bg-slate-800 border border-slate-600 rounded-lg px-3 py-2 text-lg sm:text-xl font-mono font-bold text-amber-400 w-28 sm:w-36 max-w-full focus:outline-none focus:border-amber-400">
             <button onclick="setManualPreset(15)" class="px-3 py-2 bg-slate-800 border border-slate-600 hover:bg-slate-700 text-slate-300 rounded-lg text-xs font-bold transition active:scale-95">+15</button>
           </div>
         </div>
@@ -968,15 +978,25 @@
     }
 
     async function fetchAuthorizedDb(options = {}) {
+      const { timeoutMs = 4000, ...fetchOptions } = options;
+      const runFetch = async (authToken) => {
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
+        try {
+          const url = authToken ? `${DB_URL}?auth=${encodeURIComponent(authToken)}` : DB_URL;
+          return await fetch(url, { ...fetchOptions, signal: controller.signal });
+        } finally {
+          clearTimeout(timeoutId);
+        }
+      };
+
       let token = await ensureFirebaseAuthToken(false);
-      let url = token ? `${DB_URL}?auth=${encodeURIComponent(token)}` : DB_URL;
-      let res = await fetch(url, options);
+      let res = await runFetch(token);
       if (res.status === 401) {
         persistAuthSession(cachedAuthSession ? { ...cachedAuthSession, idToken: null, expiresAt: 0 } : null);
         token = await ensureFirebaseAuthToken(true);
         if (token) {
-          url = `${DB_URL}?auth=${encodeURIComponent(token)}`;
-          res = await fetch(url, options);
+          res = await runFetch(token);
         }
       }
       return res;
@@ -1062,8 +1082,22 @@
       timestamp: 0
     };
 
+    const ALLOWED_STATE_KEYS = new Set(['players', 'mode', 'targetScore', 'whistlerRules', 'brutalMode', 'dealerOffset', 'timestamp', 'nudge']);
+    const ALLOWED_PLAYER_KEYS = new Set(['id', 'name', 'rounds', 'wins']);
+    const ALLOWED_NUDGE_KEYS = new Set(['at', 'from', 'round', 'targetIds']);
+
+    function stripUnknownKeys(obj, allowedKeys) {
+      if (!obj || typeof obj !== 'object') return;
+      for (const key of Object.keys(obj)) {
+        if (!allowedKeys.has(key)) {
+          delete obj[key];
+        }
+      }
+    }
+
     function sanitizeGameState(state) {
       if (!state || typeof state !== 'object' || Array.isArray(state)) return;
+      stripUnknownKeys(state, ALLOWED_STATE_KEYS);
       if (!Array.isArray(state.players)) {
         state.players = [];
       } else {
@@ -1087,6 +1121,7 @@
         : 0;
 
       state.players.forEach((p, idx) => {
+        stripUnknownKeys(p, ALLOWED_PLAYER_KEYS);
         if (typeof p.id !== 'string' || !/^[a-zA-Z0-9_-]{3,40}$/.test(p.id)) {
           p.id = generatePlayerId();
         }
@@ -1104,6 +1139,7 @@
       });
 
       if (state.nudge && typeof state.nudge === 'object' && !Array.isArray(state.nudge)) {
+        stripUnknownKeys(state.nudge, ALLOWED_NUDGE_KEYS);
         const rawAt = typeof state.nudge.at === 'number' && Number.isFinite(state.nudge.at) ? Math.trunc(state.nudge.at) : 0;
         const maxAgeMs = 10 * 60 * 1000;
         if (rawAt > 0 && (Date.now() - rawAt) <= maxAgeMs) {
@@ -1139,8 +1175,27 @@
     let selectedPositiveMods = [];
     let selectedNegativeMods = [];
     let hasSecond13 = false;
+    let currentCalculatedTotal = 0;
+    let activePushCount = 0;
     let isPushing = false;
+    let mutationQueue = Promise.resolve();
     let isFetching = false;
+
+    function beginPush() {
+      activePushCount++;
+      isPushing = true;
+    }
+
+    function endPush() {
+      activePushCount = Math.max(0, activePushCount - 1);
+      isPushing = activePushCount > 0;
+    }
+
+    function enqueueRoomMutation(taskFn) {
+      const run = mutationQueue.then(taskFn, taskFn);
+      mutationQueue = run.catch(() => {});
+      return run;
+    }
     let lastKnownRemoteEtag = null;
     let pendingOfflineOps = [];
     let isFlushingOfflineQueue = false;
@@ -1192,6 +1247,11 @@
     let modalResolve = null;
 
     function showModal({ title, message, showInput = false, defaultValue = '', placeholder = '', confirmText = 'Confirm', cancelText = 'Cancel', maxLength = 20 }) {
+      if (modalResolve) {
+        const prevResolve = modalResolve;
+        modalResolve = null;
+        prevResolve(null);
+      }
       return new Promise((resolve) => {
         modalResolve = resolve;
         document.getElementById('modalTitle').innerText = title;
@@ -1711,14 +1771,12 @@
     }
 
     async function toggleWhistlerRules(enabled) {
-      gameState.whistlerRules = enabled;
+      const nextEnabled = Boolean(enabled);
+      gameState.whistlerRules = nextEnabled;
       updateWhistlerUI();
-      if (scoringInputMode === 'calc') {
-        calculateScore();
-      }
       await runAtomicRoomMutation(() => {
-        gameState.whistlerRules = Boolean(enabled);
-      }, { offlineOp: { type: 'set_whistler', enabled: Boolean(enabled) } });
+        gameState.whistlerRules = nextEnabled;
+      }, { offlineOp: { type: 'set_whistler', enabled: nextEnabled } });
       updateWhistlerUI();
       if (scoringInputMode === 'calc') calculateScore();
     }
@@ -1782,15 +1840,20 @@
         const input = document.getElementById('manualScoreInput');
         return !input || input.value.trim() === '';
       }
+      if (gameState.mode === 'vengeance') {
+        const isDiv2 = Boolean(document.getElementById('modDiv2')?.checked);
+        return (
+          currentSelectedNumbers.length === 0 &&
+          !hasSecond13 &&
+          selectedNegativeMods.length === 0 &&
+          !isDiv2
+        );
+      }
       const isX2 = Boolean(document.getElementById('modX2')?.checked);
-      const isDiv2 = Boolean(document.getElementById('modDiv2')?.checked);
       return (
         currentSelectedNumbers.length === 0 &&
-        !hasSecond13 &&
         selectedPositiveMods.length === 0 &&
-        selectedNegativeMods.length === 0 &&
-        !isX2 &&
-        !isDiv2
+        !isX2
       );
     }
 
@@ -1871,8 +1934,7 @@
         btn.innerText = isScoringOther ? `⚠️ Add to ${rawName}` : `Add to ${rawName}`;
         btn.classList.add('opacity-80');
       } else {
-        const score = parseInt(document.getElementById('calculatedTotal')?.innerText || '0', 10);
-        const safeScore = isNaN(score) ? 0 : score;
+        const safeScore = Number.isFinite(currentCalculatedTotal) ? currentCalculatedTotal : 0;
         btn.innerText = isScoringOther ? `⚠️ Add ${safeScore} pts → ${rawName}` : `Add ${safeScore} pts → ${rawName}`;
         btn.classList.remove('opacity-80');
       }
@@ -1903,6 +1965,7 @@
       const rawVal = (document.getElementById('manualScoreInput')?.value || '').trim();
       const val = parseInt(rawVal, 10);
       const total = (rawVal === '' || isNaN(val)) ? 0 : val;
+      currentCalculatedTotal = total;
       document.getElementById('calculatedTotal').innerText = total;
       document.getElementById('formulaPreview').innerText = rawVal === '' ? 'Type a round score above' : `Manual Entry = ${total}`;
       updateCommitButtonState();
@@ -2105,7 +2168,23 @@
           case 'remove_player': {
             const rIdx = op.playerId ? players.findIndex(p => p.id === op.playerId) : -1;
             if (rIdx === -1) return { abort: true, alreadyApplied: true };
+            const nBefore = players.length;
+            const minRoundsBefore = Math.min(...players.map(p => (p.rounds || []).length));
+            const curDealerIdx = nBefore > 0 ? ((gameState.dealerOffset || 0) + minRoundsBefore) % nBefore : 0;
+            const curDealerId = (players[curDealerIdx] && curDealerIdx !== rIdx) ? players[curDealerIdx].id : null;
             players.splice(rIdx, 1);
+            if (players.length === 0) {
+              gameState.dealerOffset = 0;
+            } else if (curDealerId) {
+              const newDealerIdx = players.findIndex(p => p.id === curDealerId);
+              if (newDealerIdx !== -1) {
+                const nAfter = players.length;
+                const minAfter = Math.min(...players.map(p => (p.rounds || []).length));
+                gameState.dealerOffset = ((newDealerIdx - (minAfter % nAfter)) + nAfter) % nAfter;
+              }
+            } else {
+              gameState.dealerOffset = (gameState.dealerOffset || 0) % players.length;
+            }
             return {};
           }
           case 'edit_round': {
@@ -2350,15 +2429,12 @@
       try {
         await ensureFirebaseAuthToken(false);
       } catch (e) {}
-      const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 5000);
       try {
         const res = await fetchAuthorizedDb({
           cache: 'no-store',
           headers: { 'X-Firebase-ETag': 'true' },
-          signal: controller.signal
+          timeoutMs: 5000
         });
-        clearTimeout(timeoutId);
         if (res.ok) {
           const etag = (res.headers && typeof res.headers.get === 'function') ? res.headers.get('ETag') : null;
           if (etag) lastKnownRemoteEtag = etag;
@@ -2369,9 +2445,7 @@
           }
           return true;
         }
-      } catch (e) {
-        clearTimeout(timeoutId);
-      }
+      } catch (e) {}
       return false;
     }
 
@@ -2382,15 +2456,11 @@
       if (isPushing || isFetching || isDraggingPlayerRow) return;
       isFetching = true;
 
-      const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 4000);
-
       try {
         const res = await fetchAuthorizedDb({ 
           cache: 'no-store',
-          signal: controller.signal
+          timeoutMs: 4000
         });
-        clearTimeout(timeoutId);
 
         if (res.ok) {
           const isInitialLoad = !hasCompletedInitialRemoteSync;
@@ -2403,7 +2473,6 @@
           setConnectionStatus('sync_error');
         }
       } catch (e) {
-        clearTimeout(timeoutId);
         hasCompletedInitialRemoteSync = true;
         setConnectionStatus((typeof navigator !== 'undefined' && navigator.onLine === false) ? 'offline' : 'network_error');
       } finally {
@@ -2412,14 +2481,12 @@
     }
 
     async function syncState(options = {}) {
-      const { useEtag = false, keepPushing = false } = options;
+      const { useEtag = false } = options;
       gameState.timestamp = Math.max(Date.now(), (gameState.timestamp || 0) + 1);
       sanitizeGameState(gameState);
       saveLocal();
 
-      isPushing = true;
-      const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 4000);
+      beginPush();
 
       const headers = {
         'Content-Type': 'application/json',
@@ -2430,11 +2497,11 @@
       }
 
       try {
-        let res = await fetchAuthorizedDb({
+        const res = await fetchAuthorizedDb({
           method: 'PUT',
           headers,
           body: JSON.stringify(gameState),
-          signal: controller.signal
+          timeoutMs: 4000
         });
         const resEtag = (res.headers && typeof res.headers.get === 'function') ? res.headers.get('ETag') : null;
         if (res.ok) {
@@ -2455,7 +2522,7 @@
             method: 'PUT',
             headers,
             body: JSON.stringify(fallbackPayload),
-            signal: controller.signal
+            timeoutMs: 4000
           });
           const fallbackEtag = (fallbackRes.headers && typeof fallbackRes.headers.get === 'function') ? fallbackRes.headers.get('ETag') : null;
           if (fallbackRes.ok) {
@@ -2478,27 +2545,52 @@
         setConnectionStatus((typeof navigator !== 'undefined' && navigator.onLine === false) ? 'offline' : 'network_error');
         return { ok: false, conflict: false, nudgeRejected: false, retryable: true };
       } finally {
-        clearTimeout(timeoutId);
-        if (!keepPushing) isPushing = false;
+        endPush();
       }
     }
 
-    async function runAtomicRoomMutation(mutateFn, options = {}) {
-      const normalizedOpts = (typeof options === 'number') ? { maxAttempts: options } : (options || {});
-      const { maxAttempts = 10, offlineOp = null, skipQueue = false } = normalizedOpts;
-      isPushing = true;
-      let resolvedOfflineOp = offlineOp;
-      try {
-        for (let attempt = 0; attempt < maxAttempts; attempt++) {
-          let pulled = await pullLatestRemoteState();
-          if (!pulled && (typeof navigator === 'undefined' || navigator.onLine !== false)) {
-            await new Promise(resolve => setTimeout(resolve, 200 + Math.floor(Math.random() * 200)));
-            pulled = await pullLatestRemoteState();
-          }
-          if (!pulled) {
-            if (attempt > 0) {
-              return { ok: false, conflict: true, aborted: false, retryable: false };
+    function runAtomicRoomMutation(mutateFn, options = {}) {
+      return enqueueRoomMutation(async () => {
+        const normalizedOpts = (typeof options === 'number') ? { maxAttempts: options } : (options || {});
+        const { maxAttempts = 10, offlineOp = null, skipQueue = false } = normalizedOpts;
+        beginPush();
+        let resolvedOfflineOp = offlineOp;
+        try {
+          for (let attempt = 0; attempt < maxAttempts; attempt++) {
+            let pulled = await pullLatestRemoteState();
+            if (!pulled && (typeof navigator === 'undefined' || navigator.onLine !== false)) {
+              await new Promise(resolve => setTimeout(resolve, 200 + Math.floor(Math.random() * 200)));
+              pulled = await pullLatestRemoteState();
             }
+            if (!pulled) {
+              if (attempt > 0) {
+                return { ok: false, conflict: true, aborted: false, retryable: false };
+              }
+              const outcome = mutateFn(attempt) || {};
+              if (outcome.offlineOp) {
+                resolvedOfflineOp = outcome.offlineOp;
+              }
+              if (outcome.abort) {
+                return { ok: true, conflict: false, aborted: true, outcome };
+              }
+              gameState.timestamp = Math.max(Date.now(), (gameState.timestamp || 0) + 1);
+              sanitizeGameState(gameState);
+              saveLocal();
+              const queued = Boolean(resolvedOfflineOp && !skipQueue);
+              if (queued) {
+                enqueueOfflineOp(resolvedOfflineOp);
+              }
+              return {
+                ok: false,
+                conflict: false,
+                nudgeRejected: false,
+                retryable: true,
+                aborted: false,
+                queued,
+                data: outcome.data !== undefined ? outcome.data : outcome
+              };
+            }
+
             const outcome = mutateFn(attempt) || {};
             if (outcome.offlineOp) {
               resolvedOfflineOp = outcome.offlineOp;
@@ -2506,56 +2598,31 @@
             if (outcome.abort) {
               return { ok: true, conflict: false, aborted: true, outcome };
             }
-            gameState.timestamp = Math.max(Date.now(), (gameState.timestamp || 0) + 1);
-            sanitizeGameState(gameState);
-            saveLocal();
-            const queued = Boolean(resolvedOfflineOp && !skipQueue);
-            if (queued) {
-              enqueueOfflineOp(resolvedOfflineOp);
-            }
-            return {
-              ok: false,
-              conflict: false,
-              nudgeRejected: false,
-              retryable: true,
-              aborted: false,
-              queued,
-              data: outcome.data !== undefined ? outcome.data : outcome
-            };
-          }
 
-          const outcome = mutateFn(attempt) || {};
-          if (outcome.offlineOp) {
-            resolvedOfflineOp = outcome.offlineOp;
-          }
-          if (outcome.abort) {
-            return { ok: true, conflict: false, aborted: true, outcome };
-          }
-
-          const syncRes = await syncState({
-            useEtag: Boolean(lastKnownRemoteEtag),
-            keepPushing: true
-          });
-          if (!syncRes.conflict) {
-            if (!syncRes.ok && syncRes.retryable && resolvedOfflineOp && !skipQueue) {
-              enqueueOfflineOp(resolvedOfflineOp);
+            const syncRes = await syncState({
+              useEtag: Boolean(lastKnownRemoteEtag)
+            });
+            if (!syncRes.conflict) {
+              if (!syncRes.ok && syncRes.retryable && resolvedOfflineOp && !skipQueue) {
+                enqueueOfflineOp(resolvedOfflineOp);
+              }
+              return {
+                ...syncRes,
+                aborted: false,
+                queued: Boolean(!syncRes.ok && syncRes.retryable && resolvedOfflineOp && !skipQueue),
+                data: outcome.data !== undefined ? outcome.data : outcome
+              };
             }
-            return {
-              ...syncRes,
-              aborted: false,
-              queued: Boolean(!syncRes.ok && syncRes.retryable && resolvedOfflineOp && !skipQueue),
-              data: outcome.data !== undefined ? outcome.data : outcome
-            };
+            if (attempt < maxAttempts - 1) {
+              await new Promise(resolve => setTimeout(resolve, 120 + Math.floor(Math.random() * 220)));
+            }
           }
-          if (attempt < maxAttempts - 1) {
-            await new Promise(resolve => setTimeout(resolve, 120 + Math.floor(Math.random() * 220)));
-          }
+          await pullLatestRemoteState();
+          return { ok: false, conflict: true, aborted: false, retryable: false };
+        } finally {
+          endPush();
         }
-        await pullLatestRemoteState();
-        return { ok: false, conflict: true, aborted: false, retryable: false };
-      } finally {
-        isPushing = false;
-      }
+      });
     }
 
     function saveLocal() {
@@ -2566,13 +2633,16 @@
     }
 
     function scheduleNextPoll(delay = 4000) {
-      if (pollTimeoutId) clearTimeout(pollTimeoutId);
-      if (isSseConnected && !document.hidden) return;
+      if (pollTimeoutId) {
+        clearTimeout(pollTimeoutId);
+        pollTimeoutId = null;
+      }
+      if (isSseConnected || document.hidden) return;
       pollTimeoutId = setTimeout(async () => {
-        if (!isSseConnected || document.hidden) {
+        pollTimeoutId = null;
+        if (!isSseConnected && !document.hidden) {
           await fetchRemoteState();
-          const nextDelay = document.hidden ? 15000 : 4000;
-          scheduleNextPoll(nextDelay);
+          scheduleNextPoll(4000);
         }
       }, delay);
     }
@@ -2605,12 +2675,14 @@
 
     async function startRealtimeStream() {
       if (typeof EventSource !== 'function') {
-        scheduleNextPoll(document.hidden ? 15000 : 2500);
+        if (!document.hidden) {
+          fetchRemoteState();
+          scheduleNextPoll(2500);
+        }
         return;
       }
       if (document.hidden) {
         closeRealtimeStream();
-        scheduleNextPoll(15000);
         return;
       }
       if (typeof navigator !== 'undefined' && navigator.onLine === false) {
@@ -2629,6 +2701,7 @@
       try {
         es = new EventSource(streamUrl);
       } catch (e) {
+        fetchRemoteState();
         scheduleNextPoll(4000);
         scheduleRealtimeReconnect();
         return;
@@ -2712,14 +2785,14 @@
 
     function setupRealtimeSync() {
       startRealtimeStream();
-      if (!isSseConnected) {
-        fetchRemoteState();
-      }
 
       document.addEventListener('visibilitychange', () => {
         if (document.hidden) {
           closeRealtimeStream();
-          scheduleNextPoll(15000);
+          if (pollTimeoutId) {
+            clearTimeout(pollTimeoutId);
+            pollTimeoutId = null;
+          }
         } else {
           if (pollTimeoutId) {
             clearTimeout(pollTimeoutId);
@@ -2729,9 +2802,6 @@
             flushOfflineQueue(false);
           }
           startRealtimeStream();
-          if (!isSseConnected) {
-            fetchRemoteState();
-          }
         }
       });
 
@@ -2740,13 +2810,14 @@
           await flushOfflineQueue(false);
         }
         startRealtimeStream();
-        if (!isSseConnected) {
-          fetchRemoteState();
-        }
       });
 
       window.addEventListener('offline', () => {
         closeRealtimeStream();
+        if (pollTimeoutId) {
+          clearTimeout(pollTimeoutId);
+          pollTimeoutId = null;
+        }
         updateOfflineQueueUI();
       });
 
@@ -2764,6 +2835,8 @@
         closeModal(false);
       } else if (isModalVisible('nudgeAlertPopup')) {
         dismissNudgeAlertPopup();
+      } else if (isModalVisible('amazeBannerOverlay')) {
+        dismissAmazeBanner();
       } else if (isModalVisible('joinRoomModal')) {
         closeJoinRoomModal();
       } else if (isModalVisible('appOverviewModal')) {
@@ -2805,18 +2878,21 @@
     }
 
     async function setGameMode(mode) {
-      gameState.mode = mode;
+      const nextMode = (mode === 'vengeance') ? 'vengeance' : 'standard';
+      gameState.mode = nextMode;
       applyModeUI();
       renderNumberButtons();
       if (scoringInputMode === 'calc') calculateScore();
-      showToast(`Switched to ${mode === 'vengeance' ? 'Vengeance' : 'Standard'} rules`, "info");
-      await runAtomicRoomMutation(() => {
-        gameState.mode = (mode === 'vengeance') ? 'vengeance' : 'standard';
-      }, { offlineOp: { type: 'set_mode', mode: (mode === 'vengeance') ? 'vengeance' : 'standard' } });
-      applyModeUI();
-      renderNumberButtons();
-      renderScoreboard();
-      if (scoringInputMode === 'calc') calculateScore();
+      showToast(`Switched to ${nextMode === 'vengeance' ? 'Vengeance' : 'Standard'} rules`, "info");
+      const res = await runAtomicRoomMutation(() => {
+        gameState.mode = nextMode;
+      }, { offlineOp: { type: 'set_mode', mode: nextMode } });
+      if (res && !res.ok && res.conflict) {
+        applyModeUI();
+        renderNumberButtons();
+        renderScoreboard();
+        if (scoringInputMode === 'calc') calculateScore();
+      }
     }
 
     async function updateTargetScore(val) {
@@ -2835,10 +2911,10 @@
       const btn = document.getElementById('btnLucky13');
       if (!btn) return;
       if (hasSecond13) {
-        btn.className = "w-full py-1.5 bg-amber-500 text-slate-950 text-xs font-extrabold rounded-lg border border-amber-400 shadow-md shadow-amber-500/20 transition-all active:scale-98";
+        btn.className = "w-full py-1.5 bg-amber-500 text-slate-950 text-xs font-extrabold rounded-lg border border-amber-400 shadow-md shadow-amber-500/20 transition-all active:scale-95";
         btn.innerText = "[x] 2nd \"Lucky 13\" Active (+13)";
       } else {
-        btn.className = "w-full py-1.5 bg-slate-700 hover:bg-slate-600 text-xs font-bold text-slate-300 rounded-lg border border-slate-600 transition-all active:scale-98";
+        btn.className = "w-full py-1.5 bg-slate-700 hover:bg-slate-600 text-xs font-bold text-slate-300 rounded-lg border border-slate-600 transition-all active:scale-95";
         btn.innerText = "[+] Add 2nd \"Lucky 13\" Card (+13)";
       }
     }
@@ -2902,10 +2978,10 @@
       syncLucky13ButtonUI();
       renderNumberButtons();
       renderModifierButtons();
-      document.getElementById('selectedNumbers').innerText = 'None';
-      document.getElementById('cardCount').innerText = '0';
-      document.getElementById('modDiv2').checked = false;
-      document.getElementById('modX2').checked = false;
+      const modDiv2 = document.getElementById('modDiv2');
+      const modX2 = document.getElementById('modX2');
+      if (modDiv2) modDiv2.checked = false;
+      if (modX2) modX2.checked = false;
       updateHandDisplay();
       calculateScore();
     }
@@ -2963,10 +3039,6 @@
       if (!result.aborted && !result.ok && result.conflict) {
         showToast("Seating update conflicted with another change — please try again.", "error");
       }
-    }
-
-    async function movePlayer(idx, direction) {
-      await reorderPlayer(idx, idx + direction);
     }
 
     function clearDragHighlights() {
@@ -3063,6 +3135,9 @@
         document.getElementById('brutalModeContainer').classList.remove('hidden');
         document.getElementById('brutalModeContainer').classList.add('flex');
         document.getElementById('lucky13Container').classList.remove('hidden');
+        const modX2El = document.getElementById('modX2');
+        if (modX2El) modX2El.checked = false;
+        selectedPositiveMods = [];
       } else {
         btnStd.className = "px-2.5 py-1 rounded font-bold bg-amber-500 text-slate-900 transition";
         btnVeng.className = "px-2.5 py-1 rounded font-bold text-slate-400 hover:text-white transition";
@@ -3077,6 +3152,9 @@
         document.getElementById('brutalModeContainer').classList.add('hidden');
         document.getElementById('brutalModeContainer').classList.remove('flex');
         document.getElementById('lucky13Container').classList.add('hidden');
+        const modDiv2El = document.getElementById('modDiv2');
+        if (modDiv2El) modDiv2El.checked = false;
+        selectedNegativeMods = [];
         hasSecond13 = false;
         currentSelectedNumbers = currentSelectedNumbers.filter(n => n <= 12);
         updateHandDisplay();
@@ -3179,6 +3257,7 @@
       }
 
       if (isScoringInputEmpty()) {
+        currentCalculatedTotal = 0;
         document.getElementById('calculatedTotal').innerText = "0";
         document.getElementById('formulaPreview').innerText = "Tap number cards above (or 💥 Bust)";
         updateCommitButtonState();
@@ -3190,6 +3269,7 @@
       const isFlip7 = (count === 7);
 
       if (isVengeance && hasZero && !isFlip7) {
+        currentCalculatedTotal = 0;
         document.getElementById('calculatedTotal').innerText = "0";
         document.getElementById('formulaPreview').innerText = "Zero Card in line without Flip 7 = 0 Points";
         updateCommitButtonState();
@@ -3228,6 +3308,7 @@
         subtotal += flipBonus;
         if (flipBonus > 0) formulaStr += ` + 15 Flip 7`;
 
+        currentCalculatedTotal = subtotal;
         document.getElementById('formulaPreview').innerText = `${formulaStr} = ${subtotal}`;
         document.getElementById('calculatedTotal').innerText = subtotal;
 
@@ -3248,6 +3329,7 @@
         if (flatBonus > 0) parts.push(`${flatBonus} mods`);
         if (flipBonus > 0) parts.push(`15 Flip 7`);
 
+        currentCalculatedTotal = total;
         document.getElementById('formulaPreview').innerText = `${parts.join(' + ')} = ${total}`;
         document.getElementById('calculatedTotal').innerText = total;
       }
@@ -3281,6 +3363,35 @@
       };
     }
 
+    function updateScoreboardActiveHighlight() {
+      const tbody = document.getElementById('playerTableBody');
+      if (!tbody) return;
+      const players = gameState.players || [];
+      const target = gameState.targetScore || 200;
+      tbody.querySelectorAll('tr[data-player-idx]').forEach(row => {
+        const idx = parseInt(row.getAttribute('data-player-idx'), 10);
+        const p = players[idx];
+        if (!p) return;
+        const total = (p.rounds || []).reduce((a, b) => a + b, 0);
+        const hasWon = total >= target;
+        const isMe = Boolean(
+          (myPlayerId && p.id === myPlayerId) ||
+          (!myPlayerId && myPlayerName && p.name.trim().toLowerCase() === myPlayerName.trim().toLowerCase())
+        );
+        const isCurrentlyActive = (activePlayerIdx === idx);
+
+        row.classList.remove('bg-slate-700/30', 'hover:bg-slate-700/50');
+        if (!hasWon && !isMe) {
+          row.classList.add(isCurrentlyActive ? 'bg-slate-700/30' : 'hover:bg-slate-700/50');
+        }
+        const scoreBox = row.querySelector('.score-box');
+        if (scoreBox) {
+          scoreBox.classList.toggle('border-amber-400/70', isCurrentlyActive);
+          scoreBox.classList.toggle('border-slate-700/70', !isCurrentlyActive);
+        }
+      });
+    }
+
     function renderPlayerSelector() {
       const container = document.getElementById('playerSelectorContainer');
       container.innerHTML = '';
@@ -3301,6 +3412,8 @@
 
       if (players.length <= 4) {
         const wrapper = document.createElement('div');
+        wrapper.setAttribute('role', 'radiogroup');
+        wrapper.setAttribute('aria-label', 'Select player to score');
         wrapper.className = "flex flex-wrap items-center gap-1.5 bg-slate-800 p-1 rounded-lg border border-slate-700 max-w-full";
 
         players.forEach((p, idx) => {
@@ -3310,25 +3423,27 @@
             (!myPlayerId && myPlayerName && p.name && p.name.trim().toLowerCase() === myPlayerName.trim().toLowerCase())
           );
           const isWaiting = isPlayerMissingScore(roundCounts[idx]);
-          const label = document.createElement('label');
-          label.className = `px-2.5 py-1 rounded-md text-xs font-bold cursor-pointer transition-all flex items-center gap-1.5 active:scale-95 ${
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.setAttribute('role', 'radio');
+          btn.setAttribute('aria-checked', isSelected ? 'true' : 'false');
+          btn.className = `px-2.5 py-1 rounded-md text-xs font-bold cursor-pointer transition-all flex items-center gap-1.5 active:scale-95 ${
             isSelected 
               ? 'bg-amber-500 text-slate-950 shadow-sm' 
               : 'text-slate-300 hover:text-white hover:bg-slate-700/50'
           }`;
           
-          label.innerHTML = `
-            <input type="radio" name="activePlayerRadio" value="${idx}" ${isSelected ? 'checked' : ''} class="hidden">
+          btn.innerHTML = `
             <span class="truncate max-w-[9rem]">${isWaiting ? '⏳ ' : ''}${escapeHtml(p.name)}${isMe ? ' <span class="opacity-75 text-[10px] font-normal">(You)</span>' : ''}</span>
           `;
 
-          label.onclick = () => {
+          btn.onclick = () => {
             setActivePlayerByIndex(idx);
             hideOtherPlayerUndoBtn();
             renderPlayerSelector();
-            renderScoreboard();
+            updateScoreboardActiveHighlight();
           };
-          wrapper.appendChild(label);
+          wrapper.appendChild(btn);
         });
 
         container.appendChild(wrapper);
@@ -3356,7 +3471,7 @@
           setActivePlayerByIndex(parseInt(e.target.value, 10));
           hideOtherPlayerUndoBtn();
           updateCommitButtonState();
-          renderScoreboard();
+          updateScoreboardActiveHighlight();
         };
 
         container.appendChild(select);
@@ -3717,7 +3832,7 @@
         const tr = document.createElement('tr');
         tr.setAttribute('data-player-idx', String(idx));
         tr.draggable = false;
-        tr.className = `transition-colors ${hasWon ? 'bg-amber-950/40 font-bold' : isMe ? 'bg-sky-950/25 border-l-2 border-l-sky-400' : isCurrentlyActive ? 'bg-slate-700/30' : 'hover:bg-slate-750'}`;
+        tr.className = `transition-colors ${hasWon ? 'bg-amber-950/40 font-bold' : isMe ? 'bg-sky-950/25 border-l-2 border-l-sky-400' : isCurrentlyActive ? 'bg-slate-700/30' : 'hover:bg-slate-700/50'}`;
 
         tr.onmousedown = (e) => {
           if (e.target.closest('button, input, a, select')) {
@@ -3793,7 +3908,7 @@
             </div>
           </td>
           <td class="py-1.5 px-1.5 sm:px-3 text-center align-middle whitespace-nowrap">
-            <div class="inline-flex flex-col items-center justify-center bg-slate-900/75 border ${isCurrentlyActive ? 'border-amber-400/70' : 'border-slate-700/70'} rounded-lg px-2 sm:px-3 py-1 shadow-inner min-w-[3.5rem]">
+            <div class="score-box inline-flex flex-col items-center justify-center bg-slate-900/75 border ${isCurrentlyActive ? 'border-amber-400/70' : 'border-slate-700/70'} rounded-lg px-2 sm:px-3 py-1 shadow-inner min-w-[3.5rem]">
               <div class="font-mono text-lg sm:text-xl md:text-2xl font-black leading-tight ${hasWon ? 'text-amber-400' : 'text-amber-300'}">${escapeHtml(total)}</div>
               <div class="text-[10px] font-sans font-semibold ${hasWon ? 'text-emerald-400' : 'text-slate-400'}">${hasWon ? '🎯 Goal!' : `${escapeHtml(pointsNeeded)} away`}</div>
             </div>
@@ -3888,6 +4003,9 @@
               window.removeEventListener('touchmove', onWindowTouchMove);
               window.removeEventListener('touchend', onWindowTouchEnd);
               window.removeEventListener('touchcancel', onWindowTouchCancel);
+              isDraggingPlayerRow = false;
+              dragSourceIdx = null;
+              dragOverIdx = null;
             };
 
             window.addEventListener('touchmove', onWindowTouchMove, { passive: false });
@@ -3906,7 +4024,7 @@
         celebratedWinnerId = null;
       }
 
-      document.getElementById('addPlayerBtn').style.display = (gameState.players.length >= 10) ? 'none' : 'inline-flex';
+      document.getElementById('addPlayerBtn').style.display = (gameState.players.length >= MAX_PLAYERS) ? 'none' : 'inline-flex';
       renderPlayerSelector();
     }
 
@@ -4256,7 +4374,7 @@
         divider.classList.add('hidden');
       }
 
-      if (players.length >= 10) {
+      if (players.length >= MAX_PLAYERS) {
         addNewContainer.classList.add('hidden');
       } else {
         addNewContainer.classList.remove('hidden');
@@ -4353,7 +4471,7 @@
           if (!gameState.players) gameState.players = [];
           const existing = gameState.players.find(p => p.name.toLowerCase() === trimmed.toLowerCase());
           if (existing) return { abort: true, existing };
-          if (gameState.players.length >= 10) return { abort: true, full: true };
+          if (gameState.players.length >= MAX_PLAYERS) return { abort: true, full: true };
 
           const newPlayer = { id: generatePlayerId(), name: trimmed, rounds: [] };
           gameState.players.push(newPlayer);
@@ -4580,18 +4698,37 @@
 
       if (confirmed) {
         const result = await runAtomicRoomMutation(() => {
-          const removeIdx = (gameState.players || []).findIndex(p => p.id === targetId);
-          if (removeIdx !== -1) {
-            const removedId = gameState.players[removeIdx].id;
-            gameState.players.splice(removeIdx, 1);
-            return { offlineOp: { type: 'remove_player', playerId: removedId } };
-          } else if (gameState.players[idx] && gameState.players[idx].name === targetName) {
-            const removedId = gameState.players[idx].id;
-            gameState.players.splice(idx, 1);
-            return { offlineOp: { type: 'remove_player', playerId: removedId } };
-          } else {
+          const players = gameState.players || [];
+          let removeIdx = players.findIndex(p => p.id === targetId);
+          if (removeIdx === -1 && players[idx] && players[idx].name === targetName) {
+            removeIdx = idx;
+          }
+          if (removeIdx === -1) {
             return { abort: true };
           }
+
+          const removedId = players[removeIdx].id;
+          const nBefore = players.length;
+          const minRoundsBefore = Math.min(...players.map(p => (p.rounds || []).length));
+          const curDealerIdx = nBefore > 0 ? ((gameState.dealerOffset || 0) + minRoundsBefore) % nBefore : 0;
+          const curDealerId = (players[curDealerIdx] && curDealerIdx !== removeIdx) ? players[curDealerIdx].id : null;
+
+          players.splice(removeIdx, 1);
+
+          if (players.length === 0) {
+            gameState.dealerOffset = 0;
+          } else if (curDealerId) {
+            const newDealerIdx = players.findIndex(p => p.id === curDealerId);
+            if (newDealerIdx !== -1) {
+              const nAfter = players.length;
+              const minAfter = Math.min(...players.map(p => (p.rounds || []).length));
+              gameState.dealerOffset = ((newDealerIdx - (minAfter % nAfter)) + nAfter) % nAfter;
+            }
+          } else {
+            gameState.dealerOffset = (gameState.dealerOffset || 0) % players.length;
+          }
+
+          return { offlineOp: { type: 'remove_player', playerId: removedId } };
         });
 
         if (result.aborted) {
@@ -4705,7 +4842,11 @@
       const isScoringForOther = isOtherPlayer(targetPlayerId, targetPlayerName);
       const score = (typeof overrideScore === 'number')
         ? overrideScore
-        : parseInt(document.getElementById('calculatedTotal').innerText, 10);
+        : currentCalculatedTotal;
+
+      if (typeof score !== 'number' || !Number.isFinite(score) || score < MIN_ROUND_SCORE || score > MAX_ROUND_SCORE) {
+        return showToast(`Score must be between ${MIN_ROUND_SCORE} and ${MAX_ROUND_SCORE}.`, "error");
+      }
 
       isCommittingScore = true;
       const commitBtn = document.getElementById('commitScoreBtn');
@@ -4816,14 +4957,16 @@
           };
         });
 
+        if (result.aborted || !result.data) {
+          renderScoreboard();
+          return;
+        }
         if (!result.ok && result.conflict) {
-          renderPlayerSelector();
           renderScoreboard();
           return showToast("Another player updated the room simultaneously — please tap again.", "error");
         }
 
         const { targetPlayerId: committedId, targetPlayerName: committedName, targetIdx } = result.data;
-        renderScoreboard();
 
         if (isScoringForOther) {
           lastOtherPlayerCommit = { playerIdx: targetIdx, playerId: committedId, playerName: committedName, score };
@@ -4837,7 +4980,13 @@
           showInlineScoreFeedback(feedbackMsg);
         }
 
-        // Reset calculator inputs
+        // Default back to "You" after logging a score
+        const myIdx = findMyPlayerIndex();
+        if (myIdx !== -1) setActivePlayerByIndex(myIdx);
+
+        renderScoreboard();
+
+        // Reset calculator inputs (updates calculatedTotal and commit button state)
         if (scoringInputMode === 'manual') {
           const manualInput = document.getElementById('manualScoreInput');
           if (manualInput) {
@@ -4848,13 +4997,6 @@
         } else {
           clearCalculatorHand();
         }
-
-        // Default back to "You" after logging a score
-        const myIdx = findMyPlayerIndex();
-        if (myIdx !== -1) setActivePlayerByIndex(myIdx);
-
-        renderPlayerSelector();
-        renderScoreboard();
       } finally {
         isCommittingScore = false;
         if (quickBustBtn) quickBustBtn.disabled = false;
@@ -5299,6 +5441,30 @@
 
     function switchToRoomInPlace(targetRoom, isNewRoom = false) {
       closeRealtimeStream();
+      if (pollTimeoutId) {
+        clearTimeout(pollTimeoutId);
+        pollTimeoutId = null;
+      }
+      if (offlineRetryTimeoutId) {
+        clearTimeout(offlineRetryTimeoutId);
+        offlineRetryTimeoutId = null;
+      }
+      if (otherPlayerBannerTimeout) {
+        clearTimeout(otherPlayerBannerTimeout);
+        otherPlayerBannerTimeout = null;
+      }
+      if (otherPlayerDismissTimeout) {
+        clearTimeout(otherPlayerDismissTimeout);
+        otherPlayerDismissTimeout = null;
+      }
+      if (myTurnPulseTimeout) {
+        clearTimeout(myTurnPulseTimeout);
+        myTurnPulseTimeout = null;
+      }
+      lastOtherPlayerCommit = null;
+      hideOtherPlayerUndoBtn();
+      dismissOtherPlayerScorePopup();
+      closeRoundHistoryModal();
       roomId = targetRoom;
       lastKnownRemoteEtag = null;
       STORAGE_KEY = `flip7_cache_${roomId}`;
@@ -5656,12 +5822,27 @@
 
     function fallbackCopyText(text) {
       const dummy = document.createElement('input');
+      dummy.readOnly = true;
+      dummy.style.position = 'fixed';
+      dummy.style.opacity = '0';
       document.body.appendChild(dummy);
       dummy.value = text;
       dummy.select();
-      document.execCommand('copy');
+      if (typeof dummy.setSelectionRange === 'function') {
+        dummy.setSelectionRange(0, text.length);
+      }
+      let copied = false;
+      try {
+        copied = document.execCommand('copy');
+      } catch (e) {
+        copied = false;
+      }
       document.body.removeChild(dummy);
-      showToast("Room link copied to clipboard", "success");
+      if (copied) {
+        showToast("Room link copied to clipboard", "success");
+      } else {
+        showToast("Could not copy automatically — tap the link box to copy.", "error");
+      }
     }
 
     // App Initialization
