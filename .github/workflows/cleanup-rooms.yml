@@ -72,26 +72,35 @@ jobs:
               return;
             }
 
-            const deletes = {};
+            const deleteIds = [];
             for (const [id, room] of Object.entries(expired)) {
-              if (room && typeof room === 'object' && typeof room.timestamp === 'number' && room.timestamp <= cutoff) {
-                deletes[id] = null;
+              const isExpired = room && typeof room === 'object' && typeof room.timestamp === 'number' && room.timestamp <= cutoff;
+              const isMalformed = !room || typeof room !== 'object' || typeof room.timestamp !== 'number';
+              if (isExpired || isMalformed) {
+                deleteIds.push(id);
               }
             }
 
-            const count = Object.keys(deletes).length;
+            const count = deleteIds.length;
             if (count === 0) {
               console.log('No expired rooms found.');
               return;
             }
 
-            const patchRes = await fetch(`${dbBase}/rooms.json`, {
-              method: 'PATCH',
-              headers: { ...headers, 'Content-Type': 'application/json' },
-              body: JSON.stringify(deletes),
-            });
-            if (!patchRes.ok) {
-              throw new Error(`Batch delete failed: HTTP ${patchRes.status}`);
+            const BATCH_SIZE = 500;
+            for (let i = 0; i < deleteIds.length; i += BATCH_SIZE) {
+              const batch = {};
+              for (const id of deleteIds.slice(i, i + BATCH_SIZE)) {
+                batch[id] = null;
+              }
+              const patchRes = await fetch(`${dbBase}/rooms.json`, {
+                method: 'PATCH',
+                headers: { ...headers, 'Content-Type': 'application/json' },
+                body: JSON.stringify(batch),
+              });
+              if (!patchRes.ok) {
+                throw new Error(`Batch delete failed: HTTP ${patchRes.status}`);
+              }
             }
             console.log(`Deleted ${count} expired room(s).`);
           }
